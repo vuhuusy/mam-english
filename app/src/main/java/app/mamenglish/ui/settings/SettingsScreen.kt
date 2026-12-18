@@ -1,6 +1,11 @@
 package app.mamenglish.ui.settings
 
 import android.net.Uri
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.material3.FilterChip
+import app.mamenglish.ui.lesson.LessonViewModel
+import app.mamenglish.ui.review.ReviewViewModel
 import android.text.format.Formatter
 import app.mamenglish.ui.dictionary.openUrl
 import androidx.compose.material3.AlertDialog
@@ -75,7 +80,8 @@ class SettingsViewModel(
     fun setLang(v: ExplainLang) = save { it.setExplainLang(v) }
     fun setAccent(v: Accent) = save { it.setAccent(v) }
     fun setRate(v: Float) = save { it.setSpeechRate(v) }
-    fun setLimit(v: Int) = save { it.setDailyReviewLimit(v) }
+    fun setReviewSize(v: Int) = save { it.setReviewSessionSize(v) }
+    fun setNewPerSession(v: Int) = save { it.setNewPerSession(v) }
     fun setRetention(v: Float) = save { it.setDesiredRetention(v) }
     fun setTheme(v: ThemeMode) = save { it.setThemeMode(v) }
     fun setDynamic(v: Boolean) = save { it.setDynamicColor(v) }
@@ -122,11 +128,12 @@ fun SettingsScreen(onBack: () -> Unit, vm: SettingsViewModel = viewModel(factory
             Section(stringResource(R.string.settings_speech_rate, s.speechRate), null) {
                 SettingSlider(s.speechRate, 0.5f..1.2f, steps = 6, onCommit = vm::setRate)
             }
-            Section(
-                stringResource(R.string.settings_daily_limit, s.dailyReviewLimit),
-                stringResource(R.string.settings_daily_limit_body),
-            ) {
-                SettingSlider(s.dailyReviewLimit.toFloat(), 10f..200f, steps = 18) { vm.setLimit(it.roundToInt()) }
+            Section(stringResource(R.string.settings_new_per_session), stringResource(R.string.settings_new_per_session_body)) {
+                ChoiceChips(LessonViewModel.NEW_PER_SESSION_CHOICES, s.newPerSession, { "$it" }, vm::setNewPerSession)
+            }
+            Section(stringResource(R.string.settings_review_size), stringResource(R.string.settings_review_size_body)) {
+                val all = stringResource(R.string.review_size_all)
+                ChoiceChips(ReviewViewModel.SESSION_SIZES, s.reviewSessionSize, { if (it == 0) all else "$it" }, vm::setReviewSize)
             }
             Section(
                 stringResource(R.string.settings_retention, (s.desiredRetention * 100).roundToInt()),
@@ -206,6 +213,14 @@ private fun Section(title: String, body: String?, content: @Composable () -> Uni
         Text(title, style = MaterialTheme.typography.titleMedium)
         body?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
         content()
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ChoiceChips(options: List<Int>, selected: Int, label: (Int) -> String, onSelect: (Int) -> Unit) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        options.forEach { n -> FilterChip(selected = n == selected, onClick = { onSelect(n) }, label = { Text(label(n)) }) }
     }
 }
 

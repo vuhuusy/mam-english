@@ -14,6 +14,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -34,8 +35,12 @@ import app.mamenglish.ui.lesson.LessonScreen
 import app.mamenglish.ui.path.PathScreen
 import app.mamenglish.ui.review.ReviewScreen
 import app.mamenglish.ui.settings.SettingsScreen
+import app.mamenglish.data.vocab.VocabGroup
+import app.mamenglish.ui.vocab.VocabItemScreen
 import app.mamenglish.ui.vocab.VocabListScreen
+import app.mamenglish.widget.DeepLink
 import app.mamenglish.ui.vocab.VocabScreen
+import kotlinx.coroutines.flow.first
 import kotlinx.serialization.Serializable
 import kotlin.reflect.KClass
 
@@ -51,6 +56,9 @@ import kotlin.reflect.KClass
 /** One vocabulary category at a level, e.g. ("B2", "domain", "business"). */
 @Serializable data class VocabListRoute(val level: String, val group: String, val key: String)
 
+/** A single vocabulary item (opened from the word-of-the-day widget). */
+@Serializable data class VocabItemRoute(val id: String)
+
 /** Offline dictionary entry, by headword id (from search) or by word (synonym / lemma links). */
 @Serializable data class DictEntryRoute(val id: Long = -1, val word: String = "")
 
@@ -65,8 +73,28 @@ private val topLevels = listOf(
 )
 
 @Composable
-fun MamNavHost() {
+fun MamNavHost(deepLink: Pair<String, String?>? = null, onDeepLinkHandled: () -> Unit = {}) {
     val nav = rememberNavController()
+
+    LaunchedEffect(deepLink) {
+        val (dest, item) = deepLink ?: return@LaunchedEffect
+        val target: Any? = when (dest) {
+            DeepLink.LEARN -> PathRoute
+            DeepLink.REVIEW -> ReviewRoute
+            DeepLink.VOCAB -> VocabRoute
+            DeepLink.DICTIONARY -> DictionaryRoute
+            DeepLink.ITEM -> item?.let { VocabItemRoute(it) }
+            else -> null
+        }
+        if (target != null) {
+            nav.currentBackStackEntryFlow.first() // wait until NavHost has set the graph
+            nav.navigate(target) {
+                popUpTo(nav.graph.findStartDestination().id) { saveState = target !is VocabItemRoute }
+                launchSingleTop = true
+            }
+        }
+        onDeepLinkHandled()
+    }
     val backStack by nav.currentBackStackEntryAsState()
     val destination = backStack?.destination
     val showBottomBar = topLevels.any { t -> destination?.hierarchy?.any { it.hasRoute(t.routeClass) } == true }
@@ -109,6 +137,13 @@ fun MamNavHost() {
             composable<ReviewRoute> { ReviewScreen() }
             composable<VocabRoute> {
                 VocabScreen(onOpenCategory = { level, group, key -> nav.navigate(VocabListRoute(level, group.key, key)) })
+            }
+            composable<VocabItemRoute> {
+                VocabItemScreen(
+                    onBack = nav::navigateUp,
+                    onOpenDictionary = { w -> nav.navigate(DictEntryRoute(word = w)) },
+                    onOpenList = { level, topic -> nav.navigate(VocabListRoute(level, VocabGroup.TOPIC.key, topic)) },
+                )
             }
             composable<VocabListRoute> {
                 VocabListScreen(onBack = nav::navigateUp, onStudy = { nav.navigate(LessonRoute(it)) })

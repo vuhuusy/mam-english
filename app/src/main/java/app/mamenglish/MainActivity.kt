@@ -1,5 +1,6 @@
 package app.mamenglish
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -13,13 +14,19 @@ import app.mamenglish.ui.components.LocalSettings
 import app.mamenglish.ui.components.LocalSpeaker
 import app.mamenglish.ui.navigation.MamNavHost
 import app.mamenglish.ui.theme.MamTheme
+import app.mamenglish.widget.DeepLink
+import kotlinx.coroutines.flow.MutableStateFlow
 
 class MainActivity : ComponentActivity() {
+    /** Destination requested by a widget tap; consumed once by the nav host. */
+    private val deepLink = MutableStateFlow<Pair<String, String?>?>(null)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val container = (application as MamApp).container
+        if (savedInstanceState == null) handle(intent)
         setContent {
             val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = UserSettings())
             MamTheme(themeMode = settings.themeMode, dynamicColor = settings.dynamicColor) {
@@ -27,10 +34,21 @@ class MainActivity : ComponentActivity() {
                     LocalSettings provides settings,
                     LocalSpeaker provides container.speaker,
                 ) {
-                    MamNavHost()
+                    val link by deepLink.collectAsStateWithLifecycle()
+                    MamNavHost(deepLink = link, onDeepLinkHandled = { deepLink.value = null })
                 }
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        handle(intent)
+    }
+
+    private fun handle(intent: Intent?) {
+        val dest = intent?.getStringExtra(DeepLink.EXTRA_DEST) ?: return
+        deepLink.value = dest to intent.getStringExtra(DeepLink.EXTRA_ITEM)
     }
 
     override fun onStop() {

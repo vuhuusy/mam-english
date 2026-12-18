@@ -19,7 +19,10 @@ data class UserSettings(
     val explainLang: ExplainLang = ExplainLang.VI,
     val accent: Accent = Accent.US,
     val speechRate: Float = 0.9f,
-    val dailyReviewLimit: Int = 60,
+    /** Cards per review session (0 = all due cards). */
+    val reviewSessionSize: Int = 20,
+    /** New vocabulary items introduced per study session. */
+    val newPerSession: Int = 10,
     val desiredRetention: Float = 0.9f,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val dynamicColor: Boolean = false,
@@ -33,7 +36,8 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             explainLang = p[LANG]?.let { runCatching { ExplainLang.valueOf(it) }.getOrNull() } ?: d.explainLang,
             accent = p[ACCENT]?.let { runCatching { Accent.valueOf(it) }.getOrNull() } ?: d.accent,
             speechRate = p[RATE] ?: d.speechRate,
-            dailyReviewLimit = p[LIMIT] ?: d.dailyReviewLimit,
+            reviewSessionSize = p[LIMIT] ?: d.reviewSessionSize,
+            newPerSession = p[NEW_PER_SESSION] ?: d.newPerSession,
             desiredRetention = p[RETENTION] ?: d.desiredRetention,
             themeMode = p[THEME]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: d.themeMode,
             dynamicColor = p[DYNAMIC] ?: d.dynamicColor,
@@ -43,7 +47,8 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
     suspend fun setExplainLang(v: ExplainLang) = store.edit { it[LANG] = v.name }
     suspend fun setAccent(v: Accent) = store.edit { it[ACCENT] = v.name }
     suspend fun setSpeechRate(v: Float) = store.edit { it[RATE] = v.coerceIn(0.5f, 1.2f) }
-    suspend fun setDailyReviewLimit(v: Int) = store.edit { it[LIMIT] = v.coerceIn(10, 300) }
+    suspend fun setReviewSessionSize(v: Int) = store.edit { it[LIMIT] = v.coerceIn(0, 500) }
+    suspend fun setNewPerSession(v: Int) = store.edit { it[NEW_PER_SESSION] = v.coerceIn(3, 50) }
     suspend fun setDesiredRetention(v: Float) = store.edit { it[RETENTION] = v.coerceIn(0.8f, 0.95f) }
     suspend fun setThemeMode(v: ThemeMode) = store.edit { it[THEME] = v.name }
     suspend fun setDynamicColor(v: Boolean) = store.edit { it[DYNAMIC] = v }
@@ -52,7 +57,8 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val LANG = stringPreferencesKey("explain_lang")
         val ACCENT = stringPreferencesKey("accent")
         val RATE = floatPreferencesKey("speech_rate")
-        val LIMIT = intPreferencesKey("daily_review_limit")
+        val LIMIT = intPreferencesKey("daily_review_limit") // key kept for existing installs
+        val NEW_PER_SESSION = intPreferencesKey("new_per_session")
         val RETENTION = floatPreferencesKey("desired_retention")
         val THEME = stringPreferencesKey("theme_mode")
         val DYNAMIC = booleanPreferencesKey("dynamic_color")

@@ -13,6 +13,7 @@ import app.mamenglish.data.content.Bilingual
 import app.mamenglish.data.content.ContentRepository
 import app.mamenglish.data.content.Lesson
 import app.mamenglish.data.content.Word
+import app.mamenglish.data.settings.SettingsRepository
 import app.mamenglish.data.study.StudyRepository
 import app.mamenglish.data.vocab.LexiconRepository
 import app.mamenglish.data.vocab.VocabGroup
@@ -28,6 +29,7 @@ import app.mamenglish.ui.navigation.LessonRoute
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.util.Collections
@@ -60,6 +62,7 @@ class LessonViewModel(
     private val lexicon: LexiconRepository,
     private val vocab: VocabRepository,
     private val study: StudyRepository,
+    private val settings: SettingsRepository,
     private val random: Random = Random.Default,
 ) : ViewModel() {
 
@@ -101,7 +104,7 @@ class LessonViewModel(
         }
     }
 
-    /** "vocab:<level>:<group>:<key>": the next [VOCAB_SESSION_SIZE] items of a category not yet in the deck. */
+    /** "vocab:<level>:<group>:<key>": the next N items (user setting) of a category not yet in the deck. */
     private suspend fun loadVocabSession() {
         val parts = lessonId.removePrefix(VOCAB_PREFIX).split(":")
         if (parts.size != 3) {
@@ -112,7 +115,7 @@ class LessonViewModel(
         val group = VocabGroup.of(groupKey)
         val categoryIds = vocab.ids(level, group, key)
         val known = study.existingCardIds(categoryIds)
-        val ids = categoryIds.filter { it !in known }.take(VOCAB_SESSION_SIZE)
+        val ids = categoryIds.filter { it !in known }.take(settings.settings.first().newPerSession)
         val category = vocab.category(group, key)
         val title = Bilingual(
             vi = "${category?.name?.vi ?: key} · ${level.ifEmpty { "A1–C2" }}",
@@ -231,14 +234,14 @@ class LessonViewModel(
 
     companion object {
         const val VOCAB_PREFIX = "vocab:"
-        const val VOCAB_SESSION_SIZE = 10
+        val NEW_PER_SESSION_CHOICES = listOf(5, 10, 15, 20, 30)
 
         fun vocabSessionId(level: String, group: VocabGroup, key: String) = "$VOCAB_PREFIX$level:${group.key}:$key"
 
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val c = container
-                LessonViewModel(createSavedStateHandle(), c.content, c.lexicon, c.vocab, c.study)
+                LessonViewModel(createSavedStateHandle(), c.content, c.lexicon, c.vocab, c.study, c.settings)
             }
         }
     }

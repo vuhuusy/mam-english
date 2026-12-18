@@ -26,7 +26,7 @@ import kotlinx.coroutines.launch
 import java.time.Instant
 import kotlin.random.Random
 
-enum class ReviewPhase { Loading, Empty, Active, Done }
+enum class ReviewPhase { Loading, Ready, Empty, Active, Done }
 
 data class ReviewUiState(
     val phase: ReviewPhase = ReviewPhase.Loading,
@@ -35,6 +35,9 @@ data class ReviewUiState(
     val total: Int = 0,
     val correct: Int = 0,
     val nextDue: Instant? = null,
+    /** Ready phase: how many cards are due and how many the learner chose for this session (0 = all). */
+    val dueCount: Int = 0,
+    val sessionSize: Int = 20,
 )
 
 /**
@@ -58,13 +61,33 @@ class ReviewViewModel(
     private val requeued = HashSet<String>()
 
     init {
-        start()
+        prepare()
+    }
+
+    /** Shows how many cards are due and lets the learner pick the session size before starting. */
+    fun prepare() {
+        viewModelScope.launch {
+            _state.value = ReviewUiState()
+            val due = study.observeDueCount(study.now()).first()
+            val size = settings.settings.first().reviewSessionSize
+            _state.value = if (due == 0) {
+                ReviewUiState(phase = ReviewPhase.Empty, nextDue = nextDue())
+            } else {
+                ReviewUiState(phase = ReviewPhase.Ready, dueCount = due, sessionSize = size)
+            }
+        }
+    }
+
+    fun chooseSize(size: Int) {
+        _state.update { it.copy(sessionSize = size) }
+        viewModelScope.launch { settings.setReviewSessionSize(size) }
     }
 
     fun start() {
+        val size = _state.value.sessionSize
         viewModelScope.launch {
-            _state.value = ReviewUiState()
-            val limit = settings.settings.first().dailyReviewLimit
+            _state.value = ReviewUiState(sessionSize = size)
+            val limit = if (size <= 0) MAX_SESSION else size
             val dueCards = study.dueCards(limit)
             val words = lexicon.words(dueCards.map { it.wordId }).associateBy { it.id }
             val due = dueCards.filter { it.wordId in words }
@@ -140,13 +163,16 @@ class ReviewViewModel(
     /** The tab keeps its ViewModel alive; pick up cards that became due while we were away. */
     fun refreshIfIdle() {
         val phase = _state.value.phase
-        if (phase == ReviewPhase.Empty || phase == ReviewPhase.Done) start()
+        if (phase == ReviewPhase.Empty || phase == ReviewPhase.Done || phase == ReviewPhase.Ready) prepare()
     }
 
     private suspend fun nextDue(): Instant? =
         study.observeNextDue(study.now()).first()?.let(Instant::ofEpochMilli)
 
     companion object {
+        private const val MAX_SESSION = 500
+        val SESSION_SIZES = listOf(10, 20, 30, 50, 0)
+
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer { container.let { ReviewViewModel(it.lexicon, it.study, it.settings) } }
         }

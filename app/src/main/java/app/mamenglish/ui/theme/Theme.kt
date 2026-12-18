@@ -32,7 +32,7 @@ private val Blue40 = Color(0xFF3A5BA9)
 private val Blue80 = Color(0xFFB1C5FF)
 private val Blue90 = Color(0xFFDAE2FF)
 
-private val LightColors = lightColorScheme(
+internal val LightColors = lightColorScheme(
     primary = Green40, onPrimary = Color.White, primaryContainer = Green90, onPrimaryContainer = Green10,
     secondary = Amber40, onSecondary = Color.White, secondaryContainer = Amber90, onSecondaryContainer = Color(0xFF2C1600),
     tertiary = Blue40, onTertiary = Color.White, tertiaryContainer = Blue90, onTertiaryContainer = Color(0xFF00174A),
@@ -40,7 +40,7 @@ private val LightColors = lightColorScheme(
     surfaceContainerLow = Color(0xFFF0F5F0), surfaceContainer = Color(0xFFEAEFEA), surfaceContainerHigh = Color(0xFFE4EAE4),
 )
 
-private val DarkColors = darkColorScheme(
+internal val DarkColors = darkColorScheme(
     primary = Green80, onPrimary = Color(0xFF003826), primaryContainer = Green30, onPrimaryContainer = Green90,
     secondary = Amber80, onSecondary = Color(0xFF492900), secondaryContainer = Color(0xFF693C00), onSecondaryContainer = Amber90,
     tertiary = Blue80, onTertiary = Color(0xFF002A78), tertiaryContainer = Color(0xFF20438F), onTertiaryContainer = Blue90,

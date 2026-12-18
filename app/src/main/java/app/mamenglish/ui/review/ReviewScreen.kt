@@ -1,6 +1,11 @@
 package app.mamenglish.ui.review
 
 import android.text.format.DateUtils
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Button
+import androidx.compose.material.icons.rounded.Style
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -49,6 +54,7 @@ fun ReviewScreen(vm: ReviewViewModel = viewModel(factory = ReviewViewModel.Facto
         Box(Modifier.fillMaxSize().padding(padding)) {
             when (state.phase) {
                 ReviewPhase.Loading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
+                ReviewPhase.Ready -> ReadyToStart(state, onChoose = vm::chooseSize, onStart = vm::start)
                 ReviewPhase.Empty -> EmptyOrDone(
                     title = stringResource(R.string.review_empty_title),
                     body = stringResource(R.string.review_empty_body),
@@ -77,6 +83,44 @@ fun ReviewScreen(vm: ReviewViewModel = viewModel(factory = ReviewViewModel.Facto
                 }
             }
         }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ReadyToStart(state: ReviewUiState, onChoose: (Int) -> Unit, onStart: () -> Unit) {
+    val effective = if (state.sessionSize <= 0) state.dueCount else minOf(state.sessionSize, state.dueCount)
+    Column(
+        Modifier.fillMaxSize().padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Icon(Icons.Rounded.Style, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(64.dp))
+        Spacer(Modifier.height(12.dp))
+        Text(stringResource(R.string.review_due_count, state.dueCount), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+        Spacer(Modifier.height(20.dp))
+        Text(stringResource(R.string.review_session_size), style = MaterialTheme.typography.titleSmall)
+        Spacer(Modifier.height(8.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)) {
+            ReviewViewModel.SESSION_SIZES.forEach { n ->
+                FilterChip(
+                    selected = state.sessionSize == n,
+                    onClick = { onChoose(n) },
+                    label = { Text(if (n == 0) stringResource(R.string.review_size_all) else n.toString()) },
+                )
+            }
+        }
+        Spacer(Modifier.height(24.dp))
+        Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.review_start, effective))
+        }
+        Spacer(Modifier.height(8.dp))
+        Text(
+            stringResource(R.string.review_size_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            textAlign = TextAlign.Center,
+        )
     }
 }
 

@@ -3,6 +3,7 @@ package app.mamenglish
 import android.app.Application
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
 import androidx.lifecycle.viewmodel.CreationExtras
+import app.mamenglish.widget.startWidgetSync
 
 class MamApp : Application() {
     lateinit var container: AppContainer
@@ -11,6 +12,7 @@ class MamApp : Application() {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        startWidgetSync(this, container)
     }
 }
 

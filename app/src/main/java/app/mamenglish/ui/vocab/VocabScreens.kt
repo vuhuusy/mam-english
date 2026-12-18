@@ -19,6 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -31,6 +32,7 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Tab
@@ -202,7 +204,7 @@ fun VocabListScreen(
                         onStudy(app.mamenglish.ui.lesson.LessonViewModel.vocabSessionId(state.level, state.group, state.category?.id.orEmpty()))
                     },
                     icon = { Icon(Icons.Rounded.PlayArrow, null) },
-                    text = { Text(stringResource(R.string.vocab_study_next, minOf(remaining, app.mamenglish.ui.lesson.LessonViewModel.VOCAB_SESSION_SIZE))) },
+                    text = { Text(stringResource(R.string.vocab_study_next, minOf(remaining, state.newPerSession))) },
                 )
             }
         },
@@ -216,6 +218,17 @@ fun VocabListScreen(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 96.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
+            item(key = "session-size") {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.vocab_per_session), style = MaterialTheme.typography.labelLarge)
+                    Spacer(Modifier.width(8.dp))
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        items(app.mamenglish.ui.lesson.LessonViewModel.NEW_PER_SESSION_CHOICES) { n ->
+                            FilterChip(selected = state.newPerSession == n, onClick = { vm.setNewPerSession(n) }, label = { Text("$n") })
+                        }
+                    }
+                }
+            }
             items(state.items, key = { it.id }) { item ->
                 if (expanded == item.id) {
                     Column(Modifier.clickable { expanded = null }) { WordCard(item.toWord()) }
@@ -253,4 +266,53 @@ private fun VocabRow(item: VocabItem, learned: Boolean, onClick: () -> Unit) {
         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         modifier = Modifier.clickable(onClick = onClick),
     )
+}
+
+@Composable
+fun VocabItemScreen(
+    onBack: () -> Unit,
+    onOpenDictionary: (word: String) -> Unit,
+    onOpenList: (level: String, topic: String) -> Unit,
+    vm: VocabItemViewModel = viewModel(factory = VocabItemViewModel.Factory),
+) {
+    val state by vm.state.collectAsStateWithLifecycle()
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.widget_word_name)) },
+                navigationIcon = {
+                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back)) }
+                },
+            )
+        },
+    ) { padding ->
+        val item = state.item
+        if (state.loading || item == null) {
+            Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
+                if (state.loading) CircularProgressIndicator() else Text(stringResource(R.string.vocab_item_missing))
+            }
+            return@Scaffold
+        }
+        Column(
+            Modifier.fillMaxSize().padding(padding).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                Pill(item.level)
+                if (state.learned) {
+                    Icon(Icons.Rounded.CheckCircle, null, tint = Feedback.correct)
+                    Text(stringResource(R.string.vocab_learned), style = MaterialTheme.typography.labelLarge)
+                }
+            }
+            WordCard(item.toWord())
+            if (item.type == "word") {
+                OutlinedButton(onClick = { onOpenDictionary(item.text) }, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.vocab_item_dictionary))
+                }
+            }
+            Button(onClick = { onOpenList(item.level, item.topic) }, modifier = Modifier.fillMaxWidth()) {
+                Text(stringResource(R.string.vocab_item_study_topic))
+            }
+        }
+    }
 }
