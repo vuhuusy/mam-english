@@ -268,6 +268,7 @@ private fun VocabRow(item: VocabItem, learned: Boolean, onClick: () -> Unit) {
     )
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun VocabItemScreen(
     onBack: () -> Unit,
