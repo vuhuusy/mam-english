@@ -68,13 +68,8 @@
     <string name="pairs_done">You got %1$d of %2$d</string>
     <string name="dict_title">Dictionary</string>
     <string name="dict_hint">Type an English or Vietnamese word</string>
-    <string name="dict_intro">Search the course words, or open the full entry on Cambridge Dictionary.</string>
-    <string name="dict_no_local">\"%1$s\" is not in the course. Try Cambridge.</string>
-    <string name="dict_cambridge_vi">Cambridge English–Vietnamese</string>
-    <string name="dict_cambridge_en">Cambridge English</string>
-    <string name="dict_cambridge_inapp">View in app</string>
-    <string name="dict_cambridge_not_found">No Cambridge entry found.</string>
-    <string name="dict_cambridge_failed">Could not load from Cambridge: %1$s</string>
+    <string name="dict_intro">Search the course words, or install the offline dictionary pack for full English–English and English–Vietnamese entries.</string>
+    <string name="dict_no_local">\"%1$s\" is not in the course. Install the offline dictionary pack for full entries.</string>
     <string name="shadow_action">Say it</string>
     <string name="shadow_prompt">Say: %1$s</string>
     <string name="shadow_result">Heard: \"%1$s\" · %2$d%% match</string>

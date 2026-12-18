@@ -10,7 +10,7 @@ App Android (Kotlin + Jetpack Compose) học tiếng Anh cho người mất gố
 | Thẻ từ | IPA (giọng Mỹ), từ loại, nghĩa VI/EN, câu ví dụ song ngữ, nghe thường và nghe chậm (TTS), nút “Nói theo” (shadowing). |
 | Ôn tập | FSRS-6 lên lịch, xen kẽ chủ đề, dạng bài khó dần theo độ ổn định trí nhớ, tự chấm điểm. |
 | Phát âm | Bảng 42 âm IPA (giọng Mỹ, theo ký hiệu của Cambridge) với mẹo so sánh với âm tiếng Việt, cùng bài luyện nghe phân biệt cặp âm dễ nhầm (ship/sheep, think/sink…). |
-| Từ điển | Từ điển offline Anh–Anh và Anh–Việt (gói SQLite tải hoặc nhập một lần): phiên âm Anh/Mỹ, nghĩa theo từ loại, từ đồng nghĩa và trái nghĩa, nhãn NGSL/NAWL, câu ví dụ song ngữ, tra ngược từ tiếng Việt. Vẫn mở được Cambridge bằng Custom Tab. |
+| Từ điển | Từ điển offline Anh–Anh và Anh–Việt (gói SQLite tải hoặc nhập một lần): phiên âm Anh/Mỹ, nghĩa theo từ loại, từ đồng nghĩa và trái nghĩa, nhãn NGSL/NAWL, câu ví dụ song ngữ, tra ngược từ tiếng Việt. |
 
 ## Phương pháp học và cách app áp dụng
 
@@ -24,7 +24,7 @@ App Android (Kotlin + Jetpack Compose) học tiếng Anh cho người mất gố
 ```
 app/src/main/java/app/mamenglish/
 ├── domain/        Kotlin thuần, có unit test: srs/ (FSRS), practice/ (planner, grader, interleaver, shadowing), progress/ (streak)
-├── data/          content/ (JSON assets), db/ (Room), settings/ (DataStore), study/ (StudyRepository), dictionary/ (Cambridge)
+├── data/          content/ (JSON assets), db/ (Room), settings/ (DataStore), study/ (StudyRepository), dictionary/ (gói từ điển offline)
 ├── platform/      Speaker (TextToSpeech)
 ├── ui/            Compose + ViewModel theo từng màn hình; navigation type-safe (Navigation 2.8)
 └── AppContainer   DI thủ công
@@ -36,12 +36,6 @@ Một vài quyết định và đánh đổi:
 - **Nội dung đóng gói trong assets** và đi qua `ContentRepository`. Khi có backend, chỉ cần thêm remote source và cache vào Room mà không phải sửa UI.
 - **Lưu `review_log` đầy đủ** (rating, dạng bài, thời gian trả lời) để sau này tối ưu tham số FSRS riêng cho từng người dùng.
 
-## Cambridge Dictionary
-
-Cambridge không có API công khai miễn phí: key được cấp theo yêu cầu, và mặc định chỉ để đánh giá (evaluation). Vì vậy app:
-- luôn mở trang Cambridge (Anh–Việt / Anh–Anh) bằng Custom Tab, không sao chép nội dung, nên không cần license;
-- nếu có `CAMBRIDGE_API_KEY` lúc build (biến môi trường, `local.properties` hoặc GitHub secret), bật thêm nút “Xem trong app” để gọi `/api/v1/dictionaries/{dictCode}/search/first/`;
-- **không** scrape website, vì làm vậy vi phạm điều khoản và hỏng mỗi khi Cambridge đổi HTML.
 
 ## Build APK
 

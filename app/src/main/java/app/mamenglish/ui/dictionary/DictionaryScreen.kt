@@ -4,7 +4,6 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.webkit.WebView
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.browser.customtabs.CustomTabsIntent
@@ -17,13 +16,11 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Clear
 import androidx.compose.material.icons.rounded.CloudDownload
 import androidx.compose.material.icons.rounded.FileOpen
@@ -33,7 +30,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -55,13 +51,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.mamenglish.BuildConfig
 import app.mamenglish.R
 import app.mamenglish.data.content.ExplainLang
-import app.mamenglish.data.dictionary.CambridgeLinks
 import app.mamenglish.data.dictionary.pack.DictHit
 import app.mamenglish.data.dictionary.pack.DictionaryPackManager
 import app.mamenglish.ui.components.LocalSettings
@@ -114,20 +108,6 @@ fun DictionaryScreen(
                         onCancel = vm::cancelPack,
                     )
                 }
-            }
-            if (state.query.isNotBlank()) {
-                item {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilledTonalButton(onClick = { openUrl(context, CambridgeLinks.entryUrl(state.query, lang)) }) {
-                            Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, Modifier.padding(end = 6.dp))
-                            Text(stringResource(if (lang == ExplainLang.VI) R.string.dict_cambridge_vi else R.string.dict_cambridge_en))
-                        }
-                        if (state.apiEnabled) {
-                            OutlinedButton(onClick = vm::lookupCambridge) { Text(stringResource(R.string.dict_cambridge_inapp)) }
-                        }
-                    }
-                }
-                item { CambridgeResult(state.cambridge) }
             }
 
             if (packReady) {
@@ -249,36 +229,6 @@ fun failureText(f: DictionaryPackManager.Failure): Int = when (f) {
     DictionaryPackManager.Failure.IncompatibleVersion -> R.string.pack_err_version
     DictionaryPackManager.Failure.NoSpace -> R.string.pack_err_space
     DictionaryPackManager.Failure.Unknown -> R.string.error_generic
-}
-
-@Composable
-private fun CambridgeResult(state: CambridgeState) {
-    when (state) {
-        CambridgeState.Idle -> Unit
-        CambridgeState.Loading -> CircularProgressIndicator()
-        CambridgeState.NotFound -> Text(stringResource(R.string.dict_cambridge_not_found))
-        is CambridgeState.Failed -> Text(stringResource(R.string.dict_cambridge_failed, state.message), color = MaterialTheme.colorScheme.error)
-        is CambridgeState.Loaded -> CambridgeHtml(state.entry.entryContent.orEmpty())
-    }
-}
-
-/** Renders licensed API HTML. JavaScript stays disabled: the content is static markup. */
-@Composable
-private fun CambridgeHtml(html: String) {
-    val textColor = MaterialTheme.colorScheme.onSurface
-    val css = "body{font-family:sans-serif;color:rgb(${(textColor.red * 255).toInt()},${(textColor.green * 255).toInt()},${(textColor.blue * 255).toInt()});background:transparent}"
-    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
-        AndroidView(
-            factory = { ctx ->
-                WebView(ctx).apply {
-                    settings.javaScriptEnabled = false
-                    setBackgroundColor(android.graphics.Color.TRANSPARENT)
-                }
-            },
-            update = { it.loadDataWithBaseURL("https://dictionary.cambridge.org", "<style>$css</style>$html", "text/html", "utf-8", null) },
-            modifier = Modifier.fillMaxWidth().heightIn(min = 200.dp, max = 600.dp).padding(8.dp),
-        )
-    }
 }
 
 fun openUrl(context: Context, uri: Uri) {

@@ -24,7 +24,6 @@ jobs:
       contents: write   # needed only to attach APKs to a GitHub Release on tag pushes
     env:
       MAM_VERSION_CODE: ${{ github.run_number }}
-      CAMBRIDGE_API_KEY: ${{ secrets.CAMBRIDGE_API_KEY }}
       # Secrets can't be referenced in `if:` directly, so expose this one via job env.
       MAM_KEYSTORE_BASE64: ${{ secrets.MAM_KEYSTORE_BASE64 }}
     steps:

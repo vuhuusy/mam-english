@@ -5,7 +5,6 @@ import androidx.datastore.preferences.preferencesDataStore
 import androidx.room.Room
 import app.mamenglish.data.content.ContentRepository
 import app.mamenglish.data.db.AppDatabase
-import app.mamenglish.data.dictionary.CambridgeApiClient
 import app.mamenglish.data.dictionary.pack.DictionaryPackManager
 import app.mamenglish.data.dictionary.pack.OfflineDictionary
 import app.mamenglish.data.settings.SettingsRepository
@@ -55,8 +54,4 @@ class AppContainer(context: Context) {
 
     val dictionaryPack = DictionaryPackManager(app.filesDir, app.contentResolver, { http }, io, appScope)
     val offlineDictionary = OfflineDictionary(dictionaryPack, io)
-
-    val cambridgeApi: CambridgeApiClient by lazy {
-        CambridgeApiClient(http, BuildConfig.CAMBRIDGE_API_KEY, BuildConfig.CAMBRIDGE_DICT_CODE, io)
-    }
 }

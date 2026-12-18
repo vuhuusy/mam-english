@@ -1,6 +1,5 @@
 package app.mamenglish.ui.dictionary
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,14 +15,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -40,7 +37,6 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -61,7 +57,6 @@ import androidx.navigation.toRoute
 import app.mamenglish.R
 import app.mamenglish.container
 import app.mamenglish.data.content.ExplainLang
-import app.mamenglish.data.dictionary.CambridgeLinks
 import app.mamenglish.data.dictionary.pack.DictEntry
 import app.mamenglish.data.dictionary.pack.OfflineDictionary
 import app.mamenglish.data.dictionary.pack.SentencePair
@@ -76,7 +71,6 @@ import app.mamenglish.ui.theme.WordStyle
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
 
 data class DictEntryUiState(
     val loading: Boolean = true,
@@ -121,7 +115,6 @@ fun DictEntryScreen(
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val lang = LocalSettings.current.explainLang
-    val context = LocalContext.current
     // Keys of sections the learner expanded ("show all senses").
     val expanded = remember { mutableStateListOf<String>() }
 
@@ -171,12 +164,6 @@ fun DictEntryScreen(
                             }
                         }
                     }
-                }
-            }
-            item {
-                FilledTonalButton(onClick = { openUrl(context, CambridgeLinks.entryUrl(entry.word, lang)) }) {
-                    Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, Modifier.padding(end = 6.dp))
-                    Text(stringResource(if (lang == ExplainLang.VI) R.string.dict_cambridge_vi else R.string.dict_cambridge_en))
                 }
             }
             item {

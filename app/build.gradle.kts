@@ -28,8 +28,6 @@ android {
         versionCode = (secret("MAM_VERSION_CODE") ?: "1").toInt()
         versionName = secret("MAM_VERSION_NAME") ?: "0.1.0"
 
-        buildConfigField("String", "CAMBRIDGE_API_KEY", "\"${secret("CAMBRIDGE_API_KEY").orEmpty()}\"")
-        buildConfigField("String", "CAMBRIDGE_DICT_CODE", "\"${secret("CAMBRIDGE_DICT_CODE") ?: "british"}\"")
         // Offline dictionary pack (built by .github/workflows/dictionary.yml). Direct download only works
         // when the hosting is public; for a private repo the app offers "import downloaded file" instead.
         buildConfigField(

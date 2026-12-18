@@ -68,13 +68,8 @@
     <string name="pairs_done">Bạn phân biệt đúng %1$d / %2$d</string>
     <string name="dict_title">Từ điển</string>
     <string name="dict_hint">Nhập từ tiếng Anh hoặc tiếng Việt</string>
-    <string name="dict_intro">Tìm trong các từ của khoá học, hoặc tra đầy đủ trên Cambridge Dictionary.</string>
-    <string name="dict_no_local">Không có \"%1$s\" trong khoá học. Hãy tra trên Cambridge.</string>
-    <string name="dict_cambridge_vi">Cambridge Anh–Việt</string>
-    <string name="dict_cambridge_en">Cambridge Anh–Anh</string>
-    <string name="dict_cambridge_inapp">Xem trong app</string>
-    <string name="dict_cambridge_not_found">Cambridge không có mục từ này.</string>
-    <string name="dict_cambridge_failed">Không tải được từ Cambridge: %1$s</string>
+    <string name="dict_intro">Tìm trong các từ của khoá học, hoặc cài gói từ điển offline để tra đầy đủ Anh–Anh và Anh–Việt.</string>
+    <string name="dict_no_local">Không có \"%1$s\" trong khoá học. Cài gói từ điển offline để tra đầy đủ.</string>
     <string name="shadow_action">Nói theo</string>
     <string name="shadow_prompt">Hãy nói: %1$s</string>
     <string name="shadow_result">Máy nghe được: \"%1$s\" · khớp %2$d%%</string>

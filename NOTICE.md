@@ -34,7 +34,6 @@ GPLv3 is the license under which both can be combined, so the code, the generate
 | [NGSL 1.2 / NAWL 1.2](https://www.newgeneralservicelist.com) (Browne, C., Culligan, B. 2013) | core / academic word tags | CC BY-SA 4.0 |
 | [Tatoeba](https://tatoeba.org) | English–Vietnamese example sentences | CC BY 2.0 FR |
 | [wordfreq](https://github.com/rspeer/wordfreq) (Robyn Speer) | frequency ranking | CC BY-SA 4.0 (data) |
-| Cambridge Dictionary | opened as a web link only; no content is copied | — |
 
 The course lessons in `scripts/content/` and the IPA tips were written for this project.
 
