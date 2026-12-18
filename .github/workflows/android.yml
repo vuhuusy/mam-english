@@ -24,6 +24,8 @@ jobs:
       contents: write   # needed only to attach APKs to a GitHub Release on tag pushes
     env:
       MAM_VERSION_CODE: ${{ github.run_number }}
+      # Release builds take their versionName from the tag (v0.4.0 -> 0.4.0).
+      MAM_VERSION_NAME: ${{ inputs.release_tag || (startsWith(github.ref, 'refs/tags/v') && github.ref_name || '') }}
       # Secrets can't be referenced in `if:` directly, so expose this one via job env.
       MAM_KEYSTORE_BASE64: ${{ secrets.MAM_KEYSTORE_BASE64 }}
     steps:

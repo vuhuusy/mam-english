@@ -26,7 +26,7 @@ android {
         minSdk = 26
         targetSdk = 35
         versionCode = (secret("MAM_VERSION_CODE") ?: "1").toInt()
-        versionName = secret("MAM_VERSION_NAME") ?: "0.1.0"
+        versionName = secret("MAM_VERSION_NAME")?.removePrefix("v")?.takeIf { it.isNotBlank() } ?: "0.1.0"
 
         // Offline dictionary pack (built by .github/workflows/dictionary.yml). Direct download only works
         // when the hosting is public; for a private repo the app offers "import downloaded file" instead.
