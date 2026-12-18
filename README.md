@@ -48,12 +48,21 @@ Cambridge không có API công khai miễn phí: key được cấp theo yêu c�
 ### GitHub Actions (khuyến nghị)
 Push lên GitHub. Workflow `.github/workflows/android.yml` chạy kiểm tra nội dung, unit test, rồi `assembleDebug` và `assembleRelease`, và upload APK làm artifact. Khi push tag `v*`, APK release được gắn vào GitHub Release.
 
-Ký release (tuỳ chọn). Tạo keystore một lần:
+**Ký release (bắt buộc để cập nhật đè).** Android chỉ cho cài bản mới đè lên bản cũ khi cả hai được ký bằng *cùng một khoá*. Workflow sẽ từ chối build bản release nếu chưa có khoá. Tạo khoá một lần trên máy của bạn:
 ```bash
-keytool -genkeypair -v -keystore release.jks -alias mam -keyalg RSA -keysize 2048 -validity 10000
-base64 -w0 release.jks   # dán vào secret MAM_KEYSTORE_BASE64
+keytool -genkeypair -v -keystore mam-release.jks -alias mam -keyalg RSA -keysize 4096 -validity 10000
+base64 -w0 mam-release.jks > mam-release.jks.b64
 ```
-Các secret cần có: `MAM_KEYSTORE_BASE64`, `MAM_KEYSTORE_PASSWORD`, `MAM_KEY_ALIAS`, `MAM_KEY_PASSWORD`. Nếu không có, bản release được ký bằng debug key: vẫn cài sideload được nhưng không đưa lên Play Store được.
+Keystore mặc định là PKCS12, nên mật khẩu khoá trùng với mật khẩu keystore. Sau đó thêm 4 secret trong Settings → Secrets and variables → Actions (hoặc dùng `gh secret set NAME -R vuhuusy/mam-english`):
+
+| Secret | Giá trị |
+|---|---|
+| `MAM_KEYSTORE_BASE64` | nội dung file `mam-release.jks.b64` |
+| `MAM_KEYSTORE_PASSWORD` | mật khẩu keystore |
+| `MAM_KEY_ALIAS` | `mam` |
+| `MAM_KEY_PASSWORD` | mật khẩu keystore (giống trên) |
+
+**Cất `mam-release.jks` và mật khẩu ở nơi an toàn, ngoài repo.** Mất khoá thì không thể phát hành bản cập nhật cho máy đã cài; người dùng sẽ phải gỡ app và mất tiến độ học.
 
 ### Build trên máy
 Cần JDK 17 và Android SDK (API 35). Tạo `local.properties` với `sdk.dir=/path/to/Android/Sdk`, rồi chạy:
