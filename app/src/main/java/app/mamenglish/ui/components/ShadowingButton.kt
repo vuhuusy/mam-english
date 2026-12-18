@@ -40,7 +40,9 @@ fun ShadowingButton(target: String, modifier: Modifier = Modifier) {
     val accent = LocalSettings.current.accent
     var heard by rememberSaveable(target) { mutableStateOf<String?>(null) }
     var unavailable by rememberSaveable { mutableStateOf(false) }
+    val sound = LocalSound.current
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        sound?.release()
         if (result.resultCode == Activity.RESULT_OK) {
             heard = result.data
                 ?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
@@ -59,8 +61,10 @@ fun ShadowingButton(target: String, modifier: Modifier = Modifier) {
                 putExtra(RecognizerIntent.EXTRA_PROMPT, prompt)
             }
             try {
+                sound?.hold() // keep the microphone free of our own music
                 launcher.launch(intent)
             } catch (_: ActivityNotFoundException) {
+                sound?.release()
                 unavailable = true
             }
         }) {

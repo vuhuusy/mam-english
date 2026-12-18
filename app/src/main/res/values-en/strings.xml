@@ -170,6 +170,17 @@
     <string name="widget_word_title">Word of the day · %1$s</string>
     <string name="widget_next_word">Another ›</string>
     <string name="widget_word_loading">Loading…</string>
+    <string name="settings_sound">Music &amp; sounds</string>
+    <string name="settings_sound_body">Background music ducks while words are spoken, pauses for speaking practice and calls, and gives way when you play music in another app.</string>
+    <string name="settings_music">Background music</string>
+    <string name="settings_music_volume">Music volume: %1$d%%</string>
+    <string name="settings_sfx">Sound effects</string>
+    <string name="settings_sfx_body">Chimes for right/wrong answers and finished sessions.</string>
+    <string name="music_lofi">🎧 Chill lo-fi</string>
+    <string name="music_piano">🎹 Calm piano</string>
+    <string name="music_ambient">🌧️ Rain &amp; ambience</string>
+    <string name="music_turn_on">Turn music on</string>
+    <string name="music_turn_off">Turn music off</string>
     <string-array name="methods_vi">
         <item>Lặp lại ngắt quãng (FSRS): mỗi từ được hẹn ôn đúng lúc bạn sắp quên, nên ôn ít mà nhớ lâu.</item>
         <item>Chủ động nhớ lại: bạn luôn phải tự nhớ ra đáp án thay vì chỉ đọc lại. Bài tập khó dần từ chọn nghĩa, nghe chọn từ đến tự gõ từ.</item>

@@ -11,6 +11,7 @@ import app.mamenglish.data.settings.SettingsRepository
 import app.mamenglish.data.study.StudyRepository
 import app.mamenglish.data.vocab.LexiconRepository
 import app.mamenglish.data.vocab.VocabRepository
+import app.mamenglish.platform.SoundManager
 import app.mamenglish.platform.Speaker
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -44,6 +45,7 @@ class AppContainer(context: Context) {
     val vocab = VocabRepository(app, io)
     val lexicon = LexiconRepository(content, vocab)
     val speaker = Speaker(app)
+    val sound = SoundManager(app, settings, speaker, appScope)
 
     private val http: OkHttpClient by lazy {
         OkHttpClient.Builder()

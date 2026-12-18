@@ -11,6 +11,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.mamenglish.data.settings.UserSettings
 import app.mamenglish.ui.components.LocalSettings
+import app.mamenglish.ui.components.LocalSound
 import app.mamenglish.ui.components.LocalSpeaker
 import app.mamenglish.ui.navigation.MamNavHost
 import app.mamenglish.ui.theme.MamTheme
@@ -33,6 +34,7 @@ class MainActivity : ComponentActivity() {
                 CompositionLocalProvider(
                     LocalSettings provides settings,
                     LocalSpeaker provides container.speaker,
+                    LocalSound provides container.sound,
                 ) {
                     val link by deepLink.collectAsStateWithLifecycle()
                     MamNavHost(deepLink = link, onDeepLinkHandled = { deepLink.value = null })
@@ -51,8 +53,14 @@ class MainActivity : ComponentActivity() {
         deepLink.value = dest to intent.getStringExtra(DeepLink.EXTRA_ITEM)
     }
 
+    override fun onStart() {
+        super.onStart()
+        (application as MamApp).container.sound.setForeground(true)
+    }
+
     override fun onStop() {
         super.onStop()
         (application as MamApp).container.speaker.stop()
+        (application as MamApp).container.sound.setForeground(false)
     }
 }

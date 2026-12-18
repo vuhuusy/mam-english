@@ -33,7 +33,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import app.mamenglish.platform.SoundManager
+import app.mamenglish.ui.components.LocalSound
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -171,6 +174,8 @@ private fun LearnStep(state: LessonUiState, onNext: () -> Unit, onPrev: () -> Un
 
 @Composable
 private fun Summary(state: LessonUiState, onClose: () -> Unit) {
+    val sound = LocalSound.current
+    LaunchedEffect(Unit) { sound?.play(SoundManager.Effect.Complete) }
     Column(
         Modifier.fillMaxSize().padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

@@ -33,6 +33,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
+import app.mamenglish.platform.SoundManager
+import app.mamenglish.ui.components.LocalSound
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -97,8 +100,15 @@ fun ExerciseView(
         if (type == ExerciseType.ListeningChoice || type == ExerciseType.MeaningChoice) speak(state.target.text, false)
     }
     // After answering, always reinforce the correct form by sound (dual coding: form + sound + meaning).
+    val sound = LocalSound.current
+    val effects = LocalSettings.current.soundEffects
     LaunchedEffect(state.answer != null) {
-        if (state.answer != null && type != ExerciseType.MeaningChoice) speak(state.target.text, false)
+        val answer = state.answer ?: return@LaunchedEffect
+        sound?.play(if (answer.correct) SoundManager.Effect.Correct else SoundManager.Effect.Wrong)
+        if (type != ExerciseType.MeaningChoice) {
+            if (effects) delay(450) // let the chime finish before the word is spoken
+            speak(state.target.text, false)
+        }
     }
 
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {

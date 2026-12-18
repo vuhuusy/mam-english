@@ -31,12 +31,14 @@ import app.mamenglish.R
 import app.mamenglish.data.content.ExplainLang
 import app.mamenglish.data.content.Word
 import app.mamenglish.data.settings.UserSettings
+import app.mamenglish.platform.SoundManager
 import app.mamenglish.platform.Speaker
 import app.mamenglish.ui.theme.IpaStyle
 import app.mamenglish.ui.theme.WordStyle
 
 val LocalSettings = staticCompositionLocalOf { UserSettings() }
 val LocalSpeaker = staticCompositionLocalOf<Speaker?> { null }
+val LocalSound = staticCompositionLocalOf<SoundManager?> { null }
 
 /** Returns a speak function bound to the user's accent and rate preferences. */
 @Composable

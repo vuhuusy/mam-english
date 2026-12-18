@@ -9,6 +9,7 @@ import app.mamenglish.container
 import app.mamenglish.data.content.ContentRepository
 import app.mamenglish.data.content.CourseUnit
 import app.mamenglish.data.content.Lesson
+import app.mamenglish.data.settings.SettingsRepository
 import app.mamenglish.data.study.StudyRepository
 import app.mamenglish.domain.progress.Streak
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -19,6 +20,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import java.time.Clock
 import java.time.Duration
 import java.time.Instant
@@ -45,6 +47,7 @@ class PathViewModel(
     content: ContentRepository,
     study: StudyRepository,
     private val clock: Clock,
+    private val settings: SettingsRepository,
 ) : ViewModel() {
 
     /** Due counts depend on wall-clock time, not just DB changes, so re-query every minute. */
@@ -90,9 +93,13 @@ class PathViewModel(
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PathUiState())
 
+    fun setMusic(on: Boolean) {
+        viewModelScope.launch { settings.setMusicEnabled(on) }
+    }
+
     companion object {
         val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer { container.let { PathViewModel(it.content, it.study, it.clock) } }
+            initializer { container.let { PathViewModel(it.content, it.study, it.clock, it.settings) } }
         }
     }
 }

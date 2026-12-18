@@ -11,6 +11,8 @@ App Android (Kotlin + Jetpack Compose) học tiếng Anh cho người mất gố
 | Ôn tập | FSRS-6 lên lịch, xen kẽ chủ đề, dạng bài khó dần theo độ ổn định trí nhớ, tự chấm điểm. |
 | Phát âm | Bảng 42 âm IPA (giọng Mỹ, theo ký hiệu của Cambridge) với mẹo so sánh với âm tiếng Việt, cùng bài luyện nghe phân biệt cặp âm dễ nhầm (ship/sheep, think/sink…). |
 | Từ điển | Từ điển offline Anh–Anh và Anh–Việt (gói SQLite tải hoặc nhập một lần): phiên âm Anh/Mỹ, nghĩa theo từ loại, từ đồng nghĩa và trái nghĩa, nhãn NGSL/NAWL, câu ví dụ song ngữ, tra ngược từ tiếng Việt. |
+| Âm thanh | 3 bản nhạc nền lặp liền mạch (lo-fi, piano, mưa & không gian), tự nhỏ lại khi app đọc từ và dừng khi luyện nói; hiệu ứng đúng/sai/hoàn thành. Bật/tắt nhanh ở màn hình chính, chỉnh trong Cài đặt. |
+| Widget | Ôn tập hôm nay (thẻ đến hạn, chuỗi ngày), Từ mỗi ngày, Lối tắt. |
 
 ## Phương pháp học và cách app áp dụng
 
@@ -85,6 +87,14 @@ Trong app có hai cách cài gói:
 App tự giải nén, kiểm tra `schema_version`, rồi thay file cũ bằng thao tác đổi tên nguyên tử (atomic rename).
 
 Test nhanh pipeline bằng dữ liệu mẫu: `python3 scripts/dictionary/test_build_dict.py`.
+
+## Âm thanh
+
+Nhạc nền và hiệu ứng trong `app/src/main/res/raw/` được tổng hợp hoàn toàn bằng code (không dùng sample), nên là tác phẩm gốc theo cùng giấy phép GPL của dự án. Muốn chỉnh giai điệu, tempo hay âm lượng thì sửa `scripts/audio/make_audio.py` rồi chạy lại:
+
+```bash
+python3 scripts/audio/make_audio.py --out app/src/main/res/raw   # cần numpy, scipy, ffmpeg (libvorbis)
+```
 
 ## Sửa nội dung
 

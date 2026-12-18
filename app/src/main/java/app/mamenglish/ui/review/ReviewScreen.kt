@@ -28,7 +28,10 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import app.mamenglish.platform.SoundManager
+import app.mamenglish.ui.components.LocalSound
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -60,11 +63,15 @@ fun ReviewScreen(vm: ReviewViewModel = viewModel(factory = ReviewViewModel.Facto
                     body = stringResource(R.string.review_empty_body),
                     nextDue = state.nextDue,
                 )
-                ReviewPhase.Done -> EmptyOrDone(
-                    title = stringResource(R.string.review_done_title),
-                    body = stringResource(R.string.review_done_body, state.correct, state.done),
-                    nextDue = state.nextDue,
-                )
+                ReviewPhase.Done -> {
+                    val sound = LocalSound.current
+                    LaunchedEffect(Unit) { sound?.play(SoundManager.Effect.Complete) }
+                    EmptyOrDone(
+                        title = stringResource(R.string.review_done_title),
+                        body = stringResource(R.string.review_done_body, state.correct, state.done),
+                        nextDue = state.nextDue,
+                    )
+                }
                 ReviewPhase.Active -> Column(Modifier.fillMaxSize()) {
                     LinearProgressIndicator(
                         progress = { state.done.toFloat() / state.total.coerceAtLeast(1) },

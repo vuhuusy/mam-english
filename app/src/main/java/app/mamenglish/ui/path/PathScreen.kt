@@ -22,6 +22,8 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.MusicOff
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Spa
 import androidx.compose.material.icons.rounded.Style
@@ -75,6 +77,13 @@ fun PathScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.app_name)) },
                 actions = {
+                    val music = LocalSettings.current.musicEnabled
+                    IconButton(onClick = { vm.setMusic(!music) }) {
+                        Icon(
+                            if (music) Icons.Rounded.MusicNote else Icons.Rounded.MusicOff,
+                            contentDescription = stringResource(if (music) R.string.music_turn_off else R.string.music_turn_on),
+                        )
+                    }
                     IconButton(onClick = onOpenSettings) {
                         Icon(Icons.Rounded.Settings, contentDescription = stringResource(R.string.settings_title))
                     }

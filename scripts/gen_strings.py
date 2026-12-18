@@ -173,6 +173,17 @@ S = {
  "widget_word_title": ("Từ mỗi ngày · %1$s", "Word of the day · %1$s"),
  "widget_next_word": ("Từ khác ›", "Another ›"),
  "widget_word_loading": ("Đang tải…", "Loading…"),
+ "settings_sound": ("Âm nhạc & âm thanh", "Music & sounds"),
+ "settings_sound_body": ("Nhạc nền tự nhỏ lại khi app đọc từ, tạm dừng khi bạn luyện nói hoặc có cuộc gọi, và nhường chỗ khi bạn mở nhạc ở ứng dụng khác.", "Background music ducks while words are spoken, pauses for speaking practice and calls, and gives way when you play music in another app."),
+ "settings_music": ("Nhạc nền", "Background music"),
+ "settings_music_volume": ("Âm lượng nhạc: %1$d%%", "Music volume: %1$d%%"),
+ "settings_sfx": ("Hiệu ứng âm thanh", "Sound effects"),
+ "settings_sfx_body": ("Tiếng báo đúng/sai và khi hoàn thành bài.", "Chimes for right/wrong answers and finished sessions."),
+ "music_lofi": ("🎧 Lo-fi nhẹ nhàng", "🎧 Chill lo-fi"),
+ "music_piano": ("🎹 Piano thư giãn", "🎹 Calm piano"),
+ "music_ambient": ("🌧️ Mưa & không gian", "🌧️ Rain & ambience"),
+ "music_turn_on": ("Bật nhạc nền", "Turn music on"),
+ "music_turn_off": ("Tắt nhạc nền", "Turn music off"),
 }
 
 ARRAYS = {

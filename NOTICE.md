@@ -35,7 +35,7 @@ GPLv3 is the license under which both can be combined, so the code, the generate
 | [Tatoeba](https://tatoeba.org) | English–Vietnamese example sentences | CC BY 2.0 FR |
 | [wordfreq](https://github.com/rspeer/wordfreq) (Robyn Speer) | frequency ranking | CC BY-SA 4.0 (data) |
 
-The course lessons in `scripts/content/` and the IPA tips were written for this project.
+The course lessons in `scripts/content/` and the IPA tips were written for this project. The background music and sound effects in `app/src/main/res/raw/` are original works synthesised by `scripts/audio/make_audio.py` (no third-party samples).
 
 ## Libraries
 

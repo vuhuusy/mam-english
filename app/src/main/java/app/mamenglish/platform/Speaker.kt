@@ -2,6 +2,7 @@ package app.mamenglish.platform
 
 import android.content.Context
 import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
 import android.util.Log
 import app.mamenglish.data.settings.Accent
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,11 +23,34 @@ class Speaker(context: Context) {
     private val _status = MutableStateFlow(Status.Initializing)
     val status: StateFlow<Status> = _status.asStateFlow()
 
+    private val _speaking = MutableStateFlow(false)
+
+    /** True while an utterance is playing; background music ducks under it. */
+    val speaking: StateFlow<Boolean> = _speaking.asStateFlow()
+
     private var currentAccent: Accent? = null
+
+    /** Id of the latest utterance; with QUEUE_FLUSH, callbacks for older ones may arrive late. */
+    @Volatile private var current: String? = null
+    private var counter = 0
+
+    private fun finished(utteranceId: String?) {
+        if (utteranceId == current) _speaking.value = false
+    }
 
     private val tts: TextToSpeech = TextToSpeech(context.applicationContext) { code ->
         _status.value = if (code == TextToSpeech.SUCCESS) Status.Ready else Status.Unavailable
         if (code == TextToSpeech.SUCCESS) applyAccent(Accent.US)
+    }.apply {
+        // Callbacks arrive on a binder thread; MutableStateFlow is thread-safe.
+        setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+            override fun onStart(utteranceId: String?) { if (utteranceId == current) _speaking.value = true }
+            override fun onDone(utteranceId: String?) = finished(utteranceId)
+            override fun onStop(utteranceId: String?, interrupted: Boolean) = finished(utteranceId)
+            @Deprecated("Deprecated in Java")
+            override fun onError(utteranceId: String?) = finished(utteranceId)
+            override fun onError(utteranceId: String?, errorCode: Int) = finished(utteranceId)
+        })
     }
 
     private fun applyAccent(accent: Accent): Boolean {
@@ -42,12 +66,15 @@ class Speaker(context: Context) {
         if (_status.value == Status.Initializing || _status.value == Status.Unavailable) return
         if (!applyAccent(accent)) return
         tts.setSpeechRate(rate)
-        val result = tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, text.hashCode().toString())
+        val id = "u${++counter}"
+        current = id
+        val result = tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, id)
         if (result == TextToSpeech.ERROR) Log.w(TAG, "TTS speak failed for '$text'")
     }
 
     fun stop() {
         tts.stop()
+        _speaking.value = false
     }
 
     private companion object {
