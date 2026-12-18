@@ -1,0 +1,104 @@
+package app.mamenglish.data.db
+
+import androidx.room.Dao
+import androidx.room.Database
+import androidx.room.Entity
+import androidx.room.Index
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
+import androidx.room.PrimaryKey
+import androidx.room.Query
+import androidx.room.RoomDatabase
+import androidx.room.Transaction
+import androidx.room.Upsert
+import kotlinx.coroutines.flow.Flow
+
+/** SRS state of one vocabulary item. Mirrors [app.mamenglish.domain.srs.SrsCard] plus counters. */
+@Entity(tableName = "card", indices = [Index("dueAt")])
+data class CardEntity(
+    @PrimaryKey val wordId: String,
+    val phase: Int,
+    val step: Int?,
+    val stability: Double?,
+    val difficulty: Double?,
+    val dueAt: Long,
+    val lastReviewAt: Long?,
+    val reps: Int,
+    val lapses: Int,
+)
+
+/** Append-only review history; kept so FSRS parameters can be optimised per user later. */
+@Entity(tableName = "review_log", indices = [Index("wordId"), Index("reviewedAt")])
+data class ReviewLogEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val wordId: String,
+    val rating: Int,
+    val exerciseType: String,
+    val elapsedMs: Long,
+    val reviewedAt: Long,
+)
+
+@Entity(tableName = "lesson_progress")
+data class LessonProgressEntity(
+    @PrimaryKey val lessonId: String,
+    val completedAt: Long,
+    val bestScorePercent: Int,
+)
+
+@Dao
+abstract class StudyDao {
+    @Query("SELECT * FROM card WHERE wordId = :wordId")
+    abstract suspend fun card(wordId: String): CardEntity?
+
+    @Query("SELECT * FROM card WHERE wordId IN (:ids)")
+    abstract suspend fun cards(ids: List<String>): List<CardEntity>
+
+    @Query("SELECT * FROM card WHERE dueAt <= :now ORDER BY dueAt LIMIT :limit")
+    abstract suspend fun dueCards(now: Long, limit: Int): List<CardEntity>
+
+    @Query("SELECT COUNT(*) FROM card WHERE dueAt <= :now")
+    abstract fun observeDueCount(now: Long): Flow<Int>
+
+    /** Cards that survived at least one day-scale interval count as "learned". */
+    @Query("SELECT COUNT(*) FROM card WHERE phase = 2")
+    abstract fun observeLearnedCount(): Flow<Int>
+
+    @Query("SELECT COUNT(*) FROM card")
+    abstract fun observeCardCount(): Flow<Int>
+
+    @Query("SELECT MIN(dueAt) FROM card WHERE dueAt > :now")
+    abstract fun observeNextDue(now: Long): Flow<Long?>
+
+    @Upsert
+    abstract suspend fun upsertCard(card: CardEntity)
+
+    @Insert
+    abstract suspend fun insertLog(log: ReviewLogEntity)
+
+    @Transaction
+    open suspend fun saveReview(card: CardEntity, log: ReviewLogEntity) {
+        upsertCard(card)
+        insertLog(log)
+    }
+
+    @Query("SELECT reviewedAt FROM review_log WHERE reviewedAt >= :since")
+    abstract fun observeActivitySince(since: Long): Flow<List<Long>>
+
+    @Query("SELECT * FROM lesson_progress")
+    abstract fun observeLessonProgress(): Flow<List<LessonProgressEntity>>
+
+    @Query("SELECT * FROM lesson_progress WHERE lessonId = :lessonId")
+    abstract suspend fun lessonProgress(lessonId: String): LessonProgressEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    abstract suspend fun saveLessonProgress(p: LessonProgressEntity)
+}
+
+@Database(
+    entities = [CardEntity::class, ReviewLogEntity::class, LessonProgressEntity::class],
+    version = 1,
+    exportSchema = true,
+)
+abstract class AppDatabase : RoomDatabase() {
+    abstract fun studyDao(): StudyDao
+}

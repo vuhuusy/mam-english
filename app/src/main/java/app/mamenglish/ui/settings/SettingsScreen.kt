@@ -1,0 +1,192 @@
+package app.mamenglish.ui.settings
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.material3.Slider
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import app.mamenglish.BuildConfig
+import app.mamenglish.R
+import app.mamenglish.container
+import app.mamenglish.data.content.ExplainLang
+import app.mamenglish.data.settings.Accent
+import app.mamenglish.data.settings.SettingsRepository
+import app.mamenglish.data.settings.ThemeMode
+import app.mamenglish.ui.components.LocalSettings
+import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
+
+class SettingsViewModel(private val repo: SettingsRepository) : ViewModel() {
+    private fun save(block: suspend (SettingsRepository) -> Unit) {
+        viewModelScope.launch { block(repo) }
+    }
+
+    fun setLang(v: ExplainLang) = save { it.setExplainLang(v) }
+    fun setAccent(v: Accent) = save { it.setAccent(v) }
+    fun setRate(v: Float) = save { it.setSpeechRate(v) }
+    fun setLimit(v: Int) = save { it.setDailyReviewLimit(v) }
+    fun setRetention(v: Float) = save { it.setDesiredRetention(v) }
+    fun setTheme(v: ThemeMode) = save { it.setThemeMode(v) }
+    fun setDynamic(v: Boolean) = save { it.setDynamicColor(v) }
+
+    companion object {
+        val Factory: ViewModelProvider.Factory = viewModelFactory {
+            initializer { SettingsViewModel(container.settings) }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SettingsScreen(onBack: () -> Unit, vm: SettingsViewModel = viewModel(factory = SettingsViewModel.Factory)) {
+    val s = LocalSettings.current
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.settings_title)) },
+                navigationIcon = {
+                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back)) }
+                },
+            )
+        },
+    ) { padding ->
+        Column(
+            Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
+        ) {
+            Section(stringResource(R.string.settings_explain_lang), stringResource(R.string.settings_explain_lang_body)) {
+                Segmented(
+                    options = listOf(ExplainLang.VI to "Tiếng Việt", ExplainLang.EN to "English"),
+                    selected = s.explainLang,
+                    onSelect = vm::setLang,
+                )
+            }
+            Section(stringResource(R.string.settings_accent), null) {
+                Segmented(
+                    options = listOf(Accent.US to stringResource(R.string.accent_us), Accent.UK to stringResource(R.string.accent_uk)),
+                    selected = s.accent,
+                    onSelect = vm::setAccent,
+                )
+            }
+            Section(stringResource(R.string.settings_speech_rate, s.speechRate), null) {
+                SettingSlider(s.speechRate, 0.5f..1.2f, steps = 6, onCommit = vm::setRate)
+            }
+            Section(
+                stringResource(R.string.settings_daily_limit, s.dailyReviewLimit),
+                stringResource(R.string.settings_daily_limit_body),
+            ) {
+                SettingSlider(s.dailyReviewLimit.toFloat(), 10f..200f, steps = 18) { vm.setLimit(it.roundToInt()) }
+            }
+            Section(
+                stringResource(R.string.settings_retention, (s.desiredRetention * 100).roundToInt()),
+                stringResource(R.string.settings_retention_body),
+            ) {
+                SettingSlider(s.desiredRetention, 0.8f..0.95f, steps = 14, onCommit = vm::setRetention)
+            }
+            Section(stringResource(R.string.settings_theme), null) {
+                Segmented(
+                    options = listOf(
+                        ThemeMode.SYSTEM to stringResource(R.string.theme_system),
+                        ThemeMode.LIGHT to stringResource(R.string.theme_light),
+                        ThemeMode.DARK to stringResource(R.string.theme_dark),
+                    ),
+                    selected = s.themeMode,
+                    onSelect = vm::setTheme,
+                )
+                ListItem(
+                    headlineContent = { Text(stringResource(R.string.settings_dynamic_color)) },
+                    trailingContent = { Switch(checked = s.dynamicColor, onCheckedChange = vm::setDynamic) },
+                )
+            }
+            MethodsCard()
+            Text(
+                "Mầm English ${BuildConfig.VERSION_NAME}",
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+@Composable
+private fun Section(title: String, body: String?, content: @Composable () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(title, style = MaterialTheme.typography.titleMedium)
+        body?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        content()
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun <T> Segmented(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit) {
+    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+        options.forEachIndexed { i, (value, label) ->
+            SegmentedButton(
+                selected = value == selected,
+                onClick = { onSelect(value) },
+                shape = SegmentedButtonDefaults.itemShape(index = i, count = options.size),
+            ) { Text(label) }
+        }
+    }
+}
+
+/** Slider that writes to DataStore only when the drag ends, not on every frame. */
+@Composable
+private fun SettingSlider(value: Float, range: ClosedFloatingPointRange<Float>, steps: Int, onCommit: (Float) -> Unit) {
+    var local by remember(value) { mutableFloatStateOf(value) }
+    Slider(
+        value = local,
+        onValueChange = { local = it },
+        onValueChangeFinished = { onCommit(local) },
+        valueRange = range,
+        steps = steps,
+    )
+}
+
+@Composable
+private fun MethodsCard() {
+    val lang = LocalSettings.current.explainLang
+    val items = if (lang == ExplainLang.VI) R.array.methods_vi else R.array.methods_en
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.settings_methods), style = MaterialTheme.typography.titleMedium)
+            androidx.compose.ui.res.stringArrayResource(items).forEach {
+                Text("• $it", style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+    }
+}

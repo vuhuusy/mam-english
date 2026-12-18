@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Compose draws everything; the platform theme only needs a no-action-bar base. -->
+    <style name="Theme.Mam" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/mam_background</item>
+    </style>
+
+    <style name="Theme.Mam.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/mam_primary</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.Mam</item>
+    </style>
+</resources>

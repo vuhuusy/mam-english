@@ -1,0 +1,48 @@
+package app.mamenglish
+
+import android.content.Context
+import androidx.datastore.preferences.preferencesDataStore
+import androidx.room.Room
+import app.mamenglish.data.content.ContentRepository
+import app.mamenglish.data.db.AppDatabase
+import app.mamenglish.data.dictionary.CambridgeApiClient
+import app.mamenglish.data.settings.SettingsRepository
+import app.mamenglish.data.study.StudyRepository
+import app.mamenglish.platform.Speaker
+import kotlinx.coroutines.Dispatchers
+import okhttp3.OkHttpClient
+import java.time.Clock
+import java.util.concurrent.TimeUnit
+
+private val Context.settingsStore by preferencesDataStore(name = "settings")
+
+/**
+ * Manual DI. The graph is small (one DB, one DataStore, a few repositories), so a hand-written
+ * container beats Hilt's build-time cost and annotation surface. Swap in Hilt when the backend /
+ * LLM layer adds enough bindings (auth, API clients, per-feature scopes) to make it pay off.
+ */
+class AppContainer(context: Context) {
+    private val app = context.applicationContext
+    private val io = Dispatchers.IO
+
+    val clock: Clock = Clock.systemDefaultZone()
+
+    private val database: AppDatabase =
+        Room.databaseBuilder(app, AppDatabase::class.java, "mam-english.db").build()
+
+    val settings = SettingsRepository(app.settingsStore)
+    val content = ContentRepository(app.assets, io)
+    val study = StudyRepository(database.studyDao(), settings, clock)
+    val speaker = Speaker(app)
+
+    private val http: OkHttpClient by lazy {
+        OkHttpClient.Builder()
+            .connectTimeout(10, TimeUnit.SECONDS)
+            .readTimeout(15, TimeUnit.SECONDS)
+            .build()
+    }
+
+    val cambridgeApi: CambridgeApiClient by lazy {
+        CambridgeApiClient(http, BuildConfig.CAMBRIDGE_API_KEY, BuildConfig.CAMBRIDGE_DICT_CODE, io)
+    }
+}

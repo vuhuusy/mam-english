@@ -1,0 +1,2287 @@
+{
+ "version": 1,
+ "units": [
+  {
+   "id": "u1",
+   "title": {
+    "vi": "Chào hỏi & làm quen",
+    "en": "Greetings & introductions"
+   },
+   "description": {
+    "vi": "Chào, cảm ơn, giới thiệu tên và nghề nghiệp.",
+    "en": "Say hello, thank people, introduce yourself."
+   },
+   "emoji": "👋",
+   "lessons": [
+    {
+     "id": "u1l1",
+     "title": {
+      "vi": "Xin chào!",
+      "en": "Hello!"
+     },
+     "wordIds": [
+      "greetings.hello",
+      "greetings.goodbye",
+      "greetings.yes",
+      "greetings.no",
+      "greetings.please",
+      "greetings.thanks"
+     ],
+     "pattern": {
+      "structure": "Hello, I'm ___.",
+      "explanation": {
+       "vi": "Dùng để chào và nói tên mình. I'm là dạng rút gọn của I am (tôi là). Người bản xứ gần như luôn nói I'm.",
+       "en": "Use this to greet someone and say your name. I'm is the short form of I am; native speakers almost always use it."
+      },
+      "examples": [
+       {
+        "en": "Hello, I'm Lan.",
+        "vi": "Xin chào, tôi là Lan."
+       },
+       {
+        "en": "Hi, I'm Nam. Thanks!",
+        "vi": "Chào, mình là Nam. Cảm ơn nhé!"
+       }
+      ]
+     }
+    },
+    {
+     "id": "u1l2",
+     "title": {
+      "vi": "Giới thiệu bản thân",
+      "en": "About me"
+     },
+     "wordIds": [
+      "introductions.name",
+      "introductions.i",
+      "introductions.you",
+      "introductions.friend",
+      "introductions.teacher",
+      "introductions.student"
+     ],
+     "pattern": {
+      "structure": "My name is ___. I am a ___.",
+      "explanation": {
+       "vi": "My name is + tên. I am a + nghề nghiệp. Chú ý: trước nghề nghiệp số ít phải có a (hoặc an nếu từ bắt đầu bằng nguyên âm a, e, i, o, u).",
+       "en": "My name is + name. I am a + job. A singular job needs a (or an before a vowel sound)."
+      },
+      "examples": [
+       {
+        "en": "My name is Minh. I am a student.",
+        "vi": "Tên tôi là Minh. Tôi là sinh viên."
+       },
+       {
+        "en": "You are my friend.",
+        "vi": "Bạn là bạn của tôi."
+       }
+      ]
+     }
+    },
+    {
+     "id": "u1l3",
+     "title": {
+      "vi": "Lịch sự",
+      "en": "Being polite"
+     },
+     "wordIds": [
+      "polite.sorry",
+      "polite.welcome",
+      "polite.morning",
+      "polite.night",
+      "polite.nice",
+      "polite.meet"
+     ],
+     "pattern": {
+      "structure": "Nice to meet you.",
+      "explanation": {
+       "vi": "Câu nói khi gặp ai lần đầu. Đáp lại: Nice to meet you too. Buổi sáng chào Good morning; khi đi ngủ nói Good night (không dùng để chào khi gặp).",
+       "en": "Say this when you meet someone for the first time. Reply: Nice to meet you too. Good night is for leaving or going to bed, not for greeting."
+      },
+      "examples": [
+       {
+        "en": "Nice to meet you, Hoa.",
+        "vi": "Rất vui được gặp bạn, Hoa."
+       },
+       {
+        "en": "Good morning! Welcome!",
+        "vi": "Chào buổi sáng! Chào mừng bạn!"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "u2",
+   "title": {
+    "vi": "Số đếm & thời gian",
+    "en": "Numbers & time"
+   },
+   "description": {
+    "vi": "Đếm số, nói tuổi, hỏi giờ.",
+    "en": "Count, say your age, ask the time."
+   },
+   "emoji": "🔢",
+   "lessons": [
+    {
+     "id": "u2l1",
+     "title": {
+      "vi": "Số 1 – 6",
+      "en": "Numbers 1–6"
+     },
+     "wordIds": [
+      "numbers1.one",
+      "numbers1.two",
+      "numbers1.three",
+      "numbers1.four",
+      "numbers1.five",
+      "numbers1.six"
+     ],
+     "pattern": {
+      "structure": "I have ___ ___s.",
+      "explanation": {
+       "vi": "Số + danh từ. Từ hai trở lên, danh từ thêm -s: one cat, two cats. Nhớ phát âm rõ âm -s ở cuối.",
+       "en": "Number + noun. From two upwards, add -s to the noun: one cat, two cats. Say the final -s clearly."
+      },
+      "examples": [
+       {
+        "en": "I have two brothers.",
+        "vi": "Tôi có hai anh trai."
+       },
+       {
+        "en": "I have one sister.",
+        "vi": "Tôi có một chị gái."
+       }
+      ]
+     }
+    },
+    {
+     "id": "u2l2",
+     "title": {
+      "vi": "Số 7 – 100",
+      "en": "Numbers 7–100"
+     },
+     "wordIds": [
+      "numbers2.seven",
+      "numbers2.eight",
+      "numbers2.nine",
+      "numbers2.ten",
+      "numbers2.twenty",
+      "numbers2.hundred"
+     ],
+     "pattern": {
+      "structure": "I am ___ years old.",
+      "explanation": {
+       "vi": "Nói tuổi dùng động từ be (am/is/are), không dùng have: I am twenty years old, không nói I have twenty years.",
+       "en": "Use be (am/is/are) for age, not have: I am twenty years old."
+      },
+      "examples": [
+       {
+        "en": "I am twenty years old.",
+        "vi": "Tôi hai mươi tuổi."
+       },
+       {
+        "en": "My son is nine.",
+        "vi": "Con trai tôi chín tuổi."
+       }
+      ]
+     }
+    },
+    {
+     "id": "u2l3",
+     "title": {
+      "vi": "Thời gian",
+      "en": "Time"
+     },
+     "wordIds": [
+      "time.day",
+      "time.week",
+      "time.today",
+      "time.tomorrow",
+      "time.time",
+      "time.hour"
+     ],
+     "pattern": {
+      "structure": "What time is it? It's ___ o'clock.",
+      "explanation": {
+       "vi": "Hỏi giờ: What time is it? Trả lời: It's + số + o'clock (giờ đúng). It's = It is.",
+       "en": "Ask: What time is it? Answer: It's + number + o'clock for the full hour. It's = It is."
+      },
+      "examples": [
+       {
+        "en": "What time is it? It's eight o'clock.",
+        "vi": "Mấy giờ rồi? Tám giờ."
+       },
+       {
+        "en": "See you tomorrow.",
+        "vi": "Hẹn gặp ngày mai."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "u3",
+   "title": {
+    "vi": "Gia đình & con người",
+    "en": "Family & people"
+   },
+   "description": {
+    "vi": "Giới thiệu người thân và miêu tả họ.",
+    "en": "Introduce your family and describe people."
+   },
+   "emoji": "👨‍👩‍👧",
+   "lessons": [
+    {
+     "id": "u3l1",
+     "title": {
+      "vi": "Gia đình tôi",
+      "en": "My family"
+     },
+     "wordIds": [
+      "family1.family",
+      "family1.mother",
+      "family1.father",
+      "family1.brother",
+      "family1.sister",
+      "family1.baby"
+     ],
+     "pattern": {
+      "structure": "This is my ___.",
+      "explanation": {
+       "vi": "Dùng để giới thiệu một người đang ở gần. my = của tôi, đứng trước danh từ: my mother, my brother.",
+       "en": "Use this to introduce someone near you. my comes before the noun: my mother, my brother."
+      },
+      "examples": [
+       {
+        "en": "This is my mother.",
+        "vi": "Đây là mẹ tôi."
+       },
+       {
+        "en": "This is my baby sister.",
+        "vi": "Đây là em gái nhỏ của tôi."
+       }
+      ]
+     }
+    },
+    {
+     "id": "u3l2",
+     "title": {
+      "vi": "Họ hàng",
+      "en": "Relatives"
+     },
+     "wordIds": [
+      "family2.son",
+      "family2.daughter",
+      "family2.husband",
+      "family2.wife",
+      "family2.grandmother",
+      "family2.grandfather"
+     ],
+     "pattern": {
+      "structure": "He is my ___. / She is my ___.",
+      "explanation": {
+       "vi": "He dùng cho nam, she dùng cho nữ. Tiếng Anh luôn phân biệt he/she, khác với tiếng Việt có thể dùng chung một từ.",
+       "en": "He is for a man or boy, she for a woman or girl. English always marks this difference."
+      },
+      "examples": [
+       {
+        "en": "He is my husband.",
+        "vi": "Anh ấy là chồng tôi."
+       },
+       {
+        "en": "She is my grandmother.",
+        "vi": "Bà ấy là bà của tôi."
+       }
+      ]
+     }
+    },
+    {
+     "id": "u3l3",
+     "title": {
+      "vi": "Miêu tả người",
+      "en": "Describing people"
+     },
+     "wordIds": [
+      "describe.old",
+      "describe.young",
+      "describe.tall",
+      "describe.short",
+      "describe.happy",
+      "describe.kind"
+     ],
+     "pattern": {
+      "structure": "She is very ___.",
+      "explanation": {
+       "vi": "Be + tính từ để miêu tả. very (rất) đứng trước tính từ. Tính từ không thay đổi theo số nhiều: They are tall.",
+       "en": "Be + adjective to describe. very goes before the adjective. Adjectives never take -s: They are tall."
+      },
+      "examples": [
+       {
+        "en": "My grandfather is very old.",
+        "vi": "Ông tôi rất già."
+       },
+       {
+        "en": "She is kind and happy.",
+        "vi": "Cô ấy tốt bụng và vui vẻ."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "u4",
+   "title": {
+    "vi": "Đồ ăn & đồ uống",
+    "en": "Food & drink"
+   },
+   "description": {
+    "vi": "Nói món mình thích, gọi đồ uống.",
+    "en": "Say what you like and order drinks."
+   },
+   "emoji": "🍜",
+   "lessons": [
+    {
+     "id": "u4l1",
+     "title": {
+      "vi": "Món ăn",
+      "en": "Food"
+     },
+     "wordIds": [
+      "food.rice",
+      "food.bread",
+      "food.egg",
+      "food.chicken",
+      "food.fish",
+      "food.noodles"
+     ],
+     "pattern": {
+      "structure": "I like ___.",
+      "explanation": {
+       "vi": "like + danh từ để nói sở thích. Với đồ đếm được nói chung, dùng số nhiều: I like eggs. Với đồ không đếm được giữ nguyên: I like rice.",
+       "en": "like + noun for preferences. Use the plural for countable things in general (I like eggs) but not for uncountable ones (I like rice)."
+      },
+      "examples": [
+       {
+        "en": "I like chicken.",
+        "vi": "Tôi thích thịt gà."
+       },
+       {
+        "en": "I don't like fish.",
+        "vi": "Tôi không thích cá."
+       }
+      ]
+     }
+    },
+    {
+     "id": "u4l2",
+     "title": {
+      "vi": "Đồ uống",
+      "en": "Drinks"
+     },
+     "wordIds": [
+      "drinks.water",
+      "drinks.coffee",
+      "drinks.tea",
+      "drinks.milk",
+      "drinks.juice",
+      "drinks.drink"
+     ],
+     "pattern": {
+      "structure": "Can I have a ___, please?",
+      "explanation": {
+       "vi": "Cách gọi món lịch sự ở quán. Thêm please ở cuối cho lịch sự. Với nước lọc thường nói some water.",
+       "en": "A polite way to order. Add please at the end. For water, say some water."
+      },
+      "examples": [
+       {
+        "en": "Can I have a coffee, please?",
+        "vi": "Cho tôi một ly cà phê nhé?"
+       },
+       {
+        "en": "Can I have some water, please?",
+        "vi": "Cho tôi xin ít nước nhé?"
+       }
+      ]
+     }
+    },
+    {
+     "id": "u4l3",
+     "title": {
+      "vi": "Trái cây",
+      "en": "Fruit"
+     },
+     "wordIds": [
+      "fruit.apple",
+      "fruit.banana",
+      "fruit.orange",
+      "fruit.mango",
+      "fruit.sweet",
+      "fruit.delicious"
+     ],
+     "pattern": {
+      "structure": "This ___ is ___.",
+      "explanation": {
+       "vi": "This = cái này (ở gần). Câu miêu tả: This + danh từ + is + tính từ. Trước từ bắt đầu bằng nguyên âm dùng an: an apple, an orange.",
+       "en": "This = the one near me. This + noun + is + adjective. Use an before a vowel sound: an apple, an orange."
+      },
+      "examples": [
+       {
+        "en": "This mango is sweet.",
+        "vi": "Quả xoài này ngọt."
+       },
+       {
+        "en": "This apple is delicious.",
+        "vi": "Quả táo này ngon."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "u5",
+   "title": {
+    "vi": "Sinh hoạt hằng ngày",
+    "en": "Daily life"
+   },
+   "description": {
+    "vi": "Kể về thói quen và việc mình làm được.",
+    "en": "Talk about routines and abilities."
+   },
+   "emoji": "⏰",
+   "lessons": [
+    {
+     "id": "u5l1",
+     "title": {
+      "vi": "Một ngày của tôi",
+      "en": "My day"
+     },
+     "wordIds": [
+      "routine.sleep",
+      "routine.eat",
+      "routine.go",
+      "routine.work",
+      "routine.study",
+      "routine.play"
+     ],
+     "pattern": {
+      "structure": "I ___ every day.",
+      "explanation": {
+       "vi": "Thì hiện tại đơn cho thói quen. Với he/she/it, động từ thêm -s: I work, she works.",
+       "en": "Present simple for habits. Add -s after he/she/it: I work, she works."
+      },
+      "examples": [
+       {
+        "en": "I study every day.",
+        "vi": "Tôi học mỗi ngày."
+       },
+       {
+        "en": "She works every day.",
+        "vi": "Cô ấy làm việc mỗi ngày."
+       }
+      ]
+     }
+    },
+    {
+     "id": "u5l2",
+     "title": {
+      "vi": "Kỹ năng",
+      "en": "Skills"
+     },
+     "wordIds": [
+      "skills.read",
+      "skills.write",
+      "skills.listen",
+      "skills.speak",
+      "skills.watch",
+      "skills.cook"
+     ],
+     "pattern": {
+      "structure": "I can ___.",
+      "explanation": {
+       "vi": "can + động từ nguyên mẫu để nói khả năng. Không thêm -s và không dùng to: She can cook (không nói she cans / can to cook).",
+       "en": "can + base verb for ability. No -s and no to: She can cook."
+      },
+      "examples": [
+       {
+        "en": "I can speak English.",
+        "vi": "Tôi có thể nói tiếng Anh."
+       },
+       {
+        "en": "Can you cook?",
+        "vi": "Bạn có biết nấu ăn không?"
+       }
+      ]
+     }
+    },
+    {
+     "id": "u5l3",
+     "title": {
+      "vi": "Động từ thông dụng",
+      "en": "Everyday verbs"
+     },
+     "wordIds": [
+      "verbs_common.like",
+      "verbs_common.want",
+      "verbs_common.have",
+      "verbs_common.need",
+      "verbs_common.love",
+      "verbs_common.know"
+     ],
+     "pattern": {
+      "structure": "I want to ___.",
+      "explanation": {
+       "vi": "want to + động từ: muốn làm gì. want + danh từ: muốn có cái gì (I want coffee).",
+       "en": "want to + verb: wish to do something. want + noun: wish to have something (I want coffee)."
+      },
+      "examples": [
+       {
+        "en": "I want to learn English.",
+        "vi": "Tôi muốn học tiếng Anh."
+       },
+       {
+        "en": "I need to go home.",
+        "vi": "Tôi cần về nhà."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "u6",
+   "title": {
+    "vi": "Nơi chốn & đi lại",
+    "en": "Places & getting around"
+   },
+   "description": {
+    "vi": "Nói mình đi đâu, đi bằng gì, hỏi đường.",
+    "en": "Say where you go, how, and ask the way."
+   },
+   "emoji": "🏙️",
+   "lessons": [
+    {
+     "id": "u6l1",
+     "title": {
+      "vi": "Nơi chốn",
+      "en": "Places"
+     },
+     "wordIds": [
+      "places.home",
+      "places.school",
+      "places.office",
+      "places.market",
+      "places.hospital",
+      "places.park"
+     ],
+     "pattern": {
+      "structure": "I go to ___.",
+      "explanation": {
+       "vi": "go to + nơi chốn. Ngoại lệ: go home (không có to). Với trường, chợ thường nói go to school, go to the market.",
+       "en": "go to + place. Exception: go home (no to). Say go to school, go to the market."
+      },
+      "examples": [
+       {
+        "en": "I go to school.",
+        "vi": "Tôi đi học."
+       },
+       {
+        "en": "I go home at six.",
+        "vi": "Tôi về nhà lúc sáu giờ."
+       }
+      ]
+     }
+    },
+    {
+     "id": "u6l2",
+     "title": {
+      "vi": "Phương tiện",
+      "en": "Transport"
+     },
+     "wordIds": [
+      "transport.car",
+      "transport.bus",
+      "transport.bike",
+      "transport.motorbike",
+      "transport.train",
+      "transport.walk"
+     ],
+     "pattern": {
+      "structure": "I go to work by ___.",
+      "explanation": {
+       "vi": "by + phương tiện (không có a/the): by bus, by car. Riêng đi bộ nói on foot hoặc I walk.",
+       "en": "by + transport, no article: by bus, by car. For walking say on foot or I walk."
+      },
+      "examples": [
+       {
+        "en": "I go to work by motorbike.",
+        "vi": "Tôi đi làm bằng xe máy."
+       },
+       {
+        "en": "I walk to school.",
+        "vi": "Tôi đi bộ đến trường."
+       }
+      ]
+     }
+    },
+    {
+     "id": "u6l3",
+     "title": {
+      "vi": "Hỏi đường",
+      "en": "Directions"
+     },
+     "wordIds": [
+      "directions.left",
+      "directions.right",
+      "directions.near",
+      "directions.far",
+      "directions.here",
+      "directions.there"
+     ],
+     "pattern": {
+      "structure": "Where is the ___? It's on the ___.",
+      "explanation": {
+       "vi": "Hỏi vị trí: Where is + the + nơi chốn? Trả lời: It's on the left/right, It's near here, It's over there.",
+       "en": "Ask: Where is the + place? Answer: It's on the left/right, near here, over there."
+      },
+      "examples": [
+       {
+        "en": "Where is the hospital? It's on the left.",
+        "vi": "Bệnh viện ở đâu? Ở bên trái."
+       },
+       {
+        "en": "Is it far? No, it's near here.",
+        "vi": "Có xa không? Không, gần đây thôi."
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "id": "greetings.hello",
+   "text": "hello",
+   "ipa": "/heˈloʊ/",
+   "pos": "exclam",
+   "meaning": {
+    "vi": "xin chào",
+    "en": "a word you say when you meet someone"
+   },
+   "example": {
+    "en": "Hello, Lan!",
+    "vi": "Chào Lan!"
+   },
+   "topic": "greetings"
+  },
+  {
+   "id": "greetings.goodbye",
+   "text": "goodbye",
+   "ipa": "/ɡʊdˈbaɪ/",
+   "pos": "exclam",
+   "meaning": {
+    "vi": "tạm biệt",
+    "en": "a word you say when you leave someone"
+   },
+   "example": {
+    "en": "Goodbye, see you tomorrow.",
+    "vi": "Tạm biệt, hẹn gặp lại ngày mai."
+   },
+   "topic": "greetings"
+  },
+  {
+   "id": "greetings.yes",
+   "text": "yes",
+   "ipa": "/jes/",
+   "pos": "adv",
+   "meaning": {
+    "vi": "vâng, có, đúng",
+    "en": "a word that shows you agree"
+   },
+   "example": {
+    "en": "Yes, I am a student.",
+    "vi": "Vâng, tôi là học sinh."
+   },
+   "topic": "greetings"
+  },
+  {
+   "id": "greetings.no",
+   "text": "no",
+   "ipa": "/noʊ/",
+   "pos": "adv",
+   "meaning": {
+    "vi": "không",
+    "en": "a word that shows you do not agree"
+   },
+   "example": {
+    "en": "No, I am not tired.",
+    "vi": "Không, tôi không mệt."
+   },
+   "topic": "greetings"
+  },
+  {
+   "id": "greetings.please",
+   "text": "please",
+   "ipa": "/pliːz/",
+   "pos": "adv",
+   "meaning": {
+    "vi": "làm ơn, xin vui lòng",
+    "en": "a polite word you use when you ask for something"
+   },
+   "example": {
+    "en": "Water, please.",
+    "vi": "Cho tôi nước, làm ơn."
+   },
+   "topic": "greetings"
+  },
+  {
+   "id": "greetings.thanks",
+   "text": "thanks",
+   "ipa": "/θæŋks/",
+   "pos": "exclam",
+   "meaning": {
+    "vi": "cảm ơn",
+    "en": "a short way to say thank you"
+   },
+   "example": {
+    "en": "Thanks for your help.",
+    "vi": "Cảm ơn bạn đã giúp."
+   },
+   "topic": "greetings"
+  },
+  {
+   "id": "introductions.name",
+   "text": "name",
+   "ipa": "/neɪm/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "tên",
+    "en": "the word that people call you"
+   },
+   "example": {
+    "en": "My name is Minh.",
+    "vi": "Tên tôi là Minh."
+   },
+   "topic": "introductions"
+  },
+  {
+   "id": "introductions.i",
+   "text": "I",
+   "ipa": "/aɪ/",
+   "pos": "pron",
+   "meaning": {
+    "vi": "tôi, mình",
+    "en": "the word you use to talk about yourself"
+   },
+   "example": {
+    "en": "I am from Vietnam.",
+    "vi": "Tôi đến từ Việt Nam."
+   },
+   "topic": "introductions"
+  },
+  {
+   "id": "introductions.you",
+   "text": "you",
+   "ipa": "/juː/",
+   "pos": "pron",
+   "meaning": {
+    "vi": "bạn, anh, chị",
+    "en": "the person you are talking to"
+   },
+   "example": {
+    "en": "Are you a teacher?",
+    "vi": "Bạn có phải là giáo viên không?"
+   },
+   "topic": "introductions"
+  },
+  {
+   "id": "introductions.friend",
+   "text": "friend",
+   "ipa": "/frend/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "bạn bè",
+    "en": "a person you know well and like"
+   },
+   "example": {
+    "en": "Hoa is my friend.",
+    "vi": "Hoa là bạn của tôi."
+   },
+   "topic": "introductions"
+  },
+  {
+   "id": "introductions.teacher",
+   "text": "teacher",
+   "ipa": "/ˈtiː.tʃɚ/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "giáo viên",
+    "en": "a person whose job is to teach"
+   },
+   "example": {
+    "en": "My teacher is very kind.",
+    "vi": "Cô giáo của tôi rất tốt bụng."
+   },
+   "topic": "introductions"
+  },
+  {
+   "id": "introductions.student",
+   "text": "student",
+   "ipa": "/ˈstuː.dənt/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "học sinh, sinh viên",
+    "en": "a person who is studying at a school or university"
+   },
+   "example": {
+    "en": "I am a student.",
+    "vi": "Tôi là sinh viên."
+   },
+   "topic": "introductions"
+  },
+  {
+   "id": "polite.sorry",
+   "text": "sorry",
+   "ipa": "/ˈsɑːr.i/",
+   "pos": "exclam",
+   "meaning": {
+    "vi": "xin lỗi",
+    "en": "a word you say when you have done something wrong"
+   },
+   "example": {
+    "en": "Sorry, I am late.",
+    "vi": "Xin lỗi, tôi đến muộn."
+   },
+   "topic": "polite"
+  },
+  {
+   "id": "polite.welcome",
+   "text": "welcome",
+   "ipa": "/ˈwel.kəm/",
+   "pos": "exclam",
+   "meaning": {
+    "vi": "chào mừng; không có gì",
+    "en": "a word to greet a guest, or to answer thank you"
+   },
+   "example": {
+    "en": "Welcome to my home!",
+    "vi": "Chào mừng đến nhà tôi!"
+   },
+   "topic": "polite"
+  },
+  {
+   "id": "polite.morning",
+   "text": "morning",
+   "ipa": "/ˈmɔːr.nɪŋ/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "buổi sáng",
+    "en": "the part of the day from when the sun rises until 12 o'clock"
+   },
+   "example": {
+    "en": "Good morning, Mom.",
+    "vi": "Chào buổi sáng, mẹ."
+   },
+   "topic": "polite"
+  },
+  {
+   "id": "polite.night",
+   "text": "night",
+   "ipa": "/naɪt/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "ban đêm, buổi tối",
+    "en": "the time when it is dark and people sleep"
+   },
+   "example": {
+    "en": "Good night, sleep well.",
+    "vi": "Chúc ngủ ngon."
+   },
+   "topic": "polite"
+  },
+  {
+   "id": "polite.nice",
+   "text": "nice",
+   "ipa": "/naɪs/",
+   "pos": "adj",
+   "meaning": {
+    "vi": "tốt, dễ chịu, vui",
+    "en": "pleasant or good"
+   },
+   "example": {
+    "en": "Nice to meet you.",
+    "vi": "Rất vui được gặp bạn."
+   },
+   "topic": "polite"
+  },
+  {
+   "id": "polite.meet",
+   "text": "meet",
+   "ipa": "/miːt/",
+   "pos": "verb",
+   "meaning": {
+    "vi": "gặp",
+    "en": "to see and talk to someone, often for the first time"
+   },
+   "example": {
+    "en": "I meet my friends on Sunday.",
+    "vi": "Tôi gặp bạn bè vào Chủ nhật."
+   },
+   "topic": "polite"
+  },
+  {
+   "id": "numbers1.one",
+   "text": "one",
+   "ipa": "/wʌn/",
+   "pos": "number",
+   "meaning": {
+    "vi": "một (1)",
+    "en": "the number 1"
+   },
+   "example": {
+    "en": "I have one brother.",
+    "vi": "Tôi có một anh trai."
+   },
+   "topic": "numbers1"
+  },
+  {
+   "id": "numbers1.two",
+   "text": "two",
+   "ipa": "/tuː/",
+   "pos": "number",
+   "meaning": {
+    "vi": "hai (2)",
+    "en": "the number 2"
+   },
+   "example": {
+    "en": "I have two cats.",
+    "vi": "Tôi có hai con mèo."
+   },
+   "topic": "numbers1"
+  },
+  {
+   "id": "numbers1.three",
+   "text": "three",
+   "ipa": "/θriː/",
+   "pos": "number",
+   "meaning": {
+    "vi": "ba (3)",
+    "en": "the number 3"
+   },
+   "example": {
+    "en": "Three coffees, please.",
+    "vi": "Cho ba ly cà phê."
+   },
+   "topic": "numbers1"
+  },
+  {
+   "id": "numbers1.four",
+   "text": "four",
+   "ipa": "/fɔːr/",
+   "pos": "number",
+   "meaning": {
+    "vi": "bốn (4)",
+    "en": "the number 4"
+   },
+   "example": {
+    "en": "There are four people in my family.",
+    "vi": "Gia đình tôi có bốn người."
+   },
+   "topic": "numbers1"
+  },
+  {
+   "id": "numbers1.five",
+   "text": "five",
+   "ipa": "/faɪv/",
+   "pos": "number",
+   "meaning": {
+    "vi": "năm (5)",
+    "en": "the number 5"
+   },
+   "example": {
+    "en": "I work five days a week.",
+    "vi": "Tôi làm việc năm ngày một tuần."
+   },
+   "topic": "numbers1"
+  },
+  {
+   "id": "numbers1.six",
+   "text": "six",
+   "ipa": "/sɪks/",
+   "pos": "number",
+   "meaning": {
+    "vi": "sáu (6)",
+    "en": "the number 6"
+   },
+   "example": {
+    "en": "I wake up at six.",
+    "vi": "Tôi thức dậy lúc sáu giờ."
+   },
+   "topic": "numbers1"
+  },
+  {
+   "id": "numbers2.seven",
+   "text": "seven",
+   "ipa": "/ˈsev.ən/",
+   "pos": "number",
+   "meaning": {
+    "vi": "bảy (7)",
+    "en": "the number 7"
+   },
+   "example": {
+    "en": "There are seven days in a week.",
+    "vi": "Một tuần có bảy ngày."
+   },
+   "topic": "numbers2"
+  },
+  {
+   "id": "numbers2.eight",
+   "text": "eight",
+   "ipa": "/eɪt/",
+   "pos": "number",
+   "meaning": {
+    "vi": "tám (8)",
+    "en": "the number 8"
+   },
+   "example": {
+    "en": "School starts at eight.",
+    "vi": "Trường học bắt đầu lúc tám giờ."
+   },
+   "topic": "numbers2"
+  },
+  {
+   "id": "numbers2.nine",
+   "text": "nine",
+   "ipa": "/naɪn/",
+   "pos": "number",
+   "meaning": {
+    "vi": "chín (9)",
+    "en": "the number 9"
+   },
+   "example": {
+    "en": "My son is nine years old.",
+    "vi": "Con trai tôi chín tuổi."
+   },
+   "topic": "numbers2"
+  },
+  {
+   "id": "numbers2.ten",
+   "text": "ten",
+   "ipa": "/ten/",
+   "pos": "number",
+   "meaning": {
+    "vi": "mười (10)",
+    "en": "the number 10"
+   },
+   "example": {
+    "en": "I have ten books.",
+    "vi": "Tôi có mười quyển sách."
+   },
+   "topic": "numbers2"
+  },
+  {
+   "id": "numbers2.twenty",
+   "text": "twenty",
+   "ipa": "/ˈtwen.ti/",
+   "pos": "number",
+   "meaning": {
+    "vi": "hai mươi (20)",
+    "en": "the number 20"
+   },
+   "example": {
+    "en": "I am twenty years old.",
+    "vi": "Tôi hai mươi tuổi."
+   },
+   "topic": "numbers2"
+  },
+  {
+   "id": "numbers2.hundred",
+   "text": "hundred",
+   "ipa": "/ˈhʌn.drəd/",
+   "pos": "number",
+   "meaning": {
+    "vi": "trăm (100)",
+    "en": "the number 100"
+   },
+   "example": {
+    "en": "It is one hundred thousand dong.",
+    "vi": "Nó giá một trăm nghìn đồng."
+   },
+   "topic": "numbers2"
+  },
+  {
+   "id": "time.day",
+   "text": "day",
+   "ipa": "/deɪ/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "ngày",
+    "en": "a period of 24 hours"
+   },
+   "example": {
+    "en": "Have a nice day!",
+    "vi": "Chúc một ngày tốt lành!"
+   },
+   "topic": "time"
+  },
+  {
+   "id": "time.week",
+   "text": "week",
+   "ipa": "/wiːk/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "tuần",
+    "en": "a period of seven days"
+   },
+   "example": {
+    "en": "I study English every week.",
+    "vi": "Tôi học tiếng Anh mỗi tuần."
+   },
+   "topic": "time"
+  },
+  {
+   "id": "time.today",
+   "text": "today",
+   "ipa": "/təˈdeɪ/",
+   "pos": "adv",
+   "meaning": {
+    "vi": "hôm nay",
+    "en": "on this day"
+   },
+   "example": {
+    "en": "Today is Monday.",
+    "vi": "Hôm nay là thứ Hai."
+   },
+   "topic": "time"
+  },
+  {
+   "id": "time.tomorrow",
+   "text": "tomorrow",
+   "ipa": "/təˈmɑːr.oʊ/",
+   "pos": "adv",
+   "meaning": {
+    "vi": "ngày mai",
+    "en": "on the day after today"
+   },
+   "example": {
+    "en": "See you tomorrow.",
+    "vi": "Hẹn gặp bạn ngày mai."
+   },
+   "topic": "time"
+  },
+  {
+   "id": "time.time",
+   "text": "time",
+   "ipa": "/taɪm/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "thời gian; giờ",
+    "en": "what you measure in hours and minutes"
+   },
+   "example": {
+    "en": "What time is it?",
+    "vi": "Bây giờ là mấy giờ?"
+   },
+   "topic": "time"
+  },
+  {
+   "id": "time.hour",
+   "text": "hour",
+   "ipa": "/aʊr/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "giờ, tiếng đồng hồ",
+    "en": "a period of 60 minutes"
+   },
+   "example": {
+    "en": "I sleep eight hours a night.",
+    "vi": "Tôi ngủ tám tiếng mỗi đêm."
+   },
+   "topic": "time"
+  },
+  {
+   "id": "family1.family",
+   "text": "family",
+   "ipa": "/ˈfæm.əl.i/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "gia đình",
+    "en": "a group of people who are related, such as parents and children"
+   },
+   "example": {
+    "en": "I love my family.",
+    "vi": "Tôi yêu gia đình mình."
+   },
+   "topic": "family1"
+  },
+  {
+   "id": "family1.mother",
+   "text": "mother",
+   "ipa": "/ˈmʌð.ɚ/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "mẹ",
+    "en": "your female parent"
+   },
+   "example": {
+    "en": "My mother is a nurse.",
+    "vi": "Mẹ tôi là y tá."
+   },
+   "topic": "family1"
+  },
+  {
+   "id": "family1.father",
+   "text": "father",
+   "ipa": "/ˈfɑː.ðɚ/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "bố, cha",
+    "en": "your male parent"
+   },
+   "example": {
+    "en": "My father works in an office.",
+    "vi": "Bố tôi làm việc ở văn phòng."
+   },
+   "topic": "family1"
+  },
+  {
+   "id": "family1.brother",
+   "text": "brother",
+   "ipa": "/ˈbrʌð.ɚ/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "anh trai, em trai",
+    "en": "a boy or man with the same parents as you"
+   },
+   "example": {
+    "en": "My brother is ten.",
+    "vi": "Em trai tôi mười tuổi."
+   },
+   "topic": "family1"
+  },
+  {
+   "id": "family1.sister",
+   "text": "sister",
+   "ipa": "/ˈsɪs.tɚ/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "chị gái, em gái",
+    "en": "a girl or woman with the same parents as you"
+   },
+   "example": {
+    "en": "This is my sister, Mai.",
+    "vi": "Đây là em gái tôi, Mai."
+   },
+   "topic": "family1"
+  },
+  {
+   "id": "family1.baby",
+   "text": "baby",
+   "ipa": "/ˈbeɪ.bi/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "em bé",
+    "en": "a very young child"
+   },
+   "example": {
+    "en": "The baby is sleeping.",
+    "vi": "Em bé đang ngủ."
+   },
+   "topic": "family1"
+  },
+  {
+   "id": "family2.son",
+   "text": "son",
+   "ipa": "/sʌn/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "con trai",
+    "en": "your male child"
+   },
+   "example": {
+    "en": "Their son is a doctor.",
+    "vi": "Con trai họ là bác sĩ."
+   },
+   "topic": "family2"
+  },
+  {
+   "id": "family2.daughter",
+   "text": "daughter",
+   "ipa": "/ˈdɑː.tɚ/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "con gái",
+    "en": "your female child"
+   },
+   "example": {
+    "en": "I have one daughter.",
+    "vi": "Tôi có một con gái."
+   },
+   "topic": "family2"
+  },
+  {
+   "id": "family2.husband",
+   "text": "husband",
+   "ipa": "/ˈhʌz.bənd/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "chồng",
+    "en": "the man a woman is married to"
+   },
+   "example": {
+    "en": "Her husband cooks very well.",
+    "vi": "Chồng cô ấy nấu ăn rất ngon."
+   },
+   "topic": "family2"
+  },
+  {
+   "id": "family2.wife",
+   "text": "wife",
+   "ipa": "/waɪf/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "vợ",
+    "en": "the woman a man is married to"
+   },
+   "example": {
+    "en": "This is my wife, Lan.",
+    "vi": "Đây là vợ tôi, Lan."
+   },
+   "topic": "family2"
+  },
+  {
+   "id": "family2.grandmother",
+   "text": "grandmother",
+   "ipa": "/ˈɡræn.mʌð.ɚ/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "bà",
+    "en": "the mother of your mother or father"
+   },
+   "example": {
+    "en": "My grandmother lives with us.",
+    "vi": "Bà tôi sống cùng chúng tôi."
+   },
+   "topic": "family2"
+  },
+  {
+   "id": "family2.grandfather",
+   "text": "grandfather",
+   "ipa": "/ˈɡræn.fɑː.ðɚ/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "ông",
+    "en": "the father of your mother or father"
+   },
+   "example": {
+    "en": "My grandfather is eighty.",
+    "vi": "Ông tôi tám mươi tuổi."
+   },
+   "topic": "family2"
+  },
+  {
+   "id": "describe.old",
+   "text": "old",
+   "ipa": "/oʊld/",
+   "pos": "adj",
+   "meaning": {
+    "vi": "già; cũ",
+    "en": "having lived or existed for a long time"
+   },
+   "example": {
+    "en": "My grandfather is old.",
+    "vi": "Ông tôi đã già."
+   },
+   "topic": "describe"
+  },
+  {
+   "id": "describe.young",
+   "text": "young",
+   "ipa": "/jʌŋ/",
+   "pos": "adj",
+   "meaning": {
+    "vi": "trẻ",
+    "en": "having lived for a short time"
+   },
+   "example": {
+    "en": "My teacher is young.",
+    "vi": "Thầy giáo tôi còn trẻ."
+   },
+   "topic": "describe"
+  },
+  {
+   "id": "describe.tall",
+   "text": "tall",
+   "ipa": "/tɑːl/",
+   "pos": "adj",
+   "meaning": {
+    "vi": "cao",
+    "en": "higher than most people or things"
+   },
+   "example": {
+    "en": "My brother is very tall.",
+    "vi": "Anh tôi rất cao."
+   },
+   "topic": "describe"
+  },
+  {
+   "id": "describe.short",
+   "text": "short",
+   "ipa": "/ʃɔːrt/",
+   "pos": "adj",
+   "meaning": {
+    "vi": "thấp; ngắn",
+    "en": "not tall; not long"
+   },
+   "example": {
+    "en": "My sister is short.",
+    "vi": "Em gái tôi thấp."
+   },
+   "topic": "describe"
+  },
+  {
+   "id": "describe.happy",
+   "text": "happy",
+   "ipa": "/ˈhæp.i/",
+   "pos": "adj",
+   "meaning": {
+    "vi": "vui, hạnh phúc",
+    "en": "feeling good and pleased"
+   },
+   "example": {
+    "en": "I am happy today.",
+    "vi": "Hôm nay tôi vui."
+   },
+   "topic": "describe"
+  },
+  {
+   "id": "describe.kind",
+   "text": "kind",
+   "ipa": "/kaɪnd/",
+   "pos": "adj",
+   "meaning": {
+    "vi": "tốt bụng",
+    "en": "nice and wanting to help other people"
+   },
+   "example": {
+    "en": "She is kind to everyone.",
+    "vi": "Cô ấy tốt bụng với mọi người."
+   },
+   "topic": "describe"
+  },
+  {
+   "id": "food.rice",
+   "text": "rice",
+   "ipa": "/raɪs/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "cơm, gạo",
+    "en": "small white or brown grains that you cook and eat"
+   },
+   "example": {
+    "en": "I eat rice every day.",
+    "vi": "Tôi ăn cơm mỗi ngày."
+   },
+   "topic": "food"
+  },
+  {
+   "id": "food.bread",
+   "text": "bread",
+   "ipa": "/bred/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "bánh mì",
+    "en": "a food made from flour and water, then baked"
+   },
+   "example": {
+    "en": "I have bread for breakfast.",
+    "vi": "Tôi ăn bánh mì vào bữa sáng."
+   },
+   "topic": "food"
+  },
+  {
+   "id": "food.egg",
+   "text": "egg",
+   "ipa": "/eɡ/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "trứng",
+    "en": "an oval thing that a chicken lays and people eat"
+   },
+   "example": {
+    "en": "I want two eggs.",
+    "vi": "Tôi muốn hai quả trứng."
+   },
+   "topic": "food"
+  },
+  {
+   "id": "food.chicken",
+   "text": "chicken",
+   "ipa": "/ˈtʃɪk.ɪn/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "gà, thịt gà",
+    "en": "a bird kept on farms, or its meat"
+   },
+   "example": {
+    "en": "I like chicken soup.",
+    "vi": "Tôi thích súp gà."
+   },
+   "topic": "food"
+  },
+  {
+   "id": "food.fish",
+   "text": "fish",
+   "ipa": "/fɪʃ/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "cá",
+    "en": "an animal that lives in water, or its meat"
+   },
+   "example": {
+    "en": "We eat fish on Friday.",
+    "vi": "Chúng tôi ăn cá vào thứ Sáu."
+   },
+   "topic": "food"
+  },
+  {
+   "id": "food.noodles",
+   "text": "noodles",
+   "ipa": "/ˈnuː.dəlz/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "mì, bún, phở (sợi)",
+    "en": "long thin strips of food made from flour or rice"
+   },
+   "example": {
+    "en": "I eat noodles for breakfast.",
+    "vi": "Tôi ăn mì vào bữa sáng."
+   },
+   "topic": "food"
+  },
+  {
+   "id": "drinks.water",
+   "text": "water",
+   "ipa": "/ˈwɑː.tɚ/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "nước",
+    "en": "the clear liquid that falls as rain and that we drink"
+   },
+   "example": {
+    "en": "Can I have some water?",
+    "vi": "Cho tôi xin ít nước được không?"
+   },
+   "topic": "drinks"
+  },
+  {
+   "id": "drinks.coffee",
+   "text": "coffee",
+   "ipa": "/ˈkɑː.fi/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "cà phê",
+    "en": "a hot drink made from roasted coffee beans"
+   },
+   "example": {
+    "en": "I drink coffee every morning.",
+    "vi": "Tôi uống cà phê mỗi sáng."
+   },
+   "topic": "drinks"
+  },
+  {
+   "id": "drinks.tea",
+   "text": "tea",
+   "ipa": "/tiː/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "trà",
+    "en": "a drink made by pouring hot water on dried leaves"
+   },
+   "example": {
+    "en": "Green tea, please.",
+    "vi": "Cho tôi trà xanh."
+   },
+   "topic": "drinks"
+  },
+  {
+   "id": "drinks.milk",
+   "text": "milk",
+   "ipa": "/mɪlk/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "sữa",
+    "en": "the white liquid from cows that people drink"
+   },
+   "example": {
+    "en": "Children need milk.",
+    "vi": "Trẻ em cần sữa."
+   },
+   "topic": "drinks"
+  },
+  {
+   "id": "drinks.juice",
+   "text": "juice",
+   "ipa": "/dʒuːs/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "nước ép",
+    "en": "the liquid that comes from fruit"
+   },
+   "example": {
+    "en": "I want orange juice.",
+    "vi": "Tôi muốn nước cam."
+   },
+   "topic": "drinks"
+  },
+  {
+   "id": "drinks.drink",
+   "text": "drink",
+   "ipa": "/drɪŋk/",
+   "pos": "verb",
+   "meaning": {
+    "vi": "uống",
+    "en": "to take liquid into your mouth and swallow it"
+   },
+   "example": {
+    "en": "What do you want to drink?",
+    "vi": "Bạn muốn uống gì?"
+   },
+   "topic": "drinks"
+  },
+  {
+   "id": "fruit.apple",
+   "text": "apple",
+   "ipa": "/ˈæp.əl/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "quả táo",
+    "en": "a round fruit with red or green skin"
+   },
+   "example": {
+    "en": "An apple a day is good for you.",
+    "vi": "Mỗi ngày một quả táo rất tốt cho bạn."
+   },
+   "topic": "fruit"
+  },
+  {
+   "id": "fruit.banana",
+   "text": "banana",
+   "ipa": "/bəˈnæn.ə/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "quả chuối",
+    "en": "a long curved fruit with yellow skin"
+   },
+   "example": {
+    "en": "Monkeys like bananas.",
+    "vi": "Khỉ thích chuối."
+   },
+   "topic": "fruit"
+  },
+  {
+   "id": "fruit.orange",
+   "text": "orange",
+   "ipa": "/ˈɔːr.ɪndʒ/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "quả cam; màu cam",
+    "en": "a round sweet fruit with a thick orange skin"
+   },
+   "example": {
+    "en": "This orange is sweet.",
+    "vi": "Quả cam này ngọt."
+   },
+   "topic": "fruit"
+  },
+  {
+   "id": "fruit.mango",
+   "text": "mango",
+   "ipa": "/ˈmæŋ.ɡoʊ/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "quả xoài",
+    "en": "a tropical fruit with yellow flesh and a large seed"
+   },
+   "example": {
+    "en": "Vietnamese mangoes are delicious.",
+    "vi": "Xoài Việt Nam rất ngon."
+   },
+   "topic": "fruit"
+  },
+  {
+   "id": "fruit.sweet",
+   "text": "sweet",
+   "ipa": "/swiːt/",
+   "pos": "adj",
+   "meaning": {
+    "vi": "ngọt",
+    "en": "tasting of sugar"
+   },
+   "example": {
+    "en": "The cake is very sweet.",
+    "vi": "Cái bánh rất ngọt."
+   },
+   "topic": "fruit"
+  },
+  {
+   "id": "fruit.delicious",
+   "text": "delicious",
+   "ipa": "/dɪˈlɪʃ.əs/",
+   "pos": "adj",
+   "meaning": {
+    "vi": "ngon",
+    "en": "having a very good taste"
+   },
+   "example": {
+    "en": "This soup is delicious!",
+    "vi": "Món súp này ngon quá!"
+   },
+   "topic": "fruit"
+  },
+  {
+   "id": "routine.sleep",
+   "text": "sleep",
+   "ipa": "/sliːp/",
+   "pos": "verb",
+   "meaning": {
+    "vi": "ngủ",
+    "en": "to rest with your eyes closed"
+   },
+   "example": {
+    "en": "I sleep at eleven.",
+    "vi": "Tôi ngủ lúc mười một giờ."
+   },
+   "topic": "routine"
+  },
+  {
+   "id": "routine.eat",
+   "text": "eat",
+   "ipa": "/iːt/",
+   "pos": "verb",
+   "meaning": {
+    "vi": "ăn",
+    "en": "to put food in your mouth and swallow it"
+   },
+   "example": {
+    "en": "We eat dinner at seven.",
+    "vi": "Chúng tôi ăn tối lúc bảy giờ."
+   },
+   "topic": "routine"
+  },
+  {
+   "id": "routine.go",
+   "text": "go",
+   "ipa": "/ɡoʊ/",
+   "pos": "verb",
+   "meaning": {
+    "vi": "đi",
+    "en": "to move from one place to another"
+   },
+   "example": {
+    "en": "I go to school by bike.",
+    "vi": "Tôi đi học bằng xe đạp."
+   },
+   "topic": "routine"
+  },
+  {
+   "id": "routine.work",
+   "text": "work",
+   "ipa": "/wɝːk/",
+   "pos": "verb",
+   "meaning": {
+    "vi": "làm việc",
+    "en": "to do a job, usually for money"
+   },
+   "example": {
+    "en": "My father works in a bank.",
+    "vi": "Bố tôi làm việc ở ngân hàng."
+   },
+   "topic": "routine"
+  },
+  {
+   "id": "routine.study",
+   "text": "study",
+   "ipa": "/ˈstʌd.i/",
+   "pos": "verb",
+   "meaning": {
+    "vi": "học",
+    "en": "to spend time learning about a subject"
+   },
+   "example": {
+    "en": "I study English at night.",
+    "vi": "Tôi học tiếng Anh vào buổi tối."
+   },
+   "topic": "routine"
+  },
+  {
+   "id": "routine.play",
+   "text": "play",
+   "ipa": "/pleɪ/",
+   "pos": "verb",
+   "meaning": {
+    "vi": "chơi",
+    "en": "to do something for fun, such as a game or sport"
+   },
+   "example": {
+    "en": "The children play in the park.",
+    "vi": "Bọn trẻ chơi trong công viên."
+   },
+   "topic": "routine"
+  },
+  {
+   "id": "skills.read",
+   "text": "read",
+   "ipa": "/riːd/",
+   "pos": "verb",
+   "meaning": {
+    "vi": "đọc",
+    "en": "to look at words and understand them"
+   },
+   "example": {
+    "en": "I read a book every week.",
+    "vi": "Tôi đọc một quyển sách mỗi tuần."
+   },
+   "topic": "skills"
+  },
+  {
+   "id": "skills.write",
+   "text": "write",
+   "ipa": "/raɪt/",
+   "pos": "verb",
+   "meaning": {
+    "vi": "viết",
+    "en": "to make letters or words with a pen or keyboard"
+   },
+   "example": {
+    "en": "Please write your name here.",
+    "vi": "Vui lòng viết tên bạn vào đây."
+   },
+   "topic": "skills"
+  },
+  {
+   "id": "skills.listen",
+   "text": "listen",
+   "ipa": "/ˈlɪs.ən/",
+   "pos": "verb",
+   "meaning": {
+    "vi": "nghe, lắng nghe",
+    "en": "to give attention to a sound"
+   },
+   "example": {
+    "en": "I listen to music on the bus.",
+    "vi": "Tôi nghe nhạc trên xe buýt."
+   },
+   "topic": "skills"
+  },
+  {
+   "id": "skills.speak",
+   "text": "speak",
+   "ipa": "/spiːk/",
+   "pos": "verb",
+   "meaning": {
+    "vi": "nói",
+    "en": "to say words; to use a language"
+   },
+   "example": {
+    "en": "Do you speak English?",
+    "vi": "Bạn có nói tiếng Anh không?"
+   },
+   "topic": "skills"
+  },
+  {
+   "id": "skills.watch",
+   "text": "watch",
+   "ipa": "/wɑːtʃ/",
+   "pos": "verb",
+   "meaning": {
+    "vi": "xem, theo dõi",
+    "en": "to look at something for some time"
+   },
+   "example": {
+    "en": "We watch TV after dinner.",
+    "vi": "Chúng tôi xem TV sau bữa tối."
+   },
+   "topic": "skills"
+  },
+  {
+   "id": "skills.cook",
+   "text": "cook",
+   "ipa": "/kʊk/",
+   "pos": "verb",
+   "meaning": {
+    "vi": "nấu ăn",
+    "en": "to make food ready to eat by heating it"
+   },
+   "example": {
+    "en": "My mother cooks pho on Sunday.",
+    "vi": "Mẹ tôi nấu phở vào Chủ nhật."
+   },
+   "topic": "skills"
+  },
+  {
+   "id": "verbs_common.like",
+   "text": "like",
+   "ipa": "/laɪk/",
+   "pos": "verb",
+   "meaning": {
+    "vi": "thích",
+    "en": "to enjoy something or think it is nice"
+   },
+   "example": {
+    "en": "I like green tea.",
+    "vi": "Tôi thích trà xanh."
+   },
+   "topic": "verbs_common"
+  },
+  {
+   "id": "verbs_common.want",
+   "text": "want",
+   "ipa": "/wɑːnt/",
+   "pos": "verb",
+   "meaning": {
+    "vi": "muốn",
+    "en": "to wish to have or do something"
+   },
+   "example": {
+    "en": "I want a new phone.",
+    "vi": "Tôi muốn một chiếc điện thoại mới."
+   },
+   "topic": "verbs_common"
+  },
+  {
+   "id": "verbs_common.have",
+   "text": "have",
+   "ipa": "/hæv/",
+   "pos": "verb",
+   "meaning": {
+    "vi": "có",
+    "en": "to own something"
+   },
+   "example": {
+    "en": "I have a small house.",
+    "vi": "Tôi có một ngôi nhà nhỏ."
+   },
+   "topic": "verbs_common"
+  },
+  {
+   "id": "verbs_common.need",
+   "text": "need",
+   "ipa": "/niːd/",
+   "pos": "verb",
+   "meaning": {
+    "vi": "cần",
+    "en": "to require something because it is necessary"
+   },
+   "example": {
+    "en": "I need some help.",
+    "vi": "Tôi cần giúp đỡ một chút."
+   },
+   "topic": "verbs_common"
+  },
+  {
+   "id": "verbs_common.love",
+   "text": "love",
+   "ipa": "/lʌv/",
+   "pos": "verb",
+   "meaning": {
+    "vi": "yêu, rất thích",
+    "en": "to like someone or something very much"
+   },
+   "example": {
+    "en": "I love my children.",
+    "vi": "Tôi yêu các con của mình."
+   },
+   "topic": "verbs_common"
+  },
+  {
+   "id": "verbs_common.know",
+   "text": "know",
+   "ipa": "/noʊ/",
+   "pos": "verb",
+   "meaning": {
+    "vi": "biết",
+    "en": "to have information in your mind"
+   },
+   "example": {
+    "en": "I know his name.",
+    "vi": "Tôi biết tên anh ấy."
+   },
+   "topic": "verbs_common"
+  },
+  {
+   "id": "places.home",
+   "text": "home",
+   "ipa": "/hoʊm/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "nhà (nơi mình sống)",
+    "en": "the place where you live"
+   },
+   "example": {
+    "en": "I go home at six.",
+    "vi": "Tôi về nhà lúc sáu giờ."
+   },
+   "topic": "places"
+  },
+  {
+   "id": "places.school",
+   "text": "school",
+   "ipa": "/skuːl/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "trường học",
+    "en": "a place where children go to learn"
+   },
+   "example": {
+    "en": "My school is near my house.",
+    "vi": "Trường tôi ở gần nhà."
+   },
+   "topic": "places"
+  },
+  {
+   "id": "places.office",
+   "text": "office",
+   "ipa": "/ˈɑː.fɪs/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "văn phòng",
+    "en": "a room or building where people work at desks"
+   },
+   "example": {
+    "en": "Her office is on the fifth floor.",
+    "vi": "Văn phòng cô ấy ở tầng năm."
+   },
+   "topic": "places"
+  },
+  {
+   "id": "places.market",
+   "text": "market",
+   "ipa": "/ˈmɑːr.kɪt/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "chợ",
+    "en": "a place where people buy and sell food and other things"
+   },
+   "example": {
+    "en": "I buy fruit at the market.",
+    "vi": "Tôi mua trái cây ở chợ."
+   },
+   "topic": "places"
+  },
+  {
+   "id": "places.hospital",
+   "text": "hospital",
+   "ipa": "/ˈhɑː.spɪ.təl/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "bệnh viện",
+    "en": "a place where sick people are cared for"
+   },
+   "example": {
+    "en": "The hospital is on the left.",
+    "vi": "Bệnh viện ở bên trái."
+   },
+   "topic": "places"
+  },
+  {
+   "id": "places.park",
+   "text": "park",
+   "ipa": "/pɑːrk/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "công viên",
+    "en": "a large public garden"
+   },
+   "example": {
+    "en": "We walk in the park.",
+    "vi": "Chúng tôi đi dạo trong công viên."
+   },
+   "topic": "places"
+  },
+  {
+   "id": "transport.car",
+   "text": "car",
+   "ipa": "/kɑːr/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "xe hơi, ô tô",
+    "en": "a road vehicle with four wheels and an engine"
+   },
+   "example": {
+    "en": "My uncle has a red car.",
+    "vi": "Chú tôi có một chiếc ô tô màu đỏ."
+   },
+   "topic": "transport"
+  },
+  {
+   "id": "transport.bus",
+   "text": "bus",
+   "ipa": "/bʌs/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "xe buýt",
+    "en": "a large vehicle that carries many passengers"
+   },
+   "example": {
+    "en": "I go to work by bus.",
+    "vi": "Tôi đi làm bằng xe buýt."
+   },
+   "topic": "transport"
+  },
+  {
+   "id": "transport.bike",
+   "text": "bike",
+   "ipa": "/baɪk/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "xe đạp",
+    "en": "a bicycle"
+   },
+   "example": {
+    "en": "She rides her bike to school.",
+    "vi": "Cô ấy đạp xe đến trường."
+   },
+   "topic": "transport"
+  },
+  {
+   "id": "transport.motorbike",
+   "text": "motorbike",
+   "ipa": "/ˈmoʊ.tɚ.baɪk/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "xe máy",
+    "en": "a two-wheeled vehicle with an engine"
+   },
+   "example": {
+    "en": "Many people in Vietnam ride motorbikes.",
+    "vi": "Nhiều người ở Việt Nam đi xe máy."
+   },
+   "topic": "transport"
+  },
+  {
+   "id": "transport.train",
+   "text": "train",
+   "ipa": "/treɪn/",
+   "pos": "noun",
+   "meaning": {
+    "vi": "tàu hoả",
+    "en": "a vehicle that runs on a railway"
+   },
+   "example": {
+    "en": "The train to Hue is slow.",
+    "vi": "Tàu đi Huế chạy chậm."
+   },
+   "topic": "transport"
+  },
+  {
+   "id": "transport.walk",
+   "text": "walk",
+   "ipa": "/wɑːk/",
+   "pos": "verb",
+   "meaning": {
+    "vi": "đi bộ",
+    "en": "to move on foot"
+   },
+   "example": {
+    "en": "I walk to the market.",
+    "vi": "Tôi đi bộ ra chợ."
+   },
+   "topic": "transport"
+  },
+  {
+   "id": "directions.left",
+   "text": "left",
+   "ipa": "/left/",
+   "pos": "adv",
+   "meaning": {
+    "vi": "bên trái, sang trái",
+    "en": "on or towards the side where your heart is"
+   },
+   "example": {
+    "en": "Turn left here.",
+    "vi": "Rẽ trái ở đây."
+   },
+   "topic": "directions"
+  },
+  {
+   "id": "directions.right",
+   "text": "right",
+   "ipa": "/raɪt/",
+   "pos": "adv",
+   "meaning": {
+    "vi": "bên phải, sang phải",
+    "en": "on or towards the side opposite to left"
+   },
+   "example": {
+    "en": "Turn right at the bank.",
+    "vi": "Rẽ phải ở chỗ ngân hàng."
+   },
+   "topic": "directions"
+  },
+  {
+   "id": "directions.near",
+   "text": "near",
+   "ipa": "/nɪr/",
+   "pos": "adj",
+   "meaning": {
+    "vi": "gần",
+    "en": "not far away"
+   },
+   "example": {
+    "en": "Is the park near here?",
+    "vi": "Công viên có gần đây không?"
+   },
+   "topic": "directions"
+  },
+  {
+   "id": "directions.far",
+   "text": "far",
+   "ipa": "/fɑːr/",
+   "pos": "adj",
+   "meaning": {
+    "vi": "xa",
+    "en": "a long distance away"
+   },
+   "example": {
+    "en": "My office is far from my home.",
+    "vi": "Văn phòng tôi ở xa nhà."
+   },
+   "topic": "directions"
+  },
+  {
+   "id": "directions.here",
+   "text": "here",
+   "ipa": "/hɪr/",
+   "pos": "adv",
+   "meaning": {
+    "vi": "ở đây",
+    "en": "in this place"
+   },
+   "example": {
+    "en": "Please sit here.",
+    "vi": "Mời bạn ngồi đây."
+   },
+   "topic": "directions"
+  },
+  {
+   "id": "directions.there",
+   "text": "there",
+   "ipa": "/ðer/",
+   "pos": "adv",
+   "meaning": {
+    "vi": "ở đó",
+    "en": "in that place"
+   },
+   "example": {
+    "en": "The toilet is over there.",
+    "vi": "Nhà vệ sinh ở đằng kia."
+   },
+   "topic": "directions"
+  }
+ ]
+}

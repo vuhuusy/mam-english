@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Back up learning progress (Room DB + settings) so a phone change doesn't lose the SRS history. -->
+<full-backup-content>
+    <include domain="database" path="mam-english.db" />
+    <include domain="file" path="datastore/settings.preferences_pb" />
+</full-backup-content>

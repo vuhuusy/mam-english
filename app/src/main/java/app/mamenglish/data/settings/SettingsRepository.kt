@@ -1,0 +1,60 @@
+package app.mamenglish.data.settings
+
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.floatPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
+import app.mamenglish.data.content.ExplainLang
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+
+enum class Accent { US, UK }
+enum class ThemeMode { SYSTEM, LIGHT, DARK }
+
+data class UserSettings(
+    val explainLang: ExplainLang = ExplainLang.VI,
+    val accent: Accent = Accent.US,
+    val speechRate: Float = 0.9f,
+    val dailyReviewLimit: Int = 60,
+    val desiredRetention: Float = 0.9f,
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val dynamicColor: Boolean = false,
+)
+
+class SettingsRepository(private val store: DataStore<Preferences>) {
+
+    val settings: Flow<UserSettings> = store.data.map { p ->
+        val d = UserSettings()
+        UserSettings(
+            explainLang = p[LANG]?.let { runCatching { ExplainLang.valueOf(it) }.getOrNull() } ?: d.explainLang,
+            accent = p[ACCENT]?.let { runCatching { Accent.valueOf(it) }.getOrNull() } ?: d.accent,
+            speechRate = p[RATE] ?: d.speechRate,
+            dailyReviewLimit = p[LIMIT] ?: d.dailyReviewLimit,
+            desiredRetention = p[RETENTION] ?: d.desiredRetention,
+            themeMode = p[THEME]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: d.themeMode,
+            dynamicColor = p[DYNAMIC] ?: d.dynamicColor,
+        )
+    }.distinctUntilChanged()
+
+    suspend fun setExplainLang(v: ExplainLang) = store.edit { it[LANG] = v.name }
+    suspend fun setAccent(v: Accent) = store.edit { it[ACCENT] = v.name }
+    suspend fun setSpeechRate(v: Float) = store.edit { it[RATE] = v.coerceIn(0.5f, 1.2f) }
+    suspend fun setDailyReviewLimit(v: Int) = store.edit { it[LIMIT] = v.coerceIn(10, 300) }
+    suspend fun setDesiredRetention(v: Float) = store.edit { it[RETENTION] = v.coerceIn(0.8f, 0.95f) }
+    suspend fun setThemeMode(v: ThemeMode) = store.edit { it[THEME] = v.name }
+    suspend fun setDynamicColor(v: Boolean) = store.edit { it[DYNAMIC] = v }
+
+    private companion object {
+        val LANG = stringPreferencesKey("explain_lang")
+        val ACCENT = stringPreferencesKey("accent")
+        val RATE = floatPreferencesKey("speech_rate")
+        val LIMIT = intPreferencesKey("daily_review_limit")
+        val RETENTION = floatPreferencesKey("desired_retention")
+        val THEME = stringPreferencesKey("theme_mode")
+        val DYNAMIC = booleanPreferencesKey("dynamic_color")
+    }
+}

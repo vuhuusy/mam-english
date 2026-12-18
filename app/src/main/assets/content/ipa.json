@@ -1,0 +1,695 @@
+{
+ "phonemes": [
+  {
+   "symbol": "ɪ",
+   "category": "short_vowel",
+   "examples": [
+    "sit",
+    "fish",
+    "big"
+   ],
+   "tip": {
+    "vi": "Gần giống 'i' tiếng Việt nhưng ngắn và lỏng hơn, miệng hơi mở. Đừng kéo dài: ship khác sheep.",
+    "en": "A short, relaxed 'i'. Keep it brief: ship is not sheep."
+   }
+  },
+  {
+   "symbol": "e",
+   "category": "short_vowel",
+   "examples": [
+    "bed",
+    "ten",
+    "yes"
+   ],
+   "tip": {
+    "vi": "Gần giống 'e' trong 'em', miệng mở vừa phải.",
+    "en": "As in bed; mouth half open."
+   }
+  },
+  {
+   "symbol": "æ",
+   "category": "short_vowel",
+   "examples": [
+    "cat",
+    "apple",
+    "bad"
+   ],
+   "tip": {
+    "vi": "Không có trong tiếng Việt: mở miệng rộng như nói 'a' nhưng kéo khoé môi sang hai bên như nói 'e'. Nằm giữa 'a' và 'e'.",
+    "en": "Open your mouth wide as for 'a', but spread your lips as for 'e'."
+   }
+  },
+  {
+   "symbol": "ʌ",
+   "category": "short_vowel",
+   "examples": [
+    "cup",
+    "sun",
+    "love"
+   ],
+   "tip": {
+    "vi": "Giống 'â' trong 'ấm', ngắn, miệng mở vừa, lưỡi thả lỏng.",
+    "en": "A short, central sound as in cup; relaxed tongue."
+   }
+  },
+  {
+   "symbol": "ʊ",
+   "category": "short_vowel",
+   "examples": [
+    "book",
+    "good",
+    "put"
+   ],
+   "tip": {
+    "vi": "Giống 'u' nhưng ngắn, môi hơi tròn và lỏng. Đừng kéo dài thành 'uu'.",
+    "en": "A short 'u' with loosely rounded lips, as in book."
+   }
+  },
+  {
+   "symbol": "ə",
+   "category": "short_vowel",
+   "examples": [
+    "about",
+    "banana",
+    "seven"
+   ],
+   "tip": {
+    "vi": "Âm 'ơ' rất nhẹ và ngắn, không bao giờ được nhấn. Đây là âm xuất hiện nhiều nhất trong tiếng Anh, thường ở âm tiết không nhấn.",
+    "en": "The schwa: a very short, weak 'uh'. The most common English vowel, always unstressed."
+   }
+  },
+  {
+   "symbol": "ɚ",
+   "category": "short_vowel",
+   "examples": [
+    "teacher",
+    "mother",
+    "water"
+   ],
+   "tip": {
+    "vi": "Âm 'ơ' nhẹ kèm cong lưỡi lên (âm r) — đặc trưng giọng Mỹ, thường ở đuôi -er không nhấn.",
+    "en": "A weak 'er' with the tongue curled up; the unstressed -er ending in American English."
+   }
+  },
+  {
+   "symbol": "i",
+   "category": "short_vowel",
+   "examples": [
+    "happy",
+    "baby",
+    "coffee"
+   ],
+   "tip": {
+    "vi": "Âm 'i' ngắn ở cuối từ, không nhấn (happy, baby): nằm giữa ɪ và iː, đọc nhẹ, không kéo dài.",
+    "en": "The weak 'ee' at the end of happy or baby: between ɪ and iː, short and unstressed."
+   }
+  },
+  {
+   "symbol": "iː",
+   "category": "long_vowel",
+   "examples": [
+    "see",
+    "eat",
+    "green"
+   ],
+   "tip": {
+    "vi": "Giống 'i' tiếng Việt nhưng kéo dài, môi bành ra như đang cười.",
+    "en": "A long 'ee' with spread lips, as if smiling."
+   }
+  },
+  {
+   "symbol": "uː",
+   "category": "long_vowel",
+   "examples": [
+    "food",
+    "blue",
+    "school"
+   ],
+   "tip": {
+    "vi": "Giống 'u' tiếng Việt kéo dài, môi tròn và chu ra.",
+    "en": "A long 'oo' with rounded, pushed-out lips."
+   }
+  },
+  {
+   "symbol": "ɑː",
+   "category": "long_vowel",
+   "examples": [
+    "father",
+    "hot",
+    "car"
+   ],
+   "tip": {
+    "vi": "Giống 'a' tiếng Việt, miệng mở rộng, kéo dài. Giọng Mỹ dùng âm này cho hot, stop, coffee.",
+    "en": "An open 'ah'. American English uses it in hot, stop and coffee."
+   }
+  },
+  {
+   "symbol": "ɔː",
+   "category": "long_vowel",
+   "examples": [
+    "four",
+    "door",
+    "morning"
+   ],
+   "tip": {
+    "vi": "Giống 'o' tiếng Việt, môi tròn, kéo dài. Ở giọng Mỹ hay đi cùng r: four, more.",
+    "en": "A long, rounded 'aw'; in American English mostly before r: four, more."
+   }
+  },
+  {
+   "symbol": "ɝː",
+   "category": "long_vowel",
+   "examples": [
+    "bird",
+    "work",
+    "nurse"
+   ],
+   "tip": {
+    "vi": "Âm 'ơ' kéo dài với lưỡi cong lên (âm r), không có trong tiếng Việt. Đừng đọc work thành 'uốc'.",
+    "en": "A long, stressed 'er' with the tongue curled, as in bird and work."
+   }
+  },
+  {
+   "symbol": "eɪ",
+   "category": "diphthong",
+   "examples": [
+    "day",
+    "name",
+    "eight"
+   ],
+   "tip": {
+    "vi": "Trượt từ 'ê' sang 'i', giống 'ây' trong 'đây'.",
+    "en": "Glide from 'e' to 'i', as in day."
+   }
+  },
+  {
+   "symbol": "aɪ",
+   "category": "diphthong",
+   "examples": [
+    "my",
+    "five",
+    "night"
+   ],
+   "tip": {
+    "vi": "Giống 'ai' trong 'hai'.",
+    "en": "Glide from 'a' to 'i', as in my."
+   }
+  },
+  {
+   "symbol": "ɔɪ",
+   "category": "diphthong",
+   "examples": [
+    "boy",
+    "toy",
+    "coin"
+   ],
+   "tip": {
+    "vi": "Giống 'oi' trong 'đói'.",
+    "en": "Glide from 'aw' to 'i', as in boy."
+   }
+  },
+  {
+   "symbol": "aʊ",
+   "category": "diphthong",
+   "examples": [
+    "now",
+    "house",
+    "hour"
+   ],
+   "tip": {
+    "vi": "Giống 'ao' trong 'cao'.",
+    "en": "Glide from 'a' to 'u', as in now."
+   }
+  },
+  {
+   "symbol": "oʊ",
+   "category": "diphthong",
+   "examples": [
+    "go",
+    "no",
+    "home"
+   ],
+   "tip": {
+    "vi": "Trượt từ 'ô' sang 'u', môi tròn dần. Đừng đọc thành 'ô' đơn: go phải nghe như 'gôu'.",
+    "en": "Glide from 'o' to 'u' with rounding lips; don't flatten it to a single 'o'."
+   }
+  },
+  {
+   "symbol": "p",
+   "category": "consonant",
+   "voiced": false,
+   "examples": [
+    "pen",
+    "apple",
+    "stop"
+   ],
+   "tip": {
+    "vi": "Đầu từ phải bật hơi mạnh (đặt tay trước miệng sẽ thấy luồng hơi). Cuối từ (stop) mím môi rồi bật nhẹ, không nuốt.",
+    "en": "Aspirated at the start of a word: you should feel a puff of air. Release it lightly at the end."
+   }
+  },
+  {
+   "symbol": "b",
+   "category": "consonant",
+   "voiced": true,
+   "examples": [
+    "bus",
+    "baby",
+    "job"
+   ],
+   "tip": {
+    "vi": "Như 'b' tiếng Việt. Ở cuối từ (job) vẫn phải phát âm nhẹ, không bỏ.",
+    "en": "Like Vietnamese b; still pronounce it at the end of a word (job)."
+   }
+  },
+  {
+   "symbol": "t",
+   "category": "consonant",
+   "voiced": false,
+   "examples": [
+    "ten",
+    "eat",
+    "time"
+   ],
+   "tip": {
+    "vi": "Đầu từ bật hơi, gần 'th' trong 'thơ'. Cuối từ phải bật nhẹ chứ không nuốt như 't' tiếng Việt.",
+    "en": "Aspirated at the start, close to Vietnamese th. Don't swallow it at the end."
+   }
+  },
+  {
+   "symbol": "d",
+   "category": "consonant",
+   "voiced": true,
+   "examples": [
+    "day",
+    "red",
+    "door"
+   ],
+   "tip": {
+    "vi": "Gần 'đ' nhưng đầu lưỡi chạm phần lợi sau răng trên, không hút hơi vào. Cuối từ (red) phải phát âm rõ.",
+    "en": "Tongue tip on the ridge behind the top teeth. Pronounce it at the end of words too."
+   }
+  },
+  {
+   "symbol": "k",
+   "category": "consonant",
+   "voiced": false,
+   "examples": [
+    "cat",
+    "key",
+    "book"
+   ],
+   "tip": {
+    "vi": "Đầu từ bật hơi mạnh hơn 'c/k' tiếng Việt. Cuối từ (book) bật nhẹ.",
+    "en": "Aspirated at the start; released lightly at the end."
+   }
+  },
+  {
+   "symbol": "ɡ",
+   "category": "consonant",
+   "voiced": true,
+   "examples": [
+    "go",
+    "egg",
+    "big"
+   ],
+   "tip": {
+    "vi": "Như 'g' trong 'gà'. Cuối từ (egg, big) phát âm nhẹ, không bỏ.",
+    "en": "Like Vietnamese g in gà; keep it at the end of words."
+   }
+  },
+  {
+   "symbol": "f",
+   "category": "consonant",
+   "voiced": false,
+   "examples": [
+    "fish",
+    "coffee",
+    "five"
+   ],
+   "tip": {
+    "vi": "Như 'ph' tiếng Việt: răng trên chạm nhẹ môi dưới rồi thổi hơi.",
+    "en": "Top teeth on the lower lip, then blow; like Vietnamese ph."
+   }
+  },
+  {
+   "symbol": "v",
+   "category": "consonant",
+   "voiced": true,
+   "examples": [
+    "very",
+    "five",
+    "love"
+   ],
+   "tip": {
+    "vi": "Như 'v' tiếng Việt, răng trên chạm môi dưới, cổ họng rung. Cuối từ (five, love) vẫn phải phát âm.",
+    "en": "Like f but voiced. Keep it at the end of words (five, love)."
+   }
+  },
+  {
+   "symbol": "θ",
+   "category": "consonant",
+   "voiced": false,
+   "examples": [
+    "three",
+    "think",
+    "bath"
+   ],
+   "tip": {
+    "vi": "Không có trong tiếng Việt: đặt đầu lưỡi giữa hai hàm răng rồi thổi hơi ra. Đừng đọc thành 't' hay 'th'.",
+    "en": "Tongue tip between the teeth, blow air out. Not t, not s."
+   }
+  },
+  {
+   "symbol": "ð",
+   "category": "consonant",
+   "voiced": true,
+   "examples": [
+    "this",
+    "mother",
+    "there"
+   ],
+   "tip": {
+    "vi": "Giống θ nhưng cổ họng rung. Đầu lưỡi giữa hai răng. Đừng đọc thành 'd' hay 'đ'.",
+    "en": "Like θ but voiced, tongue between the teeth. Not d."
+   }
+  },
+  {
+   "symbol": "s",
+   "category": "consonant",
+   "voiced": false,
+   "examples": [
+    "sun",
+    "bus",
+    "six"
+   ],
+   "tip": {
+    "vi": "Như 'x' tiếng Việt (xa). Âm -s cuối từ rất quan trọng (số nhiều, ngôi thứ ba), đừng bỏ.",
+    "en": "Like Vietnamese x. Never drop a final -s: it marks plurals and he/she verbs."
+   }
+  },
+  {
+   "symbol": "z",
+   "category": "consonant",
+   "voiced": true,
+   "examples": [
+    "zoo",
+    "noodles",
+    "is"
+   ],
+   "tip": {
+    "vi": "Giống 'd/gi' giọng Bắc (da, gì): như 's' nhưng cổ họng rung, nghe như tiếng ong 'zzz'.",
+    "en": "Like s but voiced: a buzzing 'zzz'."
+   }
+  },
+  {
+   "symbol": "ʃ",
+   "category": "consonant",
+   "voiced": false,
+   "examples": [
+    "she",
+    "fish",
+    "shop"
+   ],
+   "tip": {
+    "vi": "Giống 's' uốn lưỡi giọng Nam (sẽ), môi hơi chu ra.",
+    "en": "A 'sh' sound with slightly rounded lips."
+   }
+  },
+  {
+   "symbol": "ʒ",
+   "category": "consonant",
+   "voiced": true,
+   "examples": [
+    "television",
+    "usually",
+    "measure"
+   ],
+   "tip": {
+    "vi": "Giống ʃ nhưng cổ họng rung. Âm này ít gặp.",
+    "en": "Like sh but voiced, as in television. Fairly rare."
+   }
+  },
+  {
+   "symbol": "h",
+   "category": "consonant",
+   "voiced": false,
+   "examples": [
+    "hello",
+    "home",
+    "happy"
+   ],
+   "tip": {
+    "vi": "Như 'h' tiếng Việt, chỉ là một luồng hơi nhẹ.",
+    "en": "Just a breath of air, like Vietnamese h."
+   }
+  },
+  {
+   "symbol": "tʃ",
+   "category": "consonant",
+   "voiced": false,
+   "examples": [
+    "chair",
+    "teacher",
+    "watch"
+   ],
+   "tip": {
+    "vi": "Gần 'ch' tiếng Việt nhưng môi chu ra và bật hơi mạnh hơn. Cuối từ (watch) vẫn phải phát âm.",
+    "en": "Like 'ch' with rounded lips and a strong release, also at the end (watch)."
+   }
+  },
+  {
+   "symbol": "dʒ",
+   "category": "consonant",
+   "voiced": true,
+   "examples": [
+    "juice",
+    "orange",
+    "job"
+   ],
+   "tip": {
+    "vi": "Giống tʃ nhưng cổ họng rung, môi chu ra.",
+    "en": "Like ch but voiced, as in juice."
+   }
+  },
+  {
+   "symbol": "m",
+   "category": "consonant",
+   "voiced": true,
+   "examples": [
+    "milk",
+    "mother",
+    "home"
+   ],
+   "tip": {
+    "vi": "Như 'm'. Cuối từ (home) nhớ ngậm môi lại.",
+    "en": "Like m; close your lips at the end of home."
+   }
+  },
+  {
+   "symbol": "n",
+   "category": "consonant",
+   "voiced": true,
+   "examples": [
+    "no",
+    "nine",
+    "ten"
+   ],
+   "tip": {
+    "vi": "Như 'n'. Cuối từ đầu lưỡi chạm phần lợi sau răng trên.",
+    "en": "Like n; tongue tip touches the ridge behind the top teeth."
+   }
+  },
+  {
+   "symbol": "ŋ",
+   "category": "consonant",
+   "voiced": true,
+   "examples": [
+    "sing",
+    "morning",
+    "young"
+   ],
+   "tip": {
+    "vi": "Như 'ng' tiếng Việt (ngủ). Không thêm âm 'g' phía sau.",
+    "en": "Like Vietnamese ng; don't add a g after it."
+   }
+  },
+  {
+   "symbol": "l",
+   "category": "consonant",
+   "voiced": true,
+   "examples": [
+    "like",
+    "milk",
+    "school"
+   ],
+   "tip": {
+    "vi": "Đầu từ như 'l'. Cuối từ (school, milk) là 'l tối': lưỡi cong về sau, nghe gần như 'âu'. Không được bỏ.",
+    "en": "At the end of a word (school, milk) it is a 'dark l' with the tongue pulled back. Don't drop it."
+   }
+  },
+  {
+   "symbol": "r",
+   "category": "consonant",
+   "voiced": true,
+   "examples": [
+    "red",
+    "right",
+    "car"
+   ],
+   "tip": {
+    "vi": "Không rung lưỡi như 'r' tiếng Việt: cong đầu lưỡi lên và lùi về sau, không chạm vòm miệng, môi hơi tròn.",
+    "en": "Curl the tongue tip up and back without touching anything; lips slightly rounded. No trill."
+   }
+  },
+  {
+   "symbol": "j",
+   "category": "consonant",
+   "voiced": true,
+   "examples": [
+    "yes",
+    "you",
+    "young"
+   ],
+   "tip": {
+    "vi": "Giống 'd' giọng Nam hoặc 'y' trong 'yêu'.",
+    "en": "Like y in yes."
+   }
+  },
+  {
+   "symbol": "w",
+   "category": "consonant",
+   "voiced": true,
+   "examples": [
+    "water",
+    "we",
+    "one"
+   ],
+   "tip": {
+    "vi": "Giống 'qu/oa' tiếng Việt: môi tròn chu ra rồi mở nhanh.",
+    "en": "Round your lips, then open them quickly, as in we."
+   }
+  }
+ ],
+ "minimalPairs": [
+  {
+   "a": "ship",
+   "b": "sheep",
+   "ipaA": "/ʃɪp/",
+   "ipaB": "/ʃiːp/",
+   "contrast": "/ɪ/ – /iː/"
+  },
+  {
+   "a": "sit",
+   "b": "seat",
+   "ipaA": "/sɪt/",
+   "ipaB": "/siːt/",
+   "contrast": "/ɪ/ – /iː/"
+  },
+  {
+   "a": "full",
+   "b": "fool",
+   "ipaA": "/fʊl/",
+   "ipaB": "/fuːl/",
+   "contrast": "/ʊ/ – /uː/"
+  },
+  {
+   "a": "bad",
+   "b": "bed",
+   "ipaA": "/bæd/",
+   "ipaB": "/bed/",
+   "contrast": "/æ/ – /e/"
+  },
+  {
+   "a": "cat",
+   "b": "cut",
+   "ipaA": "/kæt/",
+   "ipaB": "/kʌt/",
+   "contrast": "/æ/ – /ʌ/"
+  },
+  {
+   "a": "hat",
+   "b": "hot",
+   "ipaA": "/hæt/",
+   "ipaB": "/hɑːt/",
+   "contrast": "/æ/ – /ɑː/"
+  },
+  {
+   "a": "no",
+   "b": "now",
+   "ipaA": "/noʊ/",
+   "ipaB": "/naʊ/",
+   "contrast": "/oʊ/ – /aʊ/"
+  },
+  {
+   "a": "think",
+   "b": "sink",
+   "ipaA": "/θɪŋk/",
+   "ipaB": "/sɪŋk/",
+   "contrast": "/θ/ – /s/"
+  },
+  {
+   "a": "three",
+   "b": "tree",
+   "ipaA": "/θriː/",
+   "ipaB": "/triː/",
+   "contrast": "/θ/ – /t/"
+  },
+  {
+   "a": "they",
+   "b": "day",
+   "ipaA": "/ðeɪ/",
+   "ipaB": "/deɪ/",
+   "contrast": "/ð/ – /d/"
+  },
+  {
+   "a": "fan",
+   "b": "van",
+   "ipaA": "/fæn/",
+   "ipaB": "/væn/",
+   "contrast": "/f/ – /v/"
+  },
+  {
+   "a": "light",
+   "b": "right",
+   "ipaA": "/laɪt/",
+   "ipaB": "/raɪt/",
+   "contrast": "/l/ – /r/"
+  },
+  {
+   "a": "rice",
+   "b": "rise",
+   "ipaA": "/raɪs/",
+   "ipaB": "/raɪz/",
+   "contrast": "/s/ – /z/"
+  },
+  {
+   "a": "watch",
+   "b": "wash",
+   "ipaA": "/wɑːtʃ/",
+   "ipaB": "/wɑːʃ/",
+   "contrast": "/tʃ/ – /ʃ/"
+  },
+  {
+   "a": "cheap",
+   "b": "jeep",
+   "ipaA": "/tʃiːp/",
+   "ipaB": "/dʒiːp/",
+   "contrast": "/tʃ/ – /dʒ/"
+  },
+  {
+   "a": "bag",
+   "b": "back",
+   "ipaA": "/bæɡ/",
+   "ipaB": "/bæk/",
+   "contrast": "/ɡ/ – /k/"
+  },
+  {
+   "a": "side",
+   "b": "sight",
+   "ipaA": "/saɪd/",
+   "ipaB": "/saɪt/",
+   "contrast": "/d/ – /t/"
+  }
+ ]
+}

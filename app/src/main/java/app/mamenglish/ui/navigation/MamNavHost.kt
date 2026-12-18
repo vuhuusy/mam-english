@@ -1,0 +1,105 @@
+package app.mamenglish.ui.navigation
+
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.GraphicEq
+import androidx.compose.material.icons.automirrored.rounded.MenuBook
+import androidx.compose.material.icons.rounded.Route
+import androidx.compose.material.icons.rounded.Style
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.NavDestination.Companion.hierarchy
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import app.mamenglish.R
+import app.mamenglish.ui.dictionary.DictionaryScreen
+import app.mamenglish.ui.ipa.IpaScreen
+import app.mamenglish.ui.ipa.MinimalPairsScreen
+import app.mamenglish.ui.lesson.LessonScreen
+import app.mamenglish.ui.path.PathScreen
+import app.mamenglish.ui.review.ReviewScreen
+import app.mamenglish.ui.settings.SettingsScreen
+import kotlinx.serialization.Serializable
+import kotlin.reflect.KClass
+
+@Serializable object PathRoute
+@Serializable object ReviewRoute
+@Serializable object IpaRoute
+@Serializable object DictionaryRoute
+@Serializable object SettingsRoute
+@Serializable object MinimalPairsRoute
+@Serializable data class LessonRoute(val lessonId: String)
+
+private data class TopLevel(val route: Any, val routeClass: KClass<*>, val icon: ImageVector, val label: Int)
+
+private val topLevels = listOf(
+    TopLevel(PathRoute, PathRoute::class, Icons.Rounded.Route, R.string.tab_learn),
+    TopLevel(ReviewRoute, ReviewRoute::class, Icons.Rounded.Style, R.string.tab_review),
+    TopLevel(IpaRoute, IpaRoute::class, Icons.Rounded.GraphicEq, R.string.tab_ipa),
+    TopLevel(DictionaryRoute, DictionaryRoute::class, Icons.AutoMirrored.Rounded.MenuBook, R.string.tab_dictionary),
+)
+
+@Composable
+fun MamNavHost() {
+    val nav = rememberNavController()
+    val backStack by nav.currentBackStackEntryAsState()
+    val destination = backStack?.destination
+    val showBottomBar = topLevels.any { t -> destination?.hierarchy?.any { it.hasRoute(t.routeClass) } == true }
+
+    Scaffold(
+        bottomBar = {
+            if (showBottomBar) {
+                NavigationBar {
+                    topLevels.forEach { t ->
+                        val selected = destination?.hierarchy?.any { it.hasRoute(t.routeClass) } == true
+                        NavigationBarItem(
+                            selected = selected,
+                            onClick = {
+                                nav.navigate(t.route) {
+                                    popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            },
+                            icon = { Icon(t.icon, contentDescription = null) },
+                            label = { Text(stringResource(t.label)) },
+                        )
+                    }
+                }
+            }
+        },
+    ) { padding ->
+        NavHost(
+            navController = nav,
+            startDestination = PathRoute,
+            modifier = Modifier.padding(padding).consumeWindowInsets(padding),
+        ) {
+            composable<PathRoute> {
+                PathScreen(
+                    onOpenLesson = { nav.navigate(LessonRoute(it)) },
+                    onOpenReview = { nav.navigate(ReviewRoute) { launchSingleTop = true } },
+                    onOpenSettings = { nav.navigate(SettingsRoute) },
+                )
+            }
+            composable<ReviewRoute> { ReviewScreen() }
+            composable<IpaRoute> { IpaScreen(onOpenMinimalPairs = { nav.navigate(MinimalPairsRoute) }) }
+            composable<DictionaryRoute> { DictionaryScreen() }
+            composable<SettingsRoute> { SettingsScreen(onBack = nav::navigateUp) }
+            composable<MinimalPairsRoute> { MinimalPairsScreen(onBack = nav::navigateUp) }
+            composable<LessonRoute> { LessonScreen(onClose = nav::navigateUp) }
+        }
+    }
+}
