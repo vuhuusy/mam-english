@@ -71,6 +71,7 @@ import app.mamenglish.ui.theme.WordStyle
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 
 data class DictEntryUiState(
     val loading: Boolean = true,
