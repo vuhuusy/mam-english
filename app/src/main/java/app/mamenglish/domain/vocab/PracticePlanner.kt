@@ -48,18 +48,22 @@ class PracticePlanner(private val random: Random = Random.Default) {
     fun plan(words: List<PracticeWord>, perWord: Int = 3, sentenceTask: Boolean = true): List<VocabTask> {
         val queues = words.map { w -> ArrayDeque(listOf(recall(w)) + extras(w).take(perWord)) }
         val out = ArrayList<VocabTask>()
-        // Round-robin over words: interleaving beats blocked practice for retention.
-        var round = 0
-        while (queues.any { it.isNotEmpty() }) {
-            val order = queues.indices.shuffled(random)
-            for (i in order) queues[i].removeFirstOrNull()?.let { t ->
-                if (out.lastOrNull()?.wordId == t.wordId && queues.size > 1) queues[i].addFirst(t) else out += t
-            }
-            if (++round > 50) break
+        // Interleave words (better retention than blocked practice): always take from the fullest queue
+        // whose word differs from the previous task, so the same word never appears twice in a row.
+        while (true) {
+            val last = out.lastOrNull()?.wordId
+            val open = queues.filter { it.isNotEmpty() }
+            if (open.isEmpty()) break
+            val pick = open.filter { it.first().wordId != last }.ifEmpty { open }
+            val max = pick.maxOf { it.size }
+            out += pick.filter { it.size == max }.random(random).removeFirst()
         }
-        queues.forEach { out.addAll(it) } // anything that couldn't be interleaved
-
-        if (sentenceTask) words.randomOrNull(random)?.let { w -> out += VocabTask(VocabActivity.Sentence, w.id, w.text, translation = w.meaningVi) }
+        if (sentenceTask) {
+            val last = out.lastOrNull()?.wordId
+            words.filter { it.id != last }.ifEmpty { words }.randomOrNull(random)?.let { w ->
+                out += VocabTask(VocabActivity.Sentence, w.id, w.text, translation = w.meaningVi)
+            }
+        }
         return out
     }
 

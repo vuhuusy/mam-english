@@ -22,8 +22,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Hearing
 import androidx.compose.material.icons.rounded.Insights
-import androidx.compose.material.icons.rounded.ManageSearch
-import androidx.compose.material.icons.rounded.CompareArrows
+import androidx.compose.material.icons.automirrored.rounded.ManageSearch
+import androidx.compose.material.icons.automirrored.rounded.CompareArrows
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -91,7 +91,7 @@ fun IpaScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.ipa_title)) },
                 actions = {
-                    IconButton(onClick = onOpenExplorer) { Icon(Icons.Rounded.ManageSearch, stringResource(R.string.explorer_title)) }
+                    IconButton(onClick = onOpenExplorer) { Icon(Icons.AutoMirrored.Rounded.ManageSearch, stringResource(R.string.explorer_title)) }
                     IconButton(onClick = onOpenVowelChart) { Icon(Icons.Rounded.Insights, stringResource(R.string.vowel_chart_title)) }
                 },
             )
@@ -129,7 +129,7 @@ fun IpaScreen(
                 item(span = { GridItemSpan(maxLineSpan) }, key = "actions") {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         OutlinedButton(onClick = onOpenMinimalPairs, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
-                            Icon(Icons.Rounded.CompareArrows, null)
+                            Icon(Icons.AutoMirrored.Rounded.CompareArrows, null)
                             Spacer(Modifier.width(6.dp))
                             Text(stringResource(R.string.ipa_minimal_pairs), maxLines = 1)
                         }
