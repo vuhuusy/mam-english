@@ -93,7 +93,7 @@ Test nhanh pipeline bằng dữ liệu mẫu: `python3 scripts/dictionary/test_b
 Nhạc nền và hiệu ứng trong `app/src/main/res/raw/` được tổng hợp hoàn toàn bằng code (không dùng sample), nên là tác phẩm gốc theo cùng giấy phép GPL của dự án. Muốn chỉnh giai điệu, tempo hay âm lượng thì sửa `scripts/audio/make_audio.py` rồi chạy lại:
 
 ```bash
-python3 scripts/audio/make_audio.py --out app/src/main/res/raw   # cần numpy, scipy, ffmpeg (libvorbis)
+python3 scripts/audio/make_audio.py --out app/src/main/res/raw   # cần numpy, scipy, pyloudnorm, ffmpeg (libvorbis)
 ```
 
 ## Sửa nội dung

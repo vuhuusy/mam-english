@@ -6,7 +6,7 @@ project's GPL-3.0-or-later licence and can be regenerated or tweaked reproducibl
 
     python3 scripts/audio/make_audio.py --out app/src/main/res/raw
 
-Needs numpy, scipy and an ffmpeg with libvorbis. Music loops are rendered with their reverb tail
+Needs numpy, scipy, pyloudnorm and an ffmpeg with libvorbis. Music loops are rendered with their reverb tail
 folded back onto the start, so `MediaPlayer.isLooping` repeats them without a seam.
 """
 from __future__ import annotations
@@ -22,6 +22,7 @@ import numpy as np
 from scipy import signal
 
 SR = 44100
+MUSIC_LUFS = -24.0  # speaker-band loudness every music track is matched to
 RNG = np.random.default_rng(20261218)  # fixed seed: identical output on every run
 
 NOTE = {n: i for i, n in enumerate(["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"])}
@@ -206,7 +207,8 @@ def lofi() -> np.ndarray:
     beat = 60 / bpm
     bars = 16
     tr = Track(bars * 4 * beat)
-    prog = [chord("F3 A3 C4 E4"), chord("E3 G3 B3 D4"), chord("D3 F3 A3 C4"), chord("C3 E3 G3 B3")]
+    # Rootless voicings above ~200 Hz: the bass carries the roots, and small speakers keep the chords.
+    prog = [chord("A3 C4 E4 G4"), chord("G3 B3 D4 E4"), chord("A3 C4 D4 F4"), chord("G3 C4 E4 B4")]
     bass = [hz("F2"), hz("E2"), hz("D2"), hz("C2")]
     melody = ["A4", "C5", "E5", "D5", "C5", "B4", "G4", "A4", "F4", "A4", "C5", "B4", "G4", "E4", "G4", "A4"]
     for bar in range(bars):
@@ -217,11 +219,11 @@ def lofi() -> np.ndarray:
             tr.add(epiano(f, 2.2 * beat, 0.45), t0 + i * 0.012, pan=-0.3 + 0.2 * i)
         for i, f in enumerate(ch):
             tr.add(epiano(f, 1.2 * beat, 0.3), t0 + 2.5 * beat + swing + i * 0.01, pan=-0.3 + 0.2 * i)
-        tr.add(piano(bass[bar % 4], 3.5 * beat, 0.7), t0, gain=0.8)
+        tr.add(piano(bass[bar % 4], 3.5 * beat, 0.7), t0, gain=0.4)
         # Drums: kick 1 & 3+, snare 2 & 4, swung eighth hats; light from bar 2 so the loop breathes.
         if bar >= 1:
-            tr.add(kick(0.7), t0)
-            tr.add(kick(0.45), t0 + 2.5 * beat + swing)
+            tr.add(kick(0.4), t0)
+            tr.add(kick(0.25), t0 + 2.5 * beat + swing)
             tr.add(snare(0.45), t0 + beat, pan=0.1)
             tr.add(snare(0.5), t0 + 3 * beat, pan=0.1)
             for e in range(8):
@@ -327,12 +329,76 @@ def sfx_complete() -> np.ndarray:
 
 # ----------------------------------------------------------------------------------------- output
 
-def normalise(x: np.ndarray, rms_db: float, max_peak_db: float = -2.0) -> np.ndarray:
-    """Matches perceived level across files by RMS, without letting peaks exceed max_peak_db."""
-    rms = np.sqrt(np.mean(x ** 2)) or 1.0
-    peak = np.max(np.abs(x)) or 1.0
-    gain = min(10 ** (rms_db / 20) / rms, 10 ** (max_peak_db / 20) / peak)
+def _speaker_band(x: np.ndarray) -> np.ndarray:
+    """Roughly what a phone speaker reproduces: little below ~250 Hz. Most learners listen this way,
+    so tracks are levelled on this band; full-band loudness is checked too (headphones)."""
+    b, a = signal.butter(4, 250 / (SR / 2), btype="high")
+    return signal.lfilter(b, a, x, axis=-1)
+
+
+def loudness(x: np.ndarray, speaker: bool = True) -> float:
+    """Integrated loudness (ITU-R BS.1770, LUFS) of mono (n,) or stereo (2, n) audio."""
+    import pyloudnorm  # imported lazily: only needed when rendering
+
+    data = _speaker_band(x) if speaker else x
+    return pyloudnorm.Meter(SR).integrated_loudness(np.atleast_2d(data).T)
+
+
+def _envelope(x: np.ndarray, attack: float, release: float) -> np.ndarray:
+    """Peak-following envelope with separate attack/release times (seconds), max over channels."""
+    level = np.max(np.abs(np.atleast_2d(x)), axis=0)
+    ga, gr = np.exp(-1 / (attack * SR)), np.exp(-1 / (release * SR))
+    env = np.empty_like(level)
+    e = 0.0
+    for i, v in enumerate(level):  # ~3M samples: fine in a build script
+        e = ga * e + (1 - ga) * v if v > e else gr * e + (1 - gr) * v
+        env[i] = e
+    return env
+
+
+def compress(x: np.ndarray, threshold_db: float, ratio: float) -> np.ndarray:
+    """Gentle bus compressor: evens out quiet intros vs. busy sections inside a track."""
+    env = _envelope(x, attack=0.03, release=0.4)
+    env_db = 20 * np.log10(np.maximum(env, 1e-6))
+    over = np.maximum(env_db - threshold_db, 0)
+    gain = 10 ** (-over * (1 - 1 / ratio) / 20)
     return x * gain
+
+
+def limit(x: np.ndarray, ceiling_db: float = -1.5) -> np.ndarray:
+    """Look-ahead brickwall limiter so loudness matching never clips (kick drums, bells)."""
+    ceiling = 10 ** (ceiling_db / 20)
+    level = np.max(np.abs(np.atleast_2d(x)), axis=0)
+    gain = np.minimum(1.0, ceiling / np.maximum(level, 1e-9))
+    win = int(0.005 * SR)
+    from scipy.ndimage import minimum_filter1d, uniform_filter1d
+
+    gain = minimum_filter1d(gain, size=2 * win + 1)
+    gain = uniform_filter1d(gain, size=win)  # smooth, still <= required gain within the window
+    gain = np.minimum(gain, ceiling / np.maximum(level, 1e-9))
+    return x * gain
+
+
+def master(x: np.ndarray, target_lufs: float, music: bool) -> np.ndarray:
+    """Compress (music only), match speaker-band loudness to target, then limit peaks."""
+    # Loops are processed circularly (the tail is prepended as context and cut off again), so the
+    # compressor and limiter are in the same state at both ends and the loop point stays seamless.
+    pre = 2 * SR if music else 0
+
+    def circular(fn, y):
+        if not pre:
+            return fn(y)
+        return fn(np.concatenate([y[..., -pre:], y], axis=-1))[..., pre:]
+
+    if music:
+        x = x / (np.max(np.abs(x)) or 1.0)
+        x = circular(lambda y: compress(y, threshold_db=-18, ratio=2.5), x)
+    for _ in range(3):  # limiting lowers loudness slightly; converge in a few passes
+        gain = 10 ** ((target_lufs - loudness(x)) / 20)
+        x = circular(limit, x * gain)
+        if abs(loudness(x) - target_lufs) < 0.2:
+            break
+    return x
 
 
 def write_ogg(x: np.ndarray, path: Path, quality: int, fade_edges: bool = False):
@@ -366,13 +432,14 @@ def main():
     if not shutil.which("ffmpeg"):
         raise SystemExit("ffmpeg with libvorbis is required")
     args.out.mkdir(parents=True, exist_ok=True)
-    write_ogg(normalise(lofi(), -22), args.out / "music_lofi.ogg", quality=3)
-    write_ogg(normalise(calm_piano(), -22), args.out / "music_piano.ogg", quality=3)
-    write_ogg(normalise(ambient(), -22), args.out / "music_ambient.ogg", quality=3)
-    write_ogg(normalise(sfx_correct(), -21), args.out / "sfx_correct.ogg", quality=4, fade_edges=True)
-    write_ogg(normalise(sfx_wrong(), -19), args.out / "sfx_wrong.ogg", quality=4, fade_edges=True)
-    write_ogg(normalise(sfx_complete(), -18), args.out / "sfx_complete.ogg", quality=4, fade_edges=True)
-
+    music = {"music_lofi.ogg": lofi, "music_piano.ogg": calm_piano, "music_ambient.ogg": ambient}
+    for name, make in music.items():
+        x = master(make(), MUSIC_LUFS, music=True)
+        write_ogg(x, args.out / name, quality=3)
+        print(f"  speaker {loudness(x):.1f} LUFS, full-band {loudness(x, speaker=False):.1f} LUFS")
+    effects = {"sfx_correct.ogg": (sfx_correct, -20.0), "sfx_wrong.ogg": (sfx_wrong, -21.0), "sfx_complete.ogg": (sfx_complete, -20.0)}
+    for name, (make, target) in effects.items():
+        write_ogg(master(make(), target, music=False), args.out / name, quality=4, fade_edges=True)
 
 if __name__ == "__main__":
     main()
