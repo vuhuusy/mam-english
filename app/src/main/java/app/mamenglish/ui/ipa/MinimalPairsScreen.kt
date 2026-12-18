@@ -1,124 +1,196 @@
 package app.mamenglish.ui.ipa
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
-import androidx.compose.material3.Button
+import androidx.compose.material.icons.rounded.Hearing
+import androidx.compose.material.icons.rounded.SwapHoriz
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.mamenglish.R
-import app.mamenglish.ui.components.rememberSpeak
-import app.mamenglish.ui.theme.Feedback
-import app.mamenglish.ui.theme.IpaStyle
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
+/** Entry point kept from the original Sounds tab: every contrast, plus a mixed drill. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MinimalPairsScreen(onBack: () -> Unit, vm: MinimalPairsViewModel = viewModel(factory = MinimalPairsViewModel.Factory)) {
+fun MinimalPairsScreen(
+    onBack: () -> Unit,
+    onOpenContrast: (String) -> Unit,
+    onDrill: () -> Unit,
+    vm: IpaViewModel = viewModel(factory = IpaViewModel.Factory),
+) {
     val state by vm.state.collectAsStateWithLifecycle()
-    val speak = rememberSpeak()
-
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.ipa_minimal_pairs)) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back)) }
-                },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back)) } },
             )
         },
     ) { padding ->
-        Column(
-            Modifier.fillMaxSize().padding(padding).padding(20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
+        val chart = state.chart
+        if (chart == null) {
+            Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+            return@Scaffold
+        }
+        val level = chart.phonemes.associate { it.symbol to (it.lesson?.level ?: 2) }
+        LazyColumn(
+            Modifier.fillMaxSize().padding(padding),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            if (state.finished) {
-                Spacer(Modifier.height(48.dp))
-                Text(stringResource(R.string.pairs_done, state.score, state.total), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
-                Spacer(Modifier.height(24.dp))
-                Button(onClick = vm::restart, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.action_again)) }
-                TextButton(onClick = onBack) { Text(stringResource(R.string.action_done)) }
-                return@Column
+            item {
+                Text(stringResource(R.string.ipa_minimal_pairs_body), style = MaterialTheme.typography.bodyMedium)
+                Spacer(Modifier.padding(4.dp))
+                FilledTonalButton(onClick = onDrill, modifier = Modifier.fillMaxWidth()) {
+                    Icon(Icons.Rounded.Hearing, null)
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.pairs_mixed_drill))
+                }
             }
-            val round = state.round ?: return@Column
-            LaunchedEffect(state.index, round.pair) { speak(round.spoken, false) }
+            items(chart.contrasts.sortedBy { maxOf(level[it.a] ?: 2, level[it.b] ?: 2) }, key = { it.id }) { c ->
+                Card(onClick = { onOpenContrast(c.id) }, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer)) {
+                    ListItem(
+                        headlineContent = { Text("/${c.a}/  –  /${c.b}/", style = MaterialTheme.typography.titleLarge, color = MaterialTheme.colorScheme.primary) },
+                        supportingContent = { Text(c.pairs.take(3).joinToString(" · ") { "${it.a} – ${it.b}" }) },
+                        trailingContent = {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                StatusDot(state.status(c.a))
+                                Spacer(Modifier.width(2.dp))
+                                StatusDot(state.status(c.b))
+                            }
+                        },
+                    )
+                }
+            }
+        }
+    }
+}
 
-            LinearProgressIndicator(progress = { (state.index + 1f) / state.total }, modifier = Modifier.fillMaxWidth())
-            Spacer(Modifier.height(8.dp))
-            Text(round.pair.contrast, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary)
-            Spacer(Modifier.height(32.dp))
-            FilledIconButton(onClick = { speak(round.spoken, false) }, modifier = Modifier.size(96.dp)) {
-                Icon(Icons.AutoMirrored.Rounded.VolumeUp, stringResource(R.string.cd_listen), Modifier.size(48.dp))
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ContrastScreen(
+    onBack: () -> Unit,
+    onOpenPhoneme: (String) -> Unit,
+    onDrill: (contrastId: String) -> Unit,
+    vm: ContrastViewModel = viewModel(factory = ContrastViewModel.Factory),
+) {
+    val state by vm.state.collectAsStateWithLifecycle()
+    val c = vm.contrast(state)
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(c?.let { "/${it.a}/ – /${it.b}/" } ?: "") },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back)) } },
+            )
+        },
+    ) { padding ->
+        val set = state.diagrams
+        if (c == null || set == null) {
+            Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+            return@Scaffold
+        }
+        LazyColumn(
+            Modifier.fillMaxSize().padding(padding),
+            contentPadding = PaddingValues(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            item {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf(c.a, c.b).forEach { sym ->
+                        val d = set.phonemes[sym]
+                        Card(
+                            onClick = { onOpenPhoneme(sym) },
+                            modifier = Modifier.weight(1f),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                        ) {
+                            Column(Modifier.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text("/$sym/", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+                                state.chart?.phoneme(sym)?.lesson?.name?.let { Text(it, style = MaterialTheme.typography.labelMedium) }
+                                if (d != null) {
+                                    DiagramCanvas(set.base + d.side, set.viewBox, stringResource(R.string.diagram_side_desc, sym), highlight = d.focus.toSet())
+                                    DiagramCanvas(d.front, set.frontViewBox, stringResource(R.string.diagram_front_desc, sym))
+                                }
+                            }
+                        }
+                    }
+                }
             }
-            TextButton(onClick = { speak(round.spoken, true) }) { Text(stringResource(R.string.ex_listen_slow)) }
-            Spacer(Modifier.height(24.dp))
-            Text(stringResource(R.string.pairs_prompt), style = MaterialTheme.typography.titleMedium)
-            Spacer(Modifier.height(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                PairOption(round.pair.a, round.pair.ipaA, isA = true, round = round, onClick = { vm.choose(true) }, modifier = Modifier.weight(1f))
-                PairOption(round.pair.b, round.pair.ipaB, isA = false, round = round, onClick = { vm.choose(false) }, modifier = Modifier.weight(1f))
+            item {
+                Section(stringResource(R.string.pairs_difference)) {
+                    Text(c.difference, style = MaterialTheme.typography.bodyMedium)
+                    Text("✓ ${c.tip}", style = MaterialTheme.typography.bodyMedium)
+                }
             }
-            if (round.chosenA != null) {
-                Spacer(Modifier.height(20.dp))
-                Text(
-                    stringResource(if (round.correct) R.string.ex_correct else R.string.ex_wrong),
-                    color = if (round.correct) Feedback.correct else Feedback.wrong,
-                    style = MaterialTheme.typography.titleLarge,
-                )
-                Text(stringResource(R.string.pairs_tap_to_compare), style = MaterialTheme.typography.bodySmall)
-                Spacer(Modifier.height(12.dp))
-                Button(onClick = vm::next, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.action_continue)) }
+            item { Text(stringResource(R.string.pairs_examples), style = MaterialTheme.typography.titleMedium) }
+            items(c.pairs, key = { it.a + it.b }) { pair -> PairRow(pair.a, pair.ipaA, pair.b, pair.ipaB) }
+            item {
+                FilledTonalButton(onClick = { onDrill(c.id) }, modifier = Modifier.fillMaxWidth()) {
+                    Icon(Icons.Rounded.Hearing, null)
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.pairs_drill_this))
+                }
             }
         }
     }
 }
 
 @Composable
-private fun PairOption(word: String, ipa: String, isA: Boolean, round: PairRound, onClick: () -> Unit, modifier: Modifier) {
-    val speak = rememberSpeak()
-    val answered = round.chosenA != null
-    val color = when {
-        answered && round.spokenIsA == isA -> Feedback.correct
-        answered && round.chosenA == isA -> Feedback.wrong
-        else -> MaterialTheme.colorScheme.outlineVariant
+private fun PairRow(a: String, ipaA: String, b: String, ipaB: String) {
+    val speak = rememberSpeakUs()
+    val scope = rememberCoroutineScope()
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        WordButton(a, ipaA, Modifier.weight(1f)) { speak(a, false) }
+        IconButton(onClick = {
+            // Audio comparison: A, pause, B.
+            scope.launch { speak(a, false); delay(1300); speak(b, false) }
+        }) { Icon(Icons.Rounded.SwapHoriz, stringResource(R.string.pairs_compare)) }
+        WordButton(b, ipaB, Modifier.weight(1f)) { speak(b, false) }
     }
-    OutlinedCard(
-        // After answering, tapping a card plays that word so the learner can compare both sounds.
-        onClick = { if (answered) speak(word, true) else onClick() },
-        modifier = modifier,
-        border = BorderStroke(if (answered) 2.dp else 1.dp, color),
-    ) {
-        Column(Modifier.fillMaxWidth().padding(vertical = 20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(word, style = MaterialTheme.typography.headlineSmall)
-            Text(ipa, style = IpaStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+@Composable
+private fun WordButton(word: String, ipa: String, modifier: Modifier, onClick: () -> Unit) {
+    OutlinedButton(onClick = onClick, modifier = modifier) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.AutoMirrored.Rounded.VolumeUp, null, Modifier.padding(end = 4.dp))
+                Text(word, style = MaterialTheme.typography.titleMedium)
+            }
+            Text(ipa, style = MaterialTheme.typography.labelMedium)
         }
     }
 }

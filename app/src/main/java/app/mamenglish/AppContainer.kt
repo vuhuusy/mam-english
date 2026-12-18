@@ -5,8 +5,10 @@ import androidx.datastore.preferences.preferencesDataStore
 import androidx.room.Room
 import app.mamenglish.data.content.ContentRepository
 import app.mamenglish.data.db.AppDatabase
+import app.mamenglish.data.db.MIGRATION_1_2
 import app.mamenglish.data.dictionary.pack.DictionaryPackManager
 import app.mamenglish.data.dictionary.pack.OfflineDictionary
+import app.mamenglish.data.phonics.PhonicsRepository
 import app.mamenglish.data.settings.SettingsRepository
 import app.mamenglish.data.study.StudyRepository
 import app.mamenglish.data.vocab.LexiconRepository
@@ -37,11 +39,14 @@ class AppContainer(context: Context) {
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     private val database: AppDatabase =
-        Room.databaseBuilder(app, AppDatabase::class.java, "mam-english.db").build()
+        Room.databaseBuilder(app, AppDatabase::class.java, "mam-english.db")
+            .addMigrations(MIGRATION_1_2)
+            .build()
 
     val settings = SettingsRepository(app.settingsStore)
     val content = ContentRepository(app.assets, io)
     val study = StudyRepository(database.studyDao(), settings, clock)
+    val phonics = PhonicsRepository(database.phonicsDao(), content, settings, clock)
     val vocab = VocabRepository(app, io)
     val lexicon = LexiconRepository(content, vocab)
     val speaker = Speaker(app)

@@ -1,4 +1,6 @@
 {
+ "version": 2,
+ "accent": "General American (Cambridge Dictionary US symbols)",
  "phonemes": [
   {
    "symbol": "ɪ",
@@ -11,6 +13,98 @@
    "tip": {
     "vi": "Gần giống 'i' tiếng Việt nhưng ngắn và lỏng hơn, miệng hơi mở. Đừng kéo dài: ship khác sheep.",
     "en": "A short, relaxed 'i'. Keep it brief: ship is not sheep."
+   },
+   "lesson": {
+    "name": "Nguyên âm i ngắn",
+    "cls": {
+     "type": "vowel",
+     "height": "near-close",
+     "backness": "near-front",
+     "rounded": false,
+     "rhotic": false,
+     "tense": false
+    },
+    "level": 2,
+    "art": {
+     "lips": "Môi thả lỏng, hơi mở, không bành rộng như khi cười.",
+     "tongue": "Mặt lưỡi nâng cao về phía trước nhưng thấp và lùi hơn một chút so với /iː/. Đầu lưỡi chạm nhẹ sau răng cửa dưới.",
+     "jaw": "Hàm hơi mở, khe giữa hai hàm răng khoảng một đầu ngón tay út.",
+     "voice": "Nguyên âm luôn có dây thanh rung.",
+     "air": "Hơi đi ra tự do qua miệng, không bị cản.",
+     "steps": [
+      "Bắt đầu từ vị trí của /iː/ (như khi nói 'i' và cười).",
+      "Thả lỏng môi và lưỡi, cho hàm hạ xuống một chút.",
+      "Phát âm thật ngắn và gọn, không kéo dài."
+     ]
+    },
+    "examples": [
+     {
+      "word": "sit",
+      "ipa": "/sɪt/",
+      "vi": "ngồi",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "fish",
+      "ipa": "/fɪʃ/",
+      "vi": "con cá",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "big",
+      "ipa": "/bɪɡ/",
+      "vi": "to, lớn",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "milk",
+      "ipa": "/mɪlk/",
+      "vi": "sữa",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "ship",
+      "ipa": "/ʃɪp/",
+      "vi": "con tàu",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "busy",
+      "ipa": "/ˈbɪz.i/",
+      "vi": "bận rộn",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "women",
+      "ipa": "/ˈwɪm.ɪn/",
+      "vi": "phụ nữ (số nhiều)",
+      "from": 1,
+      "to": 2
+     }
+    ],
+    "spelling": "Thường viết là i (sit, milk), đôi khi y (gym), u (busy) hoặc o (women). Chữ i không phải lúc nào cũng đọc /ɪ/: time đọc /aɪ/.",
+    "mistakes": {
+     "errors": [
+      "Đọc thành 'i' dài của tiếng Việt, khiến ship nghe như sheep.",
+      "Bành môi và căng lưỡi quá mức."
+     ],
+     "confused": [
+      "iː",
+      "e"
+     ],
+     "why": "Tiếng Việt không phân biệt nguyên âm dài – ngắn kiểu tiếng Anh, nên người học dùng một âm 'i' cho cả /ɪ/ và /iː/.",
+     "fix": "Giữ môi thả lỏng, hạ hàm một chút và cắt âm thật ngắn. /ɪ/ nghe hơi ngả về 'ê' so với /iː/.",
+     "tips": [
+      "Luyện theo cặp: ship – sheep, sit – seat, fit – feet.",
+      "Khác biệt không chỉ ở độ dài: /ɪ/ lỏng và thấp hơn, /iː/ căng và cao hơn."
+     ]
+    }
    }
   },
   {
@@ -24,6 +118,99 @@
    "tip": {
     "vi": "Gần giống 'e' trong 'em', miệng mở vừa phải.",
     "en": "As in bed; mouth half open."
+   },
+   "lesson": {
+    "name": "Nguyên âm e",
+    "cls": {
+     "type": "vowel",
+     "height": "open-mid",
+     "backness": "front",
+     "rounded": false,
+     "rhotic": false,
+     "tense": false
+    },
+    "level": 1,
+    "art": {
+     "lips": "Môi mở vừa, hơi kéo sang hai bên.",
+     "tongue": "Lưỡi ở phía trước miệng, độ cao trung bình. Đầu lưỡi chạm sau răng cửa dưới.",
+     "jaw": "Hàm mở vừa phải, nhiều hơn /ɪ/ và ít hơn /æ/.",
+     "voice": "Nguyên âm luôn có dây thanh rung.",
+     "air": "Hơi đi ra tự do qua miệng, không bị cản.",
+     "steps": [
+      "Mở miệng vừa phải như khi nói 'e' trong 'em'.",
+      "Giữ lưỡi phía trước, thả lỏng.",
+      "Phát âm ngắn."
+     ]
+    },
+    "examples": [
+     {
+      "word": "bed",
+      "ipa": "/bed/",
+      "vi": "cái giường",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "ten",
+      "ipa": "/ten/",
+      "vi": "số mười",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "red",
+      "ipa": "/red/",
+      "vi": "màu đỏ",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "head",
+      "ipa": "/hed/",
+      "vi": "cái đầu",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "friend",
+      "ipa": "/frend/",
+      "vi": "người bạn",
+      "from": 2,
+      "to": 4
+     },
+     {
+      "word": "any",
+      "ipa": "/ˈen.i/",
+      "vi": "bất kỳ",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "said",
+      "ipa": "/sed/",
+      "vi": "đã nói",
+      "from": 1,
+      "to": 3
+     }
+    ],
+    "spelling": "Hay viết là e (bed), ea (head, bread), đôi khi ie (friend), a (any) hoặc ai (said).",
+    "mistakes": {
+     "errors": [
+      "Mở miệng quá rộng nên nghe thành /æ/ (bed thành bad).",
+      "Thêm âm trượt 'i' phía sau, đọc thành /eɪ/ (pen thành pain)."
+     ],
+     "confused": [
+      "æ",
+      "eɪ",
+      "ɪ"
+     ],
+     "why": "Tiếng Việt có cả 'e' và 'ê'; người học chọn âm theo chữ viết thay vì theo âm.",
+     "fix": "Mở hàm vừa phải và giữ lưỡi yên trong suốt âm, không trượt sang 'i'.",
+     "tips": [
+      "Luyện: bed – bad, men – man, pen – pain.",
+      "Ký hiệu: từ điển Cambridge viết /e/, nhiều sách khác viết /ɛ/. Hai ký hiệu chỉ cùng một âm."
+     ]
+    }
    }
   },
   {
@@ -37,6 +224,100 @@
    "tip": {
     "vi": "Không có trong tiếng Việt: mở miệng rộng như nói 'a' nhưng kéo khoé môi sang hai bên như nói 'e'. Nằm giữa 'a' và 'e'.",
     "en": "Open your mouth wide as for 'a', but spread your lips as for 'e'."
+   },
+   "lesson": {
+    "name": "Nguyên âm æ (a bẹt)",
+    "cls": {
+     "type": "vowel",
+     "height": "near-open",
+     "backness": "front",
+     "rounded": false,
+     "rhotic": false,
+     "tense": false
+    },
+    "level": 3,
+    "art": {
+     "lips": "Môi mở rộng và kéo căng sang hai bên.",
+     "tongue": "Lưỡi hạ thấp và đặt ở phía trước. Đầu lưỡi chạm sau răng cửa dưới.",
+     "jaw": "Hàm mở rộng, gần như khi nói 'a'.",
+     "voice": "Nguyên âm luôn có dây thanh rung.",
+     "air": "Hơi đi ra tự do qua miệng, không bị cản.",
+     "steps": [
+      "Nói 'e' trong 'em'.",
+      "Từ từ hạ hàm xuống như sắp nói 'a', giữ lưỡi ở phía trước và môi căng ngang.",
+      "Âm đạt được nằm giữa 'e' và 'a'."
+     ]
+    },
+    "examples": [
+     {
+      "word": "cat",
+      "ipa": "/kæt/",
+      "vi": "con mèo",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "bag",
+      "ipa": "/bæɡ/",
+      "vi": "cái túi",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "man",
+      "ipa": "/mæn/",
+      "vi": "người đàn ông",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "apple",
+      "ipa": "/ˈæp.əl/",
+      "vi": "quả táo",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "hand",
+      "ipa": "/hænd/",
+      "vi": "bàn tay",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "black",
+      "ipa": "/blæk/",
+      "vi": "màu đen",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "laugh",
+      "ipa": "/læf/",
+      "vi": "cười",
+      "from": 1,
+      "to": 3
+     }
+    ],
+    "spelling": "Hầu như luôn viết là a trong âm tiết đóng (cat, hand). Ngoại lệ hiếm: laugh (au).",
+    "mistakes": {
+     "errors": [
+      "Đọc thành 'a' tiếng Việt, khiến hat nghe như hot.",
+      "Đọc thành 'e', khiến bad nghe như bed."
+     ],
+     "confused": [
+      "e",
+      "ʌ",
+      "ɑː"
+     ],
+     "why": "Tiếng Việt không có âm này; nó nằm giữa 'e' và 'a' nên người học thay bằng âm quen gần nhất.",
+     "fix": "Mở hàm rộng như 'a' nhưng giữ lưỡi ở phía trước và kéo môi sang hai bên như 'e'.",
+     "tips": [
+      "Luyện: bad – bed, cat – cut, hat – hot.",
+      "Soi gương: khi đọc /æ/ hàm phải mở rõ rệt so với /e/."
+     ]
+    },
+    "note": "Trong giọng Mỹ, /æ/ trước m, n (man, hand) thường được nâng lên và nghe hơi như 'e-ơ'. Đây là biến thể của cùng một âm vị, phiên âm vẫn là /æ/."
    }
   },
   {
@@ -50,6 +331,99 @@
    "tip": {
     "vi": "Giống 'â' trong 'ấm', ngắn, miệng mở vừa, lưỡi thả lỏng.",
     "en": "A short, central sound as in cup; relaxed tongue."
+   },
+   "lesson": {
+    "name": "Nguyên âm ʌ",
+    "cls": {
+     "type": "vowel",
+     "height": "open-mid",
+     "backness": "central",
+     "rounded": false,
+     "rhotic": false,
+     "tense": false
+    },
+    "level": 2,
+    "art": {
+     "lips": "Môi thả lỏng, mở vừa, không tròn.",
+     "tongue": "Lưỡi thả lỏng ở giữa khoang miệng, hơi thấp.",
+     "jaw": "Hàm mở vừa.",
+     "voice": "Nguyên âm luôn có dây thanh rung.",
+     "air": "Hơi đi ra tự do qua miệng, không bị cản.",
+     "steps": [
+      "Thả lỏng toàn bộ miệng.",
+      "Mở hàm vừa phải, không tròn môi.",
+      "Phát âm ngắn, gọn như 'â' trong 'ấm'."
+     ]
+    },
+    "examples": [
+     {
+      "word": "cup",
+      "ipa": "/kʌp/",
+      "vi": "cái cốc",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "sun",
+      "ipa": "/sʌn/",
+      "vi": "mặt trời",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "bus",
+      "ipa": "/bʌs/",
+      "vi": "xe buýt",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "love",
+      "ipa": "/lʌv/",
+      "vi": "yêu",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "mother",
+      "ipa": "/ˈmʌð.ɚ/",
+      "vi": "mẹ",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "young",
+      "ipa": "/jʌŋ/",
+      "vi": "trẻ",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "blood",
+      "ipa": "/blʌd/",
+      "vi": "máu",
+      "from": 2,
+      "to": 4
+     }
+    ],
+    "spelling": "Hay viết là u (cup, sun), nhưng cũng là o (love, mother, one), ou (young, country) hoặc oo (blood).",
+    "mistakes": {
+     "errors": [
+      "Đọc chữ o thành 'o' tiếng Việt: love thành 'lov'.",
+      "Mở miệng quá rộng thành 'a' (cut nghe như cot)."
+     ],
+     "confused": [
+      "ɑː",
+      "æ",
+      "ə"
+     ],
+     "why": "Người học đọc theo chữ viết (o → 'o', u → 'u'), trong khi các chữ này thường cho âm /ʌ/.",
+     "fix": "Nhớ rằng /ʌ/ là âm ngắn, ở giữa miệng, giống 'â'. Môi không tròn.",
+     "tips": [
+      "Luyện: cut – cot – cat, luck – lock.",
+      "Ký hiệu ʌ vốn chỉ nguyên âm sau, nhưng trong giọng Mỹ hiện đại âm này được phát âm gần giữa lưỡi."
+     ]
+    }
    }
   },
   {
@@ -63,6 +437,98 @@
    "tip": {
     "vi": "Giống 'u' nhưng ngắn, môi hơi tròn và lỏng. Đừng kéo dài thành 'uu'.",
     "en": "A short 'u' with loosely rounded lips, as in book."
+   },
+   "lesson": {
+    "name": "Nguyên âm u ngắn",
+    "cls": {
+     "type": "vowel",
+     "height": "near-close",
+     "backness": "near-back",
+     "rounded": true,
+     "rhotic": false,
+     "tense": false
+    },
+    "level": 2,
+    "art": {
+     "lips": "Môi hơi tròn và thả lỏng, không chu ra nhiều.",
+     "tongue": "Phần sau lưỡi nâng cao về phía vòm mềm nhưng thấp hơn /uː/.",
+     "jaw": "Hàm hơi mở.",
+     "voice": "Nguyên âm luôn có dây thanh rung.",
+     "air": "Hơi đi ra tự do qua miệng, không bị cản.",
+     "steps": [
+      "Bắt đầu từ vị trí của /uː/.",
+      "Thả lỏng môi và lưỡi, hạ hàm một chút.",
+      "Phát âm thật ngắn."
+     ]
+    },
+    "examples": [
+     {
+      "word": "book",
+      "ipa": "/bʊk/",
+      "vi": "quyển sách",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "good",
+      "ipa": "/ɡʊd/",
+      "vi": "tốt",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "foot",
+      "ipa": "/fʊt/",
+      "vi": "bàn chân",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "put",
+      "ipa": "/pʊt/",
+      "vi": "đặt, để",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "full",
+      "ipa": "/fʊl/",
+      "vi": "đầy",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "could",
+      "ipa": "/kʊd/",
+      "vi": "có thể",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "woman",
+      "ipa": "/ˈwʊm.ən/",
+      "vi": "người phụ nữ",
+      "from": 1,
+      "to": 2
+     }
+    ],
+    "spelling": "Hay viết là oo (book, good), u (put, full) hoặc ou (could, should). Cùng chữ oo nhưng food lại đọc /uː/.",
+    "mistakes": {
+     "errors": [
+      "Kéo dài thành 'u' tiếng Việt, khiến full nghe như fool.",
+      "Chu môi quá nhiều."
+     ],
+     "confused": [
+      "uː",
+      "ʌ"
+     ],
+     "why": "Tiếng Việt chỉ có một âm 'u'; người học không phân biệt độ căng và độ dài.",
+     "fix": "Thả lỏng môi, hạ hàm nhẹ và cắt âm ngắn.",
+     "tips": [
+      "Luyện: full – fool, pull – pool.",
+      "Không có quy tắc chắc chắn cho chữ oo: book /ʊ/, food /uː/. Hãy học theo từng từ."
+     ]
+    }
    }
   },
   {
@@ -76,6 +542,98 @@
    "tip": {
     "vi": "Âm 'ơ' rất nhẹ và ngắn, không bao giờ được nhấn. Đây là âm xuất hiện nhiều nhất trong tiếng Anh, thường ở âm tiết không nhấn.",
     "en": "The schwa: a very short, weak 'uh'. The most common English vowel, always unstressed."
+   },
+   "lesson": {
+    "name": "Nguyên âm schwa (ơ nhẹ)",
+    "cls": {
+     "type": "vowel",
+     "height": "mid",
+     "backness": "central",
+     "rounded": false,
+     "rhotic": false,
+     "tense": false
+    },
+    "level": 2,
+    "art": {
+     "lips": "Môi hoàn toàn thả lỏng, hơi hé.",
+     "tongue": "Lưỡi nằm yên ở giữa miệng, ở vị trí nghỉ.",
+     "jaw": "Hàm hơi mở, thả lỏng.",
+     "voice": "Nguyên âm luôn có dây thanh rung.",
+     "air": "Hơi đi ra tự do qua miệng, không bị cản.",
+     "steps": [
+      "Thả lỏng mọi cơ ở miệng.",
+      "Phát ra một âm 'ơ' rất ngắn và nhẹ.",
+      "Không nhấn âm tiết này; âm tiết bên cạnh mới được nhấn."
+     ]
+    },
+    "examples": [
+     {
+      "word": "about",
+      "ipa": "/əˈbaʊt/",
+      "vi": "về, khoảng",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "banana",
+      "ipa": "/bəˈnæn.ə/",
+      "vi": "quả chuối",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "sofa",
+      "ipa": "/ˈsoʊ.fə/",
+      "vi": "ghế sô-pha",
+      "from": 3,
+      "to": 4
+     },
+     {
+      "word": "seven",
+      "ipa": "/ˈsev.ən/",
+      "vi": "số bảy",
+      "from": 3,
+      "to": 4
+     },
+     {
+      "word": "lemon",
+      "ipa": "/ˈlem.ən/",
+      "vi": "quả chanh",
+      "from": 3,
+      "to": 4
+     },
+     {
+      "word": "problem",
+      "ipa": "/ˈprɑː.bləm/",
+      "vi": "vấn đề",
+      "from": 5,
+      "to": 6
+     },
+     {
+      "word": "support",
+      "ipa": "/səˈpɔːrt/",
+      "vi": "hỗ trợ",
+      "from": 1,
+      "to": 2
+     }
+    ],
+    "spelling": "Schwa có thể được viết bằng bất kỳ nguyên âm nào (a, e, i, o, u) miễn là ở âm tiết không nhấn. Đây là âm phổ biến nhất trong tiếng Anh.",
+    "mistakes": {
+     "errors": [
+      "Đọc rõ từng nguyên âm theo chữ viết: banana thành 'ba-na-na'.",
+      "Nhấn đều mọi âm tiết, khiến câu nghe 'gằn từng chữ'."
+     ],
+     "confused": [
+      "ʌ",
+      "ɚ"
+     ],
+     "why": "Tiếng Việt là ngôn ngữ đơn âm tiết, mỗi âm tiết đều được đọc rõ; tiếng Anh lại làm yếu các âm tiết không nhấn.",
+     "fix": "Xác định âm tiết được nhấn trước, rồi đọc các âm tiết còn lại thật nhẹ thành /ə/.",
+     "tips": [
+      "Nghe các từ chức năng trong câu: a, the, to, of thường đọc với /ə/.",
+      "/ə/ và /ʌ/ có chất âm gần nhau; khác biệt chính là /ʌ/ được nhấn còn /ə/ thì không."
+     ]
+    }
    }
   },
   {
@@ -89,6 +647,91 @@
    "tip": {
     "vi": "Âm 'ơ' nhẹ kèm cong lưỡi lên (âm r) — đặc trưng giọng Mỹ, thường ở đuôi -er không nhấn.",
     "en": "A weak 'er' with the tongue curled up; the unstressed -er ending in American English."
+   },
+   "lesson": {
+    "name": "Nguyên âm ơ có r (không nhấn)",
+    "cls": {
+     "type": "vowel",
+     "height": "mid",
+     "backness": "central",
+     "rounded": false,
+     "rhotic": true,
+     "tense": false
+    },
+    "level": 3,
+    "art": {
+     "lips": "Môi thả lỏng, có thể hơi tròn.",
+     "tongue": "Lưỡi ở giữa miệng, đồng thời đầu lưỡi cong lên (hoặc thân lưỡi dồn lên) như khi chuẩn bị nói /r/. Lưỡi không chạm vòm miệng.",
+     "jaw": "Hàm hơi mở.",
+     "voice": "Nguyên âm luôn có dây thanh rung.",
+     "air": "Hơi đi ra tự do qua miệng, không bị cản.",
+     "steps": [
+      "Bắt đầu với /ə/ thả lỏng.",
+      "Cùng lúc đó cong đầu lưỡi lên và lùi nhẹ về sau, không chạm vào đâu.",
+      "Đọc nhẹ và ngắn vì âm tiết này không được nhấn."
+     ]
+    },
+    "examples": [
+     {
+      "word": "teacher",
+      "ipa": "/ˈtiː.tʃɚ/",
+      "vi": "giáo viên",
+      "from": 5,
+      "to": 7
+     },
+     {
+      "word": "mother",
+      "ipa": "/ˈmʌð.ɚ/",
+      "vi": "mẹ",
+      "from": 4,
+      "to": 6
+     },
+     {
+      "word": "water",
+      "ipa": "/ˈwɑː.tɚ/",
+      "vi": "nước",
+      "from": 3,
+      "to": 5
+     },
+     {
+      "word": "doctor",
+      "ipa": "/ˈdɑːk.tɚ/",
+      "vi": "bác sĩ",
+      "from": 4,
+      "to": 6
+     },
+     {
+      "word": "sugar",
+      "ipa": "/ˈʃʊɡ.ɚ/",
+      "vi": "đường (ăn)",
+      "from": 3,
+      "to": 5
+     },
+     {
+      "word": "color",
+      "ipa": "/ˈkʌl.ɚ/",
+      "vi": "màu sắc",
+      "from": 3,
+      "to": 5
+     }
+    ],
+    "spelling": "Thường là đuôi -er, -or, -ar, -ure ở âm tiết không nhấn (teacher, doctor, sugar, picture).",
+    "mistakes": {
+     "errors": [
+      "Bỏ âm r, đọc teacher thành 'ti-chơ' (giống giọng Anh nhưng không nhất quán với giọng Mỹ).",
+      "Rung lưỡi như 'r' tiếng Việt."
+     ],
+     "confused": [
+      "ə",
+      "ɝː"
+     ],
+     "why": "Tiếng Việt không có nguyên âm mang màu r; người học hoặc bỏ r hoặc thay bằng âm rung.",
+     "fix": "Giữ lưỡi cong lên trong suốt nguyên âm, không chạm và không rung.",
+     "tips": [
+      "/ɚ/ là bản không nhấn của /ɝː/: so sánh bird /bɝːd/ với teacher /ˈtiː.tʃɚ/.",
+      "Trong giọng Anh (British) âm này đọc là /ə/, không có r."
+     ]
+    }
    }
   },
   {
@@ -102,6 +745,91 @@
    "tip": {
     "vi": "Âm 'i' ngắn ở cuối từ, không nhấn (happy, baby): nằm giữa ɪ và iː, đọc nhẹ, không kéo dài.",
     "en": "The weak 'ee' at the end of happy or baby: between ɪ and iː, short and unstressed."
+   },
+   "lesson": {
+    "name": "Nguyên âm i yếu cuối từ",
+    "cls": {
+     "type": "vowel",
+     "height": "close",
+     "backness": "front",
+     "rounded": false,
+     "rhotic": false,
+     "tense": false
+    },
+    "level": 1,
+    "art": {
+     "lips": "Môi hơi kéo sang hai bên, thả lỏng.",
+     "tongue": "Mặt lưỡi nâng cao phía trước như /iː/ nhưng ít căng hơn.",
+     "jaw": "Hàm gần khép.",
+     "voice": "Nguyên âm luôn có dây thanh rung.",
+     "air": "Hơi đi ra tự do qua miệng, không bị cản.",
+     "steps": [
+      "Đặt lưỡi như /iː/.",
+      "Đọc ngắn và nhẹ vì âm tiết không được nhấn.",
+      "Không kéo dài như /iː/."
+     ]
+    },
+    "examples": [
+     {
+      "word": "happy",
+      "ipa": "/ˈhæp.i/",
+      "vi": "vui vẻ",
+      "from": 4,
+      "to": 5
+     },
+     {
+      "word": "baby",
+      "ipa": "/ˈbeɪ.bi/",
+      "vi": "em bé",
+      "from": 3,
+      "to": 4
+     },
+     {
+      "word": "coffee",
+      "ipa": "/ˈkɑː.fi/",
+      "vi": "cà phê",
+      "from": 4,
+      "to": 6
+     },
+     {
+      "word": "city",
+      "ipa": "/ˈsɪt.i/",
+      "vi": "thành phố",
+      "from": 3,
+      "to": 4
+     },
+     {
+      "word": "money",
+      "ipa": "/ˈmʌn.i/",
+      "vi": "tiền",
+      "from": 3,
+      "to": 5
+     },
+     {
+      "word": "movie",
+      "ipa": "/ˈmuː.vi/",
+      "vi": "bộ phim",
+      "from": 3,
+      "to": 5
+     }
+    ],
+    "spelling": "Hay gặp ở cuối từ với chữ y, ey, ee, ie khi âm tiết đó không được nhấn.",
+    "mistakes": {
+     "errors": [
+      "Nhấn và kéo dài âm cuối: coffee thành 'cà-phi' có trọng âm cuối.",
+      "Đọc thành /ɪ/ quá lỏng hoặc /eɪ/ (money thành 'mo-nây')."
+     ],
+     "confused": [
+      "iː",
+      "ɪ"
+     ],
+     "why": "Người học chuyển chữ ee, ey sang 'i' dài hoặc 'ây' theo thói quen đọc chữ.",
+     "fix": "Nhấn âm tiết đầu (HAP-py, MON-ey), âm cuối đọc nhẹ như 'i' ngắn.",
+     "tips": [
+      "Đây không phải âm vị riêng mà là cách viết của từ điển cho vị trí 'trung hoà' giữa /ɪ/ và /iː/ ở âm tiết không nhấn.",
+      "Vì vậy app gộp /i/ vào nhóm nguyên âm ngắn."
+     ]
+    }
    }
   },
   {
@@ -115,6 +843,98 @@
    "tip": {
     "vi": "Giống 'i' tiếng Việt nhưng kéo dài, môi bành ra như đang cười.",
     "en": "A long 'ee' with spread lips, as if smiling."
+   },
+   "lesson": {
+    "name": "Nguyên âm i dài",
+    "cls": {
+     "type": "vowel",
+     "height": "close",
+     "backness": "front",
+     "rounded": false,
+     "rhotic": false,
+     "tense": true
+    },
+    "level": 1,
+    "art": {
+     "lips": "Môi kéo căng sang hai bên như đang cười.",
+     "tongue": "Mặt lưỡi nâng cao sát vòm cứng ở phía trước, lưỡi căng. Đầu lưỡi chạm sau răng cửa dưới.",
+     "jaw": "Hàm gần khép, răng trên và dưới gần nhau.",
+     "voice": "Nguyên âm luôn có dây thanh rung.",
+     "air": "Hơi đi ra tự do qua miệng, không bị cản.",
+     "steps": [
+      "Kéo môi sang hai bên như cười.",
+      "Nâng lưỡi cao và căng.",
+      "Giữ âm lâu hơn 'i' tiếng Việt một chút."
+     ]
+    },
+    "examples": [
+     {
+      "word": "see",
+      "ipa": "/siː/",
+      "vi": "nhìn thấy",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "eat",
+      "ipa": "/iːt/",
+      "vi": "ăn",
+      "from": 0,
+      "to": 2
+     },
+     {
+      "word": "green",
+      "ipa": "/ɡriːn/",
+      "vi": "màu xanh lá",
+      "from": 2,
+      "to": 4
+     },
+     {
+      "word": "sheep",
+      "ipa": "/ʃiːp/",
+      "vi": "con cừu",
+      "from": 2,
+      "to": 4
+     },
+     {
+      "word": "key",
+      "ipa": "/kiː/",
+      "vi": "chìa khoá",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "people",
+      "ipa": "/ˈpiː.pəl/",
+      "vi": "mọi người",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "piece",
+      "ipa": "/piːs/",
+      "vi": "mảnh, miếng",
+      "from": 1,
+      "to": 3
+     }
+    ],
+    "spelling": "Hay viết là ee (see), ea (eat), e (he), ie (piece), ey (key), hoặc e…e (these). Chữ ea cũng có thể là /e/ (head).",
+    "mistakes": {
+     "errors": [
+      "Không đủ dài và căng nên lẫn với /ɪ/: sheep thành ship.",
+      "Đọc chữ ea thành 'e-a' theo kiểu tiếng Việt."
+     ],
+     "confused": [
+      "ɪ",
+      "i"
+     ],
+     "why": "Tiếng Việt không dùng độ dài nguyên âm để phân biệt nghĩa.",
+     "fix": "Căng môi như cười, nâng lưỡi cao hơn và giữ âm lâu hơn /ɪ/.",
+     "tips": [
+      "Luyện: sheep – ship, seat – sit, feel – fill.",
+      "Trước phụ âm vô thanh (seat) nguyên âm ngắn hơn trước phụ âm hữu thanh (seed), nhưng vẫn căng."
+     ]
+    }
    }
   },
   {
@@ -128,6 +948,98 @@
    "tip": {
     "vi": "Giống 'u' tiếng Việt kéo dài, môi tròn và chu ra.",
     "en": "A long 'oo' with rounded, pushed-out lips."
+   },
+   "lesson": {
+    "name": "Nguyên âm u dài",
+    "cls": {
+     "type": "vowel",
+     "height": "close",
+     "backness": "back",
+     "rounded": true,
+     "rhotic": false,
+     "tense": true
+    },
+    "level": 1,
+    "art": {
+     "lips": "Môi tròn và chu ra phía trước.",
+     "tongue": "Phần sau lưỡi nâng cao về phía vòm mềm, lưỡi căng.",
+     "jaw": "Hàm gần khép.",
+     "voice": "Nguyên âm luôn có dây thanh rung.",
+     "air": "Hơi đi ra tự do qua miệng, không bị cản.",
+     "steps": [
+      "Chu môi tròn như khi huýt sáo.",
+      "Nâng phần sau lưỡi lên cao.",
+      "Giữ âm dài."
+     ]
+    },
+    "examples": [
+     {
+      "word": "food",
+      "ipa": "/fuːd/",
+      "vi": "thức ăn",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "blue",
+      "ipa": "/bluː/",
+      "vi": "màu xanh dương",
+      "from": 2,
+      "to": 4
+     },
+     {
+      "word": "school",
+      "ipa": "/skuːl/",
+      "vi": "trường học",
+      "from": 3,
+      "to": 5
+     },
+     {
+      "word": "two",
+      "ipa": "/tuː/",
+      "vi": "số hai",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "juice",
+      "ipa": "/dʒuːs/",
+      "vi": "nước ép",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "new",
+      "ipa": "/nuː/",
+      "vi": "mới",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "shoe",
+      "ipa": "/ʃuː/",
+      "vi": "chiếc giày",
+      "from": 2,
+      "to": 4
+     }
+    ],
+    "spelling": "Hay viết là oo (food), ue (blue), ew (new), ui (juice), o (two, do) hoặc oe (shoe).",
+    "mistakes": {
+     "errors": [
+      "Không đủ dài và tròn môi nên lẫn với /ʊ/: fool thành full.",
+      "Thêm âm 'i' sau u khi gặp chữ ui: juice thành 'giu-i'."
+     ],
+     "confused": [
+      "ʊ"
+     ],
+     "why": "Tiếng Việt chỉ có một 'u'; người học không chú ý độ căng và độ dài.",
+     "fix": "Chu môi tròn rõ, căng lưỡi và kéo dài âm.",
+     "tips": [
+      "Luyện: fool – full, pool – pull.",
+      "Giọng Mỹ: sau t, d, n người Mỹ thường đọc /uː/ (new /nuː/), giọng Anh thường thêm /j/ (new /njuː/)."
+     ]
+    },
+    "note": "Nhiều người Mỹ phát âm /uː/ hơi dịch về giữa lưỡi. Đó là biến thể; chỉ cần môi tròn, lưỡi cao và âm dài là đúng."
    }
   },
   {
@@ -141,6 +1053,92 @@
    "tip": {
     "vi": "Giống 'a' tiếng Việt, miệng mở rộng, kéo dài. Giọng Mỹ dùng âm này cho hot, stop, coffee.",
     "en": "An open 'ah'. American English uses it in hot, stop and coffee."
+   },
+   "lesson": {
+    "name": "Nguyên âm a dài",
+    "cls": {
+     "type": "vowel",
+     "height": "open",
+     "backness": "back",
+     "rounded": false,
+     "rhotic": false,
+     "tense": true
+    },
+    "level": 1,
+    "art": {
+     "lips": "Môi mở rộng, không tròn.",
+     "tongue": "Lưỡi hạ thấp và lùi về phía sau.",
+     "jaw": "Hàm mở rộng.",
+     "voice": "Nguyên âm luôn có dây thanh rung.",
+     "air": "Hơi đi ra tự do qua miệng, không bị cản.",
+     "steps": [
+      "Mở miệng rộng như khi bác sĩ bảo nói 'a'.",
+      "Hạ lưỡi thấp, lùi về sau.",
+      "Giữ âm dài."
+     ]
+    },
+    "examples": [
+     {
+      "word": "father",
+      "ipa": "/ˈfɑː.ðɚ/",
+      "vi": "bố",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "hot",
+      "ipa": "/hɑːt/",
+      "vi": "nóng",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "car",
+      "ipa": "/kɑːr/",
+      "vi": "xe hơi",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "stop",
+      "ipa": "/stɑːp/",
+      "vi": "dừng lại",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "box",
+      "ipa": "/bɑːks/",
+      "vi": "cái hộp",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "watch",
+      "ipa": "/wɑːtʃ/",
+      "vi": "xem, đồng hồ",
+      "from": 1,
+      "to": 2
+     }
+    ],
+    "spelling": "Giọng Mỹ: chữ o trong âm tiết đóng (hot, stop, box) và chữ a trước r (car, park) đều đọc /ɑː/.",
+    "mistakes": {
+     "errors": [
+      "Đọc chữ o thành 'o' tiếng Việt: hot thành 'hót'.",
+      "Không mở miệng đủ rộng, khiến hot nghe như hut."
+     ],
+     "confused": [
+      "ʌ",
+      "æ",
+      "ɔː"
+     ],
+     "why": "Người học đọc theo chữ viết; trong giọng Anh những từ này dùng âm /ɒ/ tròn môi, khác giọng Mỹ.",
+     "fix": "Mở hàm rộng, môi không tròn, lưỡi thấp phía sau.",
+     "tips": [
+      "Luyện: cot – cut, hot – hat, lock – luck.",
+      "Giọng Anh: hot, stop đọc /ɒ/ (môi hơi tròn). App dùng giọng Mỹ nên ghi /ɑː/."
+     ]
+    }
    }
   },
   {
@@ -154,6 +1152,98 @@
    "tip": {
     "vi": "Giống 'o' tiếng Việt, môi tròn, kéo dài. Ở giọng Mỹ hay đi cùng r: four, more.",
     "en": "A long, rounded 'aw'; in American English mostly before r: four, more."
+   },
+   "lesson": {
+    "name": "Nguyên âm o dài",
+    "cls": {
+     "type": "vowel",
+     "height": "open-mid",
+     "backness": "back",
+     "rounded": true,
+     "rhotic": false,
+     "tense": true
+    },
+    "level": 2,
+    "art": {
+     "lips": "Môi tròn, mở vừa.",
+     "tongue": "Phần sau lưỡi nâng ở độ cao trung bình – thấp.",
+     "jaw": "Hàm mở vừa.",
+     "voice": "Nguyên âm luôn có dây thanh rung.",
+     "air": "Hơi đi ra tự do qua miệng, không bị cản.",
+     "steps": [
+      "Tròn môi như nói 'o'.",
+      "Mở hàm vừa phải, lưỡi lùi về sau.",
+      "Trong giọng Mỹ, hầu như luôn nối tiếp bằng /r/: cong lưỡi lên ở cuối."
+     ]
+    },
+    "examples": [
+     {
+      "word": "four",
+      "ipa": "/fɔːr/",
+      "vi": "số bốn",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "door",
+      "ipa": "/dɔːr/",
+      "vi": "cửa",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "morning",
+      "ipa": "/ˈmɔːr.nɪŋ/",
+      "vi": "buổi sáng",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "horse",
+      "ipa": "/hɔːrs/",
+      "vi": "con ngựa",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "sport",
+      "ipa": "/spɔːrt/",
+      "vi": "thể thao",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "more",
+      "ipa": "/mɔːr/",
+      "vi": "nhiều hơn",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "warm",
+      "ipa": "/wɔːrm/",
+      "vi": "ấm",
+      "from": 1,
+      "to": 2
+     }
+    ],
+    "spelling": "Giọng Mỹ: chủ yếu gặp trong or, our, oor, ore, ar sau w (for, four, door, more, warm).",
+    "mistakes": {
+     "errors": [
+      "Bỏ /r/ phía sau: four thành 'pho'.",
+      "Không tròn môi nên nghe như /ɑː/."
+     ],
+     "confused": [
+      "ɑː",
+      "oʊ"
+     ],
+     "why": "Tiếng Việt có 'o' nhưng không có tổ hợp 'o' + r cong lưỡi.",
+     "fix": "Tròn môi, mở hàm vừa, rồi cong lưỡi cho /r/ ngay cuối âm.",
+     "tips": [
+      "Đừng trượt sang /oʊ/: four không đọc là 'phâu'.",
+      "Ghi chú giọng: nhiều người Mỹ đọc law, talk, thought bằng /ɑː/ (hiện tượng hợp nhất 'cot – caught'). App theo từ điển Cambridge giọng Mỹ."
+     ]
+    }
    }
   },
   {
@@ -167,6 +1257,99 @@
    "tip": {
     "vi": "Âm 'ơ' kéo dài với lưỡi cong lên (âm r), không có trong tiếng Việt. Đừng đọc work thành 'uốc'.",
     "en": "A long, stressed 'er' with the tongue curled, as in bird and work."
+   },
+   "lesson": {
+    "name": "Nguyên âm ơ có r (được nhấn)",
+    "cls": {
+     "type": "vowel",
+     "height": "mid",
+     "backness": "central",
+     "rounded": false,
+     "rhotic": true,
+     "tense": true
+    },
+    "level": 3,
+    "art": {
+     "lips": "Môi hơi tròn và chu nhẹ.",
+     "tongue": "Đầu lưỡi cong lên và lùi về sau (hoặc thân lưỡi dồn lên giữa), không chạm vòm miệng. Hai bên lưỡi chạm răng hàm trên.",
+     "jaw": "Hàm hơi mở.",
+     "voice": "Nguyên âm luôn có dây thanh rung.",
+     "air": "Hơi đi ra tự do qua miệng, không bị cản.",
+     "steps": [
+      "Bắt đầu từ /ə/.",
+      "Cong lưỡi như khi nói /r/ và giữ nguyên vị trí đó.",
+      "Kéo dài âm; đây là âm tiết được nhấn."
+     ]
+    },
+    "examples": [
+     {
+      "word": "bird",
+      "ipa": "/bɝːd/",
+      "vi": "con chim",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "work",
+      "ipa": "/wɝːk/",
+      "vi": "làm việc",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "nurse",
+      "ipa": "/nɝːs/",
+      "vi": "y tá",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "girl",
+      "ipa": "/ɡɝːl/",
+      "vi": "cô gái",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "learn",
+      "ipa": "/lɝːn/",
+      "vi": "học",
+      "from": 1,
+      "to": 4
+     },
+     {
+      "word": "first",
+      "ipa": "/fɝːst/",
+      "vi": "đầu tiên",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "word",
+      "ipa": "/wɝːd/",
+      "vi": "từ",
+      "from": 1,
+      "to": 3
+     }
+    ],
+    "spelling": "Các cách viết ir, er, ur, ear, or (sau w) đều có thể cho cùng một âm /ɝː/: bird, her, nurse, learn, work.",
+    "mistakes": {
+     "errors": [
+      "Đọc theo chữ: work thành 'uốc', girl thành 'gơn'.",
+      "Bỏ màu r, chỉ đọc 'ơ'."
+     ],
+     "confused": [
+      "ɚ",
+      "ɔː",
+      "ʌ"
+     ],
+     "why": "Chữ viết đa dạng (ir, ur, or, ear) khiến người học đoán sai; tiếng Việt không có nguyên âm cong lưỡi.",
+     "fix": "Mọi cách viết trên đều đọc một âm: 'ơ' dài với lưỡi cong.",
+     "tips": [
+      "Luyện: walk /wɑːk/ – work /wɝːk/, ward – word.",
+      "Giọng Anh: /ɜː/ không có r."
+     ]
+    }
    }
   },
   {
@@ -180,6 +1363,94 @@
    "tip": {
     "vi": "Trượt từ 'ê' sang 'i', giống 'ây' trong 'đây'.",
     "en": "Glide from 'e' to 'i', as in day."
+   },
+   "lesson": {
+    "name": "Nguyên âm đôi ei",
+    "cls": {
+     "type": "diphthong",
+     "start": "e",
+     "end": "ɪ"
+    },
+    "level": 2,
+    "art": {
+     "lips": "Môi mở vừa, rồi hơi kéo sang hai bên khi trượt về /ɪ/.",
+     "tongue": "Bắt đầu ở vị trí /e/, rồi nâng lên về phía /ɪ/.",
+     "jaw": "Hàm khép dần trong lúc trượt.",
+     "voice": "Nguyên âm luôn có dây thanh rung.",
+     "air": "Hơi đi ra tự do qua miệng, không bị cản.",
+     "steps": [
+      "Bắt đầu bằng /e/ mạnh và rõ.",
+      "Trượt nhẹ lên /ɪ/, phần cuối yếu hơn.",
+      "Nghe giống 'ây' trong 'đây'."
+     ]
+    },
+    "examples": [
+     {
+      "word": "day",
+      "ipa": "/deɪ/",
+      "vi": "ngày",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "name",
+      "ipa": "/neɪm/",
+      "vi": "tên",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "eight",
+      "ipa": "/eɪt/",
+      "vi": "số tám",
+      "from": 0,
+      "to": 4
+     },
+     {
+      "word": "rain",
+      "ipa": "/reɪn/",
+      "vi": "mưa",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "table",
+      "ipa": "/ˈteɪ.bəl/",
+      "vi": "cái bàn",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "great",
+      "ipa": "/ɡreɪt/",
+      "vi": "tuyệt vời",
+      "from": 2,
+      "to": 4
+     },
+     {
+      "word": "they",
+      "ipa": "/ðeɪ/",
+      "vi": "họ",
+      "from": 2,
+      "to": 4
+     }
+    ],
+    "spelling": "Hay viết là a…e (name), ai (rain), ay (day), eigh (eight), ey (they), đôi khi ea (great).",
+    "mistakes": {
+     "errors": [
+      "Bỏ phần trượt, chỉ đọc 'ê': late nghe như let.",
+      "Đọc chữ a thành 'a': name thành 'nam'."
+     ],
+     "confused": [
+      "e",
+      "aɪ"
+     ],
+     "why": "Người học đọc theo chữ cái a, hoặc rút gọn nguyên âm đôi thành nguyên âm đơn.",
+     "fix": "Luôn có hai phần: 'ê' rồi trượt sang 'i'.",
+     "tips": [
+      "Luyện: wait – wet, pain – pen, sale – sell."
+     ]
+    }
    }
   },
   {
@@ -193,6 +1464,93 @@
    "tip": {
     "vi": "Giống 'ai' trong 'hai'.",
     "en": "Glide from 'a' to 'i', as in my."
+   },
+   "lesson": {
+    "name": "Nguyên âm đôi ai",
+    "cls": {
+     "type": "diphthong",
+     "start": "a",
+     "end": "ɪ"
+    },
+    "level": 1,
+    "art": {
+     "lips": "Môi mở rộng rồi khép dần, kéo nhẹ sang hai bên.",
+     "tongue": "Bắt đầu thấp ở giữa – trước miệng, rồi nâng lên về /ɪ/.",
+     "jaw": "Hàm mở rộng rồi khép lại.",
+     "voice": "Nguyên âm luôn có dây thanh rung.",
+     "air": "Hơi đi ra tự do qua miệng, không bị cản.",
+     "steps": [
+      "Bắt đầu bằng 'a' mở rộng.",
+      "Trượt lên /ɪ/.",
+      "Giống 'ai' trong 'hai'."
+     ]
+    },
+    "examples": [
+     {
+      "word": "my",
+      "ipa": "/maɪ/",
+      "vi": "của tôi",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "five",
+      "ipa": "/faɪv/",
+      "vi": "số năm",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "night",
+      "ipa": "/naɪt/",
+      "vi": "ban đêm",
+      "from": 1,
+      "to": 4
+     },
+     {
+      "word": "time",
+      "ipa": "/taɪm/",
+      "vi": "thời gian",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "buy",
+      "ipa": "/baɪ/",
+      "vi": "mua",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "eye",
+      "ipa": "/aɪ/",
+      "vi": "con mắt",
+      "from": 0,
+      "to": 3
+     },
+     {
+      "word": "fly",
+      "ipa": "/flaɪ/",
+      "vi": "bay",
+      "from": 2,
+      "to": 3
+     }
+    ],
+    "spelling": "Hay viết là i…e (time), y (my), igh (night), đôi khi uy (buy), eye.",
+    "mistakes": {
+     "errors": [
+      "Bỏ phụ âm cuối sau /aɪ/: five thành 'phai', night thành 'nai'."
+     ],
+     "confused": [
+      "eɪ",
+      "ɔɪ"
+     ],
+     "why": "Âm này dễ vì giống 'ai' tiếng Việt; lỗi chính nằm ở phụ âm cuối.",
+     "fix": "Giữ nguyên âm đôi rõ và luôn phát âm phụ âm cuối (five /v/, night /t/).",
+     "tips": [
+      "Luyện: my – mine – mind – mile."
+     ]
+    }
    }
   },
   {
@@ -206,6 +1564,92 @@
    "tip": {
     "vi": "Giống 'oi' trong 'đói'.",
     "en": "Glide from 'aw' to 'i', as in boy."
+   },
+   "lesson": {
+    "name": "Nguyên âm đôi oi",
+    "cls": {
+     "type": "diphthong",
+     "start": "ɔ",
+     "end": "ɪ"
+    },
+    "level": 1,
+    "art": {
+     "lips": "Môi tròn ở đầu, rồi mở và kéo sang hai bên.",
+     "tongue": "Bắt đầu ở phía sau (vị trí /ɔː/), rồi trượt lên phía trước về /ɪ/.",
+     "jaw": "Hàm khép dần.",
+     "voice": "Nguyên âm luôn có dây thanh rung.",
+     "air": "Hơi đi ra tự do qua miệng, không bị cản.",
+     "steps": [
+      "Tròn môi bắt đầu bằng 'o'.",
+      "Trượt sang /ɪ/ và bỏ tròn môi.",
+      "Giống 'oi' trong 'đói'."
+     ]
+    },
+    "examples": [
+     {
+      "word": "boy",
+      "ipa": "/bɔɪ/",
+      "vi": "cậu bé",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "toy",
+      "ipa": "/tɔɪ/",
+      "vi": "đồ chơi",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "coin",
+      "ipa": "/kɔɪn/",
+      "vi": "đồng xu",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "oil",
+      "ipa": "/ɔɪl/",
+      "vi": "dầu",
+      "from": 0,
+      "to": 2
+     },
+     {
+      "word": "voice",
+      "ipa": "/vɔɪs/",
+      "vi": "giọng nói",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "enjoy",
+      "ipa": "/ɪnˈdʒɔɪ/",
+      "vi": "thích thú",
+      "from": 3,
+      "to": 5
+     },
+     {
+      "word": "noise",
+      "ipa": "/nɔɪz/",
+      "vi": "tiếng ồn",
+      "from": 1,
+      "to": 3
+     }
+    ],
+    "spelling": "Gần như luôn viết là oi (coin) hoặc oy (boy).",
+    "mistakes": {
+     "errors": [
+      "Bỏ phụ âm cuối: coin thành 'coi', noise thành 'noi'."
+     ],
+     "confused": [
+      "aɪ"
+     ],
+     "why": "Âm giống tiếng Việt; lỗi chủ yếu ở phụ âm đứng sau.",
+     "fix": "Đọc trọn nguyên âm đôi rồi kết thúc rõ phụ âm cuối.",
+     "tips": [
+      "Luyện: toy – boy – noise – voice."
+     ]
+    }
    }
   },
   {
@@ -219,6 +1663,93 @@
    "tip": {
     "vi": "Giống 'ao' trong 'cao'.",
     "en": "Glide from 'a' to 'u', as in now."
+   },
+   "lesson": {
+    "name": "Nguyên âm đôi ao",
+    "cls": {
+     "type": "diphthong",
+     "start": "a",
+     "end": "ʊ"
+    },
+    "level": 1,
+    "art": {
+     "lips": "Môi mở rộng rồi tròn dần.",
+     "tongue": "Bắt đầu thấp ở miệng, rồi nâng phần sau lưỡi về /ʊ/.",
+     "jaw": "Hàm mở rộng rồi khép lại.",
+     "voice": "Nguyên âm luôn có dây thanh rung.",
+     "air": "Hơi đi ra tự do qua miệng, không bị cản.",
+     "steps": [
+      "Bắt đầu bằng 'a' mở rộng.",
+      "Trượt về /ʊ/, tròn môi.",
+      "Giống 'ao' trong 'cao'."
+     ]
+    },
+    "examples": [
+     {
+      "word": "now",
+      "ipa": "/naʊ/",
+      "vi": "bây giờ",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "house",
+      "ipa": "/haʊs/",
+      "vi": "ngôi nhà",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "hour",
+      "ipa": "/aʊr/",
+      "vi": "giờ, tiếng đồng hồ",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "mouth",
+      "ipa": "/maʊθ/",
+      "vi": "cái miệng",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "down",
+      "ipa": "/daʊn/",
+      "vi": "xuống",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "brown",
+      "ipa": "/braʊn/",
+      "vi": "màu nâu",
+      "from": 2,
+      "to": 4
+     },
+     {
+      "word": "cloud",
+      "ipa": "/klaʊd/",
+      "vi": "đám mây",
+      "from": 2,
+      "to": 4
+     }
+    ],
+    "spelling": "Hay viết là ou (house) hoặc ow (now). Nhưng ow cũng có thể đọc /oʊ/ (snow, know).",
+    "mistakes": {
+     "errors": [
+      "Lẫn với /oʊ/ khi gặp chữ ow: now thành 'nâu' kiểu /oʊ/.",
+      "Bỏ phụ âm cuối: house thành 'hao'."
+     ],
+     "confused": [
+      "oʊ"
+     ],
+     "why": "Chữ ow có hai cách đọc; người học đoán theo chữ.",
+     "fix": "Bắt đầu với miệng mở rộng ('a'), không phải 'ô'.",
+     "tips": [
+      "Luyện: now – no, town – tone, loud – load."
+     ]
+    }
    }
   },
   {
@@ -232,6 +1763,96 @@
    "tip": {
     "vi": "Trượt từ 'ô' sang 'u', môi tròn dần. Đừng đọc thành 'ô' đơn: go phải nghe như 'gôu'.",
     "en": "Glide from 'o' to 'u' with rounding lips; don't flatten it to a single 'o'."
+   },
+   "lesson": {
+    "name": "Nguyên âm đôi ou",
+    "cls": {
+     "type": "diphthong",
+     "start": "o",
+     "end": "ʊ"
+    },
+    "level": 2,
+    "art": {
+     "lips": "Môi tròn vừa, rồi tròn và chu nhiều hơn.",
+     "tongue": "Phần sau lưỡi ở độ cao trung bình, rồi nâng lên về /ʊ/.",
+     "jaw": "Hàm khép dần.",
+     "voice": "Nguyên âm luôn có dây thanh rung.",
+     "air": "Hơi đi ra tự do qua miệng, không bị cản.",
+     "steps": [
+      "Bắt đầu bằng 'ô'.",
+      "Trượt về /ʊ/, môi tròn hơn.",
+      "Nghe như 'ôu', không phải 'ô' đơn."
+     ]
+    },
+    "examples": [
+     {
+      "word": "go",
+      "ipa": "/ɡoʊ/",
+      "vi": "đi",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "no",
+      "ipa": "/noʊ/",
+      "vi": "không",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "home",
+      "ipa": "/hoʊm/",
+      "vi": "nhà",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "boat",
+      "ipa": "/boʊt/",
+      "vi": "con thuyền",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "snow",
+      "ipa": "/snoʊ/",
+      "vi": "tuyết",
+      "from": 2,
+      "to": 4
+     },
+     {
+      "word": "phone",
+      "ipa": "/foʊn/",
+      "vi": "điện thoại",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "old",
+      "ipa": "/oʊld/",
+      "vi": "cũ, già",
+      "from": 0,
+      "to": 1
+     }
+    ],
+    "spelling": "Hay viết là o…e (home), oa (boat), ow (snow), o ở cuối từ (go) hoặc trước ld (old).",
+    "mistakes": {
+     "errors": [
+      "Đọc thành 'ô' đơn: phone thành 'phôn'.",
+      "Đọc thành 'o' mở: home thành 'hom'."
+     ],
+     "confused": [
+      "ɔː",
+      "aʊ",
+      "ɑː"
+     ],
+     "why": "Tiếng Việt có 'ô' nhưng không có phần trượt; người học rút gọn thành một âm.",
+     "fix": "Luôn kết thúc bằng môi tròn hơn, như thêm một chút 'u'.",
+     "tips": [
+      "Luyện: no – now, coat – caught.",
+      "Giọng Anh viết /əʊ/, bắt đầu từ 'ơ' thay vì 'ô'."
+     ]
+    }
    }
   },
   {
@@ -246,6 +1867,96 @@
    "tip": {
     "vi": "Đầu từ phải bật hơi mạnh (đặt tay trước miệng sẽ thấy luồng hơi). Cuối từ (stop) mím môi rồi bật nhẹ, không nuốt.",
     "en": "Aspirated at the start of a word: you should feel a puff of air. Release it lightly at the end."
+   },
+   "lesson": {
+    "name": "Phụ âm p",
+    "cls": {
+     "type": "consonant",
+     "place": "bilabial",
+     "manner": "plosive",
+     "voiced": false
+    },
+    "level": 2,
+    "art": {
+     "lips": "Hai môi mím chặt, rồi bật mở.",
+     "tongue": "Lưỡi ở vị trí nghỉ, không tham gia.",
+     "jaw": "Hàm khép nhẹ.",
+     "voice": "Dây thanh không rung, chỉ có hơi.",
+     "air": "Hơi bị chặn hoàn toàn sau hai môi, áp lực tăng lên rồi bật ra. Ở đầu âm tiết được nhấn có luồng hơi mạnh (bật hơi).",
+     "steps": [
+      "Mím hai môi.",
+      "Đẩy hơi lên để tạo áp lực sau môi.",
+      "Bật môi ra với một luồng hơi rõ: đặt tay trước miệng sẽ cảm thấy."
+     ]
+    },
+    "examples": [
+     {
+      "word": "pen",
+      "ipa": "/pen/",
+      "vi": "cái bút",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "park",
+      "ipa": "/pɑːrk/",
+      "vi": "công viên",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "apple",
+      "ipa": "/ˈæp.əl/",
+      "vi": "quả táo",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "happy",
+      "ipa": "/ˈhæp.i/",
+      "vi": "vui vẻ",
+      "from": 2,
+      "to": 4
+     },
+     {
+      "word": "stop",
+      "ipa": "/stɑːp/",
+      "vi": "dừng lại",
+      "from": 3,
+      "to": 4
+     },
+     {
+      "word": "cup",
+      "ipa": "/kʌp/",
+      "vi": "cái cốc",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "speak",
+      "ipa": "/spiːk/",
+      "vi": "nói",
+      "from": 1,
+      "to": 2
+     }
+    ],
+    "spelling": "Viết là p hoặc pp. Chữ ph đọc /f/ (phone), không phải /p/.",
+    "mistakes": {
+     "errors": [
+      "Đọc thành /b/ ở đầu từ: pen thành 'ben'.",
+      "Ở cuối từ, mím môi nhưng không bật (giống 'p' cuối tiếng Việt), khiến cup khó nghe."
+     ],
+     "confused": [
+      "b",
+      "f"
+     ],
+     "why": "Tiếng Việt thuần hầu như không có 'p' đầu âm tiết; 'p' cuối tiếng Việt luôn không bật.",
+     "fix": "Đầu từ: bật hơi thật rõ. Cuối từ: mím rồi nhả nhẹ.",
+     "tips": [
+      "Bật hơi là biến thể: sau s (speak) /p/ không bật hơi nhưng vẫn vô thanh.",
+      "Luyện: pea – bee, pack – back, cap – cab."
+     ]
+    }
    }
   },
   {
@@ -260,6 +1971,87 @@
    "tip": {
     "vi": "Như 'b' tiếng Việt. Ở cuối từ (job) vẫn phải phát âm nhẹ, không bỏ.",
     "en": "Like Vietnamese b; still pronounce it at the end of a word (job)."
+   },
+   "lesson": {
+    "name": "Phụ âm b",
+    "cls": {
+     "type": "consonant",
+     "place": "bilabial",
+     "manner": "plosive",
+     "voiced": true
+    },
+    "level": 1,
+    "art": {
+     "lips": "Hai môi mím lại, rồi mở ra.",
+     "tongue": "Lưỡi ở vị trí nghỉ.",
+     "jaw": "Hàm khép nhẹ.",
+     "voice": "Dây thanh rung. Đặt tay lên cổ họng sẽ thấy rung.",
+     "air": "Hơi bị chặn sau hai môi rồi thả ra, không có luồng hơi mạnh.",
+     "steps": [
+      "Mím hai môi.",
+      "Cho dây thanh rung.",
+      "Mở môi nhẹ nhàng, không bật hơi."
+     ]
+    },
+    "examples": [
+     {
+      "word": "bus",
+      "ipa": "/bʌs/",
+      "vi": "xe buýt",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "baby",
+      "ipa": "/ˈbeɪ.bi/",
+      "vi": "em bé",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "book",
+      "ipa": "/bʊk/",
+      "vi": "quyển sách",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "table",
+      "ipa": "/ˈteɪ.bəl/",
+      "vi": "cái bàn",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "job",
+      "ipa": "/dʒɑːb/",
+      "vi": "công việc",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "rabbit",
+      "ipa": "/ˈræb.ɪt/",
+      "vi": "con thỏ",
+      "from": 2,
+      "to": 4
+     }
+    ],
+    "spelling": "Viết là b hoặc bb. Câm trong mb ở cuối từ (climb, comb).",
+    "mistakes": {
+     "errors": [
+      "Bỏ /b/ ở cuối từ: job thành 'jo'.",
+      "Biến /b/ cuối thành /p/: cab nghe như cap."
+     ],
+     "confused": [
+      "p"
+     ],
+     "why": "Tiếng Việt không có 'b' ở cuối âm tiết.",
+     "fix": "Ở cuối từ, mím môi và để dây thanh rung một chút trước khi nhả.",
+     "tips": [
+      "Nguyên âm trước /b/ dài hơn trước /p/: cab dài hơn cap. Đây là dấu hiệu quan trọng để phân biệt."
+     ]
+    }
    }
   },
   {
@@ -274,6 +2066,90 @@
    "tip": {
     "vi": "Đầu từ bật hơi, gần 'th' trong 'thơ'. Cuối từ phải bật nhẹ chứ không nuốt như 't' tiếng Việt.",
     "en": "Aspirated at the start, close to Vietnamese th. Don't swallow it at the end."
+   },
+   "lesson": {
+    "name": "Phụ âm t",
+    "cls": {
+     "type": "consonant",
+     "place": "alveolar",
+     "manner": "plosive",
+     "voiced": false
+    },
+    "level": 2,
+    "art": {
+     "lips": "Môi thả lỏng, hơi mở.",
+     "tongue": "Đầu lưỡi chạm vào lợi ngay sau răng cửa trên (không chạm răng).",
+     "jaw": "Hàm hơi mở.",
+     "voice": "Dây thanh không rung, chỉ có hơi.",
+     "air": "Hơi bị chặn bởi đầu lưỡi rồi bật ra. Đầu âm tiết được nhấn có bật hơi mạnh.",
+     "steps": [
+      "Đặt đầu lưỡi lên lợi sau răng cửa trên.",
+      "Tạo áp lực hơi phía sau.",
+      "Hạ lưỡi nhanh, bật hơi ra."
+     ]
+    },
+    "examples": [
+     {
+      "word": "ten",
+      "ipa": "/ten/",
+      "vi": "số mười",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "time",
+      "ipa": "/taɪm/",
+      "vi": "thời gian",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "eat",
+      "ipa": "/iːt/",
+      "vi": "ăn",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "hat",
+      "ipa": "/hæt/",
+      "vi": "cái mũ",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "student",
+      "ipa": "/ˈstuː.dənt/",
+      "vi": "học sinh",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "water",
+      "ipa": "/ˈwɑː.tɚ/",
+      "vi": "nước",
+      "from": 2,
+      "to": 3
+     }
+    ],
+    "spelling": "Viết là t hoặc tt; đuôi -ed sau phụ âm vô thanh cũng đọc /t/ (worked /wɝːkt/). Chữ th không phải /t/.",
+    "mistakes": {
+     "errors": [
+      "Đặt lưỡi chạm răng như 't' tiếng Việt.",
+      "Nuốt /t/ cuối từ: eat thành 'i'."
+     ],
+     "confused": [
+      "θ",
+      "d"
+     ],
+     "why": "'t' tiếng Việt đặt lưỡi ở răng và không bật ở cuối âm tiết.",
+     "fix": "Đặt lưỡi lùi lên lợi; ở cuối từ nhả lưỡi nhẹ để người nghe nhận ra âm.",
+     "tips": [
+      "Luyện: tree – three, tin – thin.",
+      "Không đọc /t/ thành 'th' tiếng Việt."
+     ]
+    },
+    "note": "Biến thể giọng Mỹ: giữa hai nguyên âm, sau âm tiết được nhấn (water, city, better), /t/ thường thành âm vỗ rất nhanh nghe giống 'd' nhẹ. Đây là biến thể (allophone) của /t/, nên phiên âm vẫn ghi /t/."
    }
   },
   {
@@ -288,6 +2164,89 @@
    "tip": {
     "vi": "Gần 'đ' nhưng đầu lưỡi chạm phần lợi sau răng trên, không hút hơi vào. Cuối từ (red) phải phát âm rõ.",
     "en": "Tongue tip on the ridge behind the top teeth. Pronounce it at the end of words too."
+   },
+   "lesson": {
+    "name": "Phụ âm d",
+    "cls": {
+     "type": "consonant",
+     "place": "alveolar",
+     "manner": "plosive",
+     "voiced": true
+    },
+    "level": 1,
+    "art": {
+     "lips": "Môi thả lỏng.",
+     "tongue": "Đầu lưỡi chạm lợi sau răng cửa trên.",
+     "jaw": "Hàm hơi mở.",
+     "voice": "Dây thanh rung. Đặt tay lên cổ họng sẽ thấy rung.",
+     "air": "Hơi bị chặn bởi đầu lưỡi rồi thả ra nhẹ, không bật hơi.",
+     "steps": [
+      "Đặt đầu lưỡi lên lợi sau răng cửa trên.",
+      "Cho dây thanh rung.",
+      "Hạ lưỡi nhẹ nhàng."
+     ]
+    },
+    "examples": [
+     {
+      "word": "day",
+      "ipa": "/deɪ/",
+      "vi": "ngày",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "door",
+      "ipa": "/dɔːr/",
+      "vi": "cửa",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "red",
+      "ipa": "/red/",
+      "vi": "màu đỏ",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "window",
+      "ipa": "/ˈwɪn.doʊ/",
+      "vi": "cửa sổ",
+      "from": 3,
+      "to": 4
+     },
+     {
+      "word": "bird",
+      "ipa": "/bɝːd/",
+      "vi": "con chim",
+      "from": 3,
+      "to": 4
+     },
+     {
+      "word": "played",
+      "ipa": "/pleɪd/",
+      "vi": "đã chơi",
+      "from": 4,
+      "to": 6
+     }
+    ],
+    "spelling": "Viết là d hoặc dd; đuôi -ed sau âm hữu thanh đọc /d/ (played), sau t/d đọc /ɪd/ (wanted).",
+    "mistakes": {
+     "errors": [
+      "Đọc như 'đ' tiếng Việt (lưỡi chạm răng, hút hơi vào).",
+      "Bỏ /d/ cuối: red thành 're', played thành 'play'."
+     ],
+     "confused": [
+      "t",
+      "ð"
+     ],
+     "why": "Tiếng Việt không có 'd/đ' ở cuối âm tiết.",
+     "fix": "Đặt lưỡi trên lợi, cho dây thanh rung và kết thúc rõ âm cuối.",
+     "tips": [
+      "Đuôi -ed mang nghĩa quá khứ: bỏ nó là đổi nghĩa câu.",
+      "Luyện: side – sight, bed – bet."
+     ]
+    }
    }
   },
   {
@@ -302,6 +2261,87 @@
    "tip": {
     "vi": "Đầu từ bật hơi mạnh hơn 'c/k' tiếng Việt. Cuối từ (book) bật nhẹ.",
     "en": "Aspirated at the start; released lightly at the end."
+   },
+   "lesson": {
+    "name": "Phụ âm k",
+    "cls": {
+     "type": "consonant",
+     "place": "velar",
+     "manner": "plosive",
+     "voiced": false
+    },
+    "level": 1,
+    "art": {
+     "lips": "Môi thả lỏng.",
+     "tongue": "Phần sau lưỡi nâng lên chạm vòm mềm.",
+     "jaw": "Hàm hơi mở.",
+     "voice": "Dây thanh không rung, chỉ có hơi.",
+     "air": "Hơi bị chặn ở vòm mềm rồi bật ra; đầu âm tiết được nhấn có bật hơi.",
+     "steps": [
+      "Nâng cuống lưỡi chạm vòm mềm.",
+      "Tạo áp lực hơi.",
+      "Hạ lưỡi, bật hơi ra."
+     ]
+    },
+    "examples": [
+     {
+      "word": "cat",
+      "ipa": "/kæt/",
+      "vi": "con mèo",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "key",
+      "ipa": "/kiː/",
+      "vi": "chìa khoá",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "book",
+      "ipa": "/bʊk/",
+      "vi": "quyển sách",
+      "from": 3,
+      "to": 4
+     },
+     {
+      "word": "school",
+      "ipa": "/skuːl/",
+      "vi": "trường học",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "back",
+      "ipa": "/bæk/",
+      "vi": "phía sau",
+      "from": 2,
+      "to": 4
+     },
+     {
+      "word": "quick",
+      "ipa": "/kwɪk/",
+      "vi": "nhanh",
+      "from": 0,
+      "to": 1
+     }
+    ],
+    "spelling": "Viết là c, k, ck, ch (school), q (quick = /kw/). Chữ x thường là /ks/ (box).",
+    "mistakes": {
+     "errors": [
+      "Không bật hơi ở đầu từ nên nghe như /ɡ/.",
+      "Nuốt /k/ cuối từ: book thành 'bú'."
+     ],
+     "confused": [
+      "ɡ"
+     ],
+     "why": "'c/k' cuối tiếng Việt không được nhả ra.",
+     "fix": "Ở cuối từ, nhả nhẹ cuống lưỡi để âm nghe rõ.",
+     "tips": [
+      "Luyện: back – bag, coat – goat."
+     ]
+    }
    }
   },
   {
@@ -316,6 +2356,88 @@
    "tip": {
     "vi": "Như 'g' trong 'gà'. Cuối từ (egg, big) phát âm nhẹ, không bỏ.",
     "en": "Like Vietnamese g in gà; keep it at the end of words."
+   },
+   "lesson": {
+    "name": "Phụ âm g",
+    "cls": {
+     "type": "consonant",
+     "place": "velar",
+     "manner": "plosive",
+     "voiced": true
+    },
+    "level": 2,
+    "art": {
+     "lips": "Môi thả lỏng.",
+     "tongue": "Phần sau lưỡi chạm vòm mềm.",
+     "jaw": "Hàm hơi mở.",
+     "voice": "Dây thanh rung. Đặt tay lên cổ họng sẽ thấy rung.",
+     "air": "Hơi bị chặn ở vòm mềm rồi thả ra nhẹ.",
+     "steps": [
+      "Nâng cuống lưỡi chạm vòm mềm.",
+      "Cho dây thanh rung.",
+      "Hạ lưỡi nhẹ nhàng."
+     ]
+    },
+    "examples": [
+     {
+      "word": "go",
+      "ipa": "/ɡoʊ/",
+      "vi": "đi",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "girl",
+      "ipa": "/ɡɝːl/",
+      "vi": "cô gái",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "egg",
+      "ipa": "/eɡ/",
+      "vi": "quả trứng",
+      "from": 1,
+      "to": 3
+     },
+     {
+      "word": "big",
+      "ipa": "/bɪɡ/",
+      "vi": "to, lớn",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "dog",
+      "ipa": "/dɑːɡ/",
+      "vi": "con chó",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "bag",
+      "ipa": "/bæɡ/",
+      "vi": "cái túi",
+      "from": 2,
+      "to": 3
+     }
+    ],
+    "spelling": "Viết là g, gg, gu (guess). Trước e, i, y chữ g thường đọc /dʒ/ (page, giraffe).",
+    "mistakes": {
+     "errors": [
+      "Bỏ /ɡ/ cuối từ: big thành 'bi'.",
+      "Biến /ɡ/ cuối thành /k/: bag nghe như back."
+     ],
+     "confused": [
+      "k",
+      "dʒ"
+     ],
+     "why": "Tiếng Việt không có 'g' ở cuối âm tiết.",
+     "fix": "Kết thúc bằng cách nâng cuống lưỡi chạm vòm mềm và để dây thanh rung.",
+     "tips": [
+      "Nguyên âm trước /ɡ/ dài hơn trước /k/ (bag dài hơn back)."
+     ]
+    }
    }
   },
   {
@@ -330,6 +2452,88 @@
    "tip": {
     "vi": "Như 'ph' tiếng Việt: răng trên chạm nhẹ môi dưới rồi thổi hơi.",
     "en": "Top teeth on the lower lip, then blow; like Vietnamese ph."
+   },
+   "lesson": {
+    "name": "Phụ âm f",
+    "cls": {
+     "type": "consonant",
+     "place": "labiodental",
+     "manner": "fricative",
+     "voiced": false
+    },
+    "level": 1,
+    "art": {
+     "lips": "Răng cửa trên chạm nhẹ vào mép trong môi dưới.",
+     "tongue": "Lưỡi ở vị trí nghỉ.",
+     "jaw": "Hàm hơi khép.",
+     "voice": "Dây thanh không rung, chỉ có hơi.",
+     "air": "Hơi đi qua khe hẹp giữa răng và môi, tạo tiếng xì liên tục.",
+     "steps": [
+      "Đặt răng trên lên môi dưới.",
+      "Thổi hơi liên tục.",
+      "Không rung dây thanh."
+     ]
+    },
+    "examples": [
+     {
+      "word": "fish",
+      "ipa": "/fɪʃ/",
+      "vi": "con cá",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "five",
+      "ipa": "/faɪv/",
+      "vi": "số năm",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "coffee",
+      "ipa": "/ˈkɑː.fi/",
+      "vi": "cà phê",
+      "from": 2,
+      "to": 4
+     },
+     {
+      "word": "phone",
+      "ipa": "/foʊn/",
+      "vi": "điện thoại",
+      "from": 0,
+      "to": 2
+     },
+     {
+      "word": "laugh",
+      "ipa": "/læf/",
+      "vi": "cười",
+      "from": 3,
+      "to": 5
+     },
+     {
+      "word": "leaf",
+      "ipa": "/liːf/",
+      "vi": "chiếc lá",
+      "from": 3,
+      "to": 4
+     }
+    ],
+    "spelling": "Viết là f, ff, ph (phone), gh (laugh, enough).",
+    "mistakes": {
+     "errors": [
+      "Bỏ /f/ ở cuối từ: leaf thành 'li'.",
+      "Đọc thành /p/ khi thấy chữ p (phone)."
+     ],
+     "confused": [
+      "v",
+      "p"
+     ],
+     "why": "Tiếng Việt có 'ph' ở đầu nhưng không có ở cuối âm tiết.",
+     "fix": "Giữ răng trên môi dưới cho đến khi hơi thoát ra hết.",
+     "tips": [
+      "Luyện: fan – van, safe – save, leaf – leave."
+     ]
+    }
    }
   },
   {
@@ -344,6 +2548,90 @@
    "tip": {
     "vi": "Như 'v' tiếng Việt, răng trên chạm môi dưới, cổ họng rung. Cuối từ (five, love) vẫn phải phát âm.",
     "en": "Like f but voiced. Keep it at the end of words (five, love)."
+   },
+   "lesson": {
+    "name": "Phụ âm v",
+    "cls": {
+     "type": "consonant",
+     "place": "labiodental",
+     "manner": "fricative",
+     "voiced": true
+    },
+    "level": 1,
+    "art": {
+     "lips": "Răng cửa trên chạm nhẹ môi dưới.",
+     "tongue": "Lưỡi ở vị trí nghỉ.",
+     "jaw": "Hàm hơi khép.",
+     "voice": "Dây thanh rung. Đặt tay lên cổ họng sẽ thấy rung.",
+     "air": "Hơi đi qua khe răng – môi, kèm rung dây thanh.",
+     "steps": [
+      "Đặt răng trên lên môi dưới như /f/.",
+      "Cho dây thanh rung.",
+      "Thổi hơi nhẹ."
+     ]
+    },
+    "examples": [
+     {
+      "word": "very",
+      "ipa": "/ˈver.i/",
+      "vi": "rất",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "van",
+      "ipa": "/væn/",
+      "vi": "xe tải nhỏ",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "five",
+      "ipa": "/faɪv/",
+      "vi": "số năm",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "love",
+      "ipa": "/lʌv/",
+      "vi": "yêu",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "seven",
+      "ipa": "/ˈsev.ən/",
+      "vi": "số bảy",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "give",
+      "ipa": "/ɡɪv/",
+      "vi": "cho, tặng",
+      "from": 2,
+      "to": 3
+     }
+    ],
+    "spelling": "Hầu như luôn viết là v. Ngoại lệ: of đọc /əv/ (chữ f đọc /v/).",
+    "mistakes": {
+     "errors": [
+      "Bỏ /v/ cuối từ: five thành 'phai', love thành 'lơ'.",
+      "Đọc /v/ cuối thành /f/: save nghe như safe."
+     ],
+     "confused": [
+      "f",
+      "w",
+      "b"
+     ],
+     "why": "Tiếng Việt có 'v' ở đầu nhưng không ở cuối âm tiết.",
+     "fix": "Ở cuối từ, giữ răng trên môi dưới và cho dây thanh rung trước khi dừng.",
+     "tips": [
+      "Luyện: five, love, give, have.",
+      "Không đọc /v/ thành /w/: vest – west."
+     ]
+    }
    }
   },
   {
@@ -358,6 +2646,98 @@
    "tip": {
     "vi": "Không có trong tiếng Việt: đặt đầu lưỡi giữa hai hàm răng rồi thổi hơi ra. Đừng đọc thành 't' hay 'th'.",
     "en": "Tongue tip between the teeth, blow air out. Not t, not s."
+   },
+   "lesson": {
+    "name": "Phụ âm th vô thanh",
+    "cls": {
+     "type": "consonant",
+     "place": "dental",
+     "manner": "fricative",
+     "voiced": false
+    },
+    "level": 3,
+    "art": {
+     "lips": "Môi thả lỏng, hơi mở để lộ đầu lưỡi.",
+     "tongue": "Đầu lưỡi đặt nhẹ giữa hai hàm răng (hoặc chạm mặt sau răng cửa trên), thò ra một chút.",
+     "jaw": "Hàm hơi mở.",
+     "voice": "Dây thanh không rung, chỉ có hơi.",
+     "air": "Hơi thổi qua khe giữa lưỡi và răng trên, tạo tiếng xì nhẹ liên tục. Không có tiếng bật.",
+     "steps": [
+      "Thè đầu lưỡi ra giữa hai hàm răng.",
+      "Thổi hơi nhẹ qua lưỡi và răng trên.",
+      "Giữ lưỡi yên, không bật như 't'."
+     ]
+    },
+    "examples": [
+     {
+      "word": "three",
+      "ipa": "/θriː/",
+      "vi": "số ba",
+      "from": 0,
+      "to": 2
+     },
+     {
+      "word": "think",
+      "ipa": "/θɪŋk/",
+      "vi": "nghĩ",
+      "from": 0,
+      "to": 2
+     },
+     {
+      "word": "bath",
+      "ipa": "/bæθ/",
+      "vi": "tắm (bồn)",
+      "from": 2,
+      "to": 4
+     },
+     {
+      "word": "mouth",
+      "ipa": "/maʊθ/",
+      "vi": "cái miệng",
+      "from": 3,
+      "to": 5
+     },
+     {
+      "word": "thank",
+      "ipa": "/θæŋk/",
+      "vi": "cảm ơn",
+      "from": 0,
+      "to": 2
+     },
+     {
+      "word": "month",
+      "ipa": "/mʌnθ/",
+      "vi": "tháng",
+      "from": 3,
+      "to": 5
+     },
+     {
+      "word": "birthday",
+      "ipa": "/ˈbɝːθ.deɪ/",
+      "vi": "sinh nhật",
+      "from": 3,
+      "to": 5
+     }
+    ],
+    "spelling": "Luôn viết là th, nhưng th cũng có thể là /ð/ (this). Không có quy tắc chắc chắn; danh từ, tính từ, số đếm thường là /θ/.",
+    "mistakes": {
+     "errors": [
+      "Đọc thành 'th' tiếng Việt (một âm 't' bật hơi): three thành 'thri'.",
+      "Đọc thành /s/: think nghe như sink.",
+      "Đọc thành /t/: three nghe như tree."
+     ],
+     "confused": [
+      "s",
+      "t",
+      "f"
+     ],
+     "why": "Tiếng Việt không có âm nào đặt lưỡi giữa hai răng; chữ th lại gợi đến 'th' tiếng Việt.",
+     "fix": "Lưỡi phải nhìn thấy được giữa hai răng và hơi phải thoát ra liên tục.",
+     "tips": [
+      "Soi gương: nếu không thấy đầu lưỡi, có thể bạn đang đọc /s/ hoặc /t/.",
+      "Luyện: think – sink, three – tree, mouth – mouse."
+     ]
+    }
    }
   },
   {
@@ -372,6 +2752,97 @@
    "tip": {
     "vi": "Giống θ nhưng cổ họng rung. Đầu lưỡi giữa hai răng. Đừng đọc thành 'd' hay 'đ'.",
     "en": "Like θ but voiced, tongue between the teeth. Not d."
+   },
+   "lesson": {
+    "name": "Phụ âm th hữu thanh",
+    "cls": {
+     "type": "consonant",
+     "place": "dental",
+     "manner": "fricative",
+     "voiced": true
+    },
+    "level": 3,
+    "art": {
+     "lips": "Môi thả lỏng.",
+     "tongue": "Đầu lưỡi giữa hai hàm răng như /θ/.",
+     "jaw": "Hàm hơi mở.",
+     "voice": "Dây thanh rung. Đặt tay lên cổ họng sẽ thấy rung.",
+     "air": "Hơi đi qua khe lưỡi – răng kèm rung dây thanh, tạo tiếng rè nhẹ.",
+     "steps": [
+      "Đặt lưỡi giữa hai răng như /θ/.",
+      "Cho dây thanh rung.",
+      "Đẩy hơi nhẹ, không bật."
+     ]
+    },
+    "examples": [
+     {
+      "word": "this",
+      "ipa": "/ðɪs/",
+      "vi": "cái này",
+      "from": 0,
+      "to": 2
+     },
+     {
+      "word": "mother",
+      "ipa": "/ˈmʌð.ɚ/",
+      "vi": "mẹ",
+      "from": 2,
+      "to": 4
+     },
+     {
+      "word": "there",
+      "ipa": "/ðer/",
+      "vi": "ở đó",
+      "from": 0,
+      "to": 2
+     },
+     {
+      "word": "they",
+      "ipa": "/ðeɪ/",
+      "vi": "họ",
+      "from": 0,
+      "to": 2
+     },
+     {
+      "word": "father",
+      "ipa": "/ˈfɑː.ðɚ/",
+      "vi": "bố",
+      "from": 2,
+      "to": 4
+     },
+     {
+      "word": "with",
+      "ipa": "/wɪð/",
+      "vi": "với",
+      "from": 2,
+      "to": 4
+     },
+     {
+      "word": "breathe",
+      "ipa": "/briːð/",
+      "vi": "thở",
+      "from": 4,
+      "to": 6
+     }
+    ],
+    "spelling": "Viết là th. Gặp nhiều trong các từ chức năng (the, this, that, they, there, with) và giữa hai nguyên âm (mother).",
+    "mistakes": {
+     "errors": [
+      "Đọc thành /d/ hoặc 'đ': they nghe như day.",
+      "Đọc thành /z/: this thành 'zis'."
+     ],
+     "confused": [
+      "d",
+      "z",
+      "θ"
+     ],
+     "why": "Tiếng Việt không có âm này.",
+     "fix": "Lưỡi giữa hai răng, dây thanh rung, hơi thoát ra liên tục.",
+     "tips": [
+      "Luyện: they – day, then – den, breathe – breed.",
+      "So sánh /θ/ (thin) và /ð/ (this): cùng vị trí lưỡi, chỉ khác dây thanh."
+     ]
+    }
    }
   },
   {
@@ -386,6 +2857,90 @@
    "tip": {
     "vi": "Như 'x' tiếng Việt (xa). Âm -s cuối từ rất quan trọng (số nhiều, ngôi thứ ba), đừng bỏ.",
     "en": "Like Vietnamese x. Never drop a final -s: it marks plurals and he/she verbs."
+   },
+   "lesson": {
+    "name": "Phụ âm s",
+    "cls": {
+     "type": "consonant",
+     "place": "alveolar",
+     "manner": "fricative",
+     "voiced": false
+    },
+    "level": 2,
+    "art": {
+     "lips": "Môi hơi kéo sang hai bên.",
+     "tongue": "Đầu lưỡi gần sát lợi sau răng cửa trên (không chạm), tạo rãnh hẹp ở giữa lưỡi.",
+     "jaw": "Hàm gần khép, răng gần nhau.",
+     "voice": "Dây thanh không rung, chỉ có hơi.",
+     "air": "Hơi đi qua rãnh hẹp giữa lưỡi và lợi rồi đập vào răng, tạo tiếng xì mạnh.",
+     "steps": [
+      "Đưa đầu lưỡi gần lợi trên.",
+      "Khép răng gần nhau.",
+      "Thổi hơi tạo tiếng 'xì' rõ."
+     ]
+    },
+    "examples": [
+     {
+      "word": "sun",
+      "ipa": "/sʌn/",
+      "vi": "mặt trời",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "bus",
+      "ipa": "/bʌs/",
+      "vi": "xe buýt",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "city",
+      "ipa": "/ˈsɪt.i/",
+      "vi": "thành phố",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "class",
+      "ipa": "/klæs/",
+      "vi": "lớp học",
+      "from": 3,
+      "to": 5
+     },
+     {
+      "word": "books",
+      "ipa": "/bʊks/",
+      "vi": "những quyển sách",
+      "from": 4,
+      "to": 5
+     },
+     {
+      "word": "nice",
+      "ipa": "/naɪs/",
+      "vi": "đẹp, tốt",
+      "from": 2,
+      "to": 3
+     }
+    ],
+    "spelling": "Viết là s, ss, c trước e/i/y (city, nice). Đuôi -s sau âm vô thanh đọc /s/ (books, cats).",
+    "mistakes": {
+     "errors": [
+      "Bỏ /s/ cuối từ: books thành 'buk'.",
+      "Đọc /s/ thành /ʃ/ hoặc ngược lại (giọng có 's' uốn lưỡi)."
+     ],
+     "confused": [
+      "ʃ",
+      "θ",
+      "z"
+     ],
+     "why": "Tiếng Việt không có phụ âm cuối /s/; một số giọng địa phương lẫn 's' và 'x'.",
+     "fix": "Kết thúc từ bằng tiếng xì rõ ràng; đầu lưỡi ở phía trước, không cong.",
+     "tips": [
+      "Đuôi -s là ngữ pháp (số nhiều, ngôi thứ ba): bỏ đi là sai câu.",
+      "Luyện: see – she, sip – ship."
+     ]
+    }
    }
   },
   {
@@ -400,6 +2955,96 @@
    "tip": {
     "vi": "Giống 'd/gi' giọng Bắc (da, gì): như 's' nhưng cổ họng rung, nghe như tiếng ong 'zzz'.",
     "en": "Like s but voiced: a buzzing 'zzz'."
+   },
+   "lesson": {
+    "name": "Phụ âm z",
+    "cls": {
+     "type": "consonant",
+     "place": "alveolar",
+     "manner": "fricative",
+     "voiced": true
+    },
+    "level": 2,
+    "art": {
+     "lips": "Môi hơi kéo sang hai bên.",
+     "tongue": "Như /s/: đầu lưỡi gần lợi trên, rãnh hẹp ở giữa.",
+     "jaw": "Hàm gần khép.",
+     "voice": "Dây thanh rung. Đặt tay lên cổ họng sẽ thấy rung.",
+     "air": "Hơi qua rãnh hẹp kèm rung dây thanh, nghe như tiếng ong 'zzz'.",
+     "steps": [
+      "Đặt lưỡi như /s/.",
+      "Cho dây thanh rung.",
+      "Giữ tiếng 'zzz' liên tục."
+     ]
+    },
+    "examples": [
+     {
+      "word": "zoo",
+      "ipa": "/zuː/",
+      "vi": "sở thú",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "zero",
+      "ipa": "/ˈzɪr.oʊ/",
+      "vi": "số không",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "is",
+      "ipa": "/ɪz/",
+      "vi": "thì, là",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "dogs",
+      "ipa": "/dɑːɡz/",
+      "vi": "những con chó",
+      "from": 3,
+      "to": 4
+     },
+     {
+      "word": "music",
+      "ipa": "/ˈmjuː.zɪk/",
+      "vi": "âm nhạc",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "rose",
+      "ipa": "/roʊz/",
+      "vi": "hoa hồng",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "easy",
+      "ipa": "/ˈiː.zi/",
+      "vi": "dễ",
+      "from": 2,
+      "to": 3
+     }
+    ],
+    "spelling": "Viết là z, zz, nhưng rất hay là s (is, music, rose). Đuôi -s sau âm hữu thanh đọc /z/ (dogs, plays).",
+    "mistakes": {
+     "errors": [
+      "Đọc thành /s/, nhất là ở cuối từ: rise nghe như rice.",
+      "Đọc thành 'd/gi' tiếng Việt."
+     ],
+     "confused": [
+      "s",
+      "dʒ",
+      "ð"
+     ],
+     "why": "Tiếng Việt không có 'z' ở cuối âm tiết; chữ s khiến người học đọc /s/.",
+     "fix": "Kiểm tra rung ở cổ họng; nguyên âm trước /z/ cũng dài hơn trước /s/.",
+     "tips": [
+      "Luyện: rice – rise, peace – peas, bus – buzz."
+     ]
+    }
    }
   },
   {
@@ -414,6 +3059,96 @@
    "tip": {
     "vi": "Giống 's' uốn lưỡi giọng Nam (sẽ), môi hơi chu ra.",
     "en": "A 'sh' sound with slightly rounded lips."
+   },
+   "lesson": {
+    "name": "Phụ âm sh",
+    "cls": {
+     "type": "consonant",
+     "place": "postalveolar",
+     "manner": "fricative",
+     "voiced": false
+    },
+    "level": 2,
+    "art": {
+     "lips": "Môi tròn và chu ra phía trước.",
+     "tongue": "Thân lưỡi nâng lên gần vùng sau lợi – trước vòm cứng, lùi hơn /s/; rãnh lưỡi rộng hơn.",
+     "jaw": "Hàm gần khép.",
+     "voice": "Dây thanh không rung, chỉ có hơi.",
+     "air": "Hơi đi qua khe rộng hơn /s/, tạo tiếng 'suỵt' trầm hơn.",
+     "steps": [
+      "Chu môi ra phía trước.",
+      "Lùi lưỡi về sau một chút so với /s/.",
+      "Thổi hơi như khi ra hiệu 'suỵt'."
+     ]
+    },
+    "examples": [
+     {
+      "word": "she",
+      "ipa": "/ʃiː/",
+      "vi": "cô ấy",
+      "from": 0,
+      "to": 2
+     },
+     {
+      "word": "fish",
+      "ipa": "/fɪʃ/",
+      "vi": "con cá",
+      "from": 2,
+      "to": 4
+     },
+     {
+      "word": "shop",
+      "ipa": "/ʃɑːp/",
+      "vi": "cửa hàng",
+      "from": 0,
+      "to": 2
+     },
+     {
+      "word": "sugar",
+      "ipa": "/ˈʃʊɡ.ɚ/",
+      "vi": "đường (ăn)",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "station",
+      "ipa": "/ˈsteɪ.ʃən/",
+      "vi": "nhà ga",
+      "from": 3,
+      "to": 5
+     },
+     {
+      "word": "machine",
+      "ipa": "/məˈʃiːn/",
+      "vi": "máy móc",
+      "from": 2,
+      "to": 4
+     },
+     {
+      "word": "ocean",
+      "ipa": "/ˈoʊ.ʃən/",
+      "vi": "đại dương",
+      "from": 1,
+      "to": 2
+     }
+    ],
+    "spelling": "Hay viết là sh, nhưng cũng là ti/ci/si trong đuôi -tion, -cial, -sion (station), ch (machine), s (sugar).",
+    "mistakes": {
+     "errors": [
+      "Đọc thành /s/: she nghe như see.",
+      "Không chu môi nên âm không đủ trầm."
+     ],
+     "confused": [
+      "s",
+      "tʃ",
+      "ʒ"
+     ],
+     "why": "Nhiều giọng Bắc không phân biệt 's' và 'x'.",
+     "fix": "Chu môi và lùi lưỡi; tiếng xì phải trầm hơn /s/.",
+     "tips": [
+      "Luyện: she – see, ship – sip, shell – sell."
+     ]
+    }
    }
   },
   {
@@ -428,6 +3163,90 @@
    "tip": {
     "vi": "Giống ʃ nhưng cổ họng rung. Âm này ít gặp.",
     "en": "Like sh but voiced, as in television. Fairly rare."
+   },
+   "lesson": {
+    "name": "Phụ âm zh",
+    "cls": {
+     "type": "consonant",
+     "place": "postalveolar",
+     "manner": "fricative",
+     "voiced": true
+    },
+    "level": 3,
+    "art": {
+     "lips": "Môi tròn và chu ra như /ʃ/.",
+     "tongue": "Như /ʃ/: lưỡi gần vùng sau lợi.",
+     "jaw": "Hàm gần khép.",
+     "voice": "Dây thanh rung. Đặt tay lên cổ họng sẽ thấy rung.",
+     "air": "Hơi qua khe như /ʃ/ kèm rung dây thanh.",
+     "steps": [
+      "Đặt môi và lưỡi như /ʃ/.",
+      "Cho dây thanh rung.",
+      "Giữ âm liên tục, không bật như /dʒ/."
+     ]
+    },
+    "examples": [
+     {
+      "word": "television",
+      "ipa": "/ˈtel.ə.vɪʒ.ən/",
+      "vi": "ti vi",
+      "from": 6,
+      "to": 7
+     },
+     {
+      "word": "vision",
+      "ipa": "/ˈvɪʒ.ən/",
+      "vi": "thị lực, tầm nhìn",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "measure",
+      "ipa": "/ˈmeʒ.ɚ/",
+      "vi": "đo lường",
+      "from": 3,
+      "to": 4
+     },
+     {
+      "word": "pleasure",
+      "ipa": "/ˈpleʒ.ɚ/",
+      "vi": "niềm vui",
+      "from": 4,
+      "to": 5
+     },
+     {
+      "word": "decision",
+      "ipa": "/dɪˈsɪʒ.ən/",
+      "vi": "quyết định",
+      "from": 4,
+      "to": 5
+     },
+     {
+      "word": "garage",
+      "ipa": "/ɡəˈrɑːʒ/",
+      "vi": "nhà để xe",
+      "from": 4,
+      "to": 5
+     }
+    ],
+    "spelling": "Hiếm gặp; thường là s trong -sion, -sure, -sual (television, measure, usual), đôi khi g trong từ mượn tiếng Pháp (garage).",
+    "mistakes": {
+     "errors": [
+      "Đọc thành /z/ hoặc 'gi' tiếng Việt.",
+      "Đọc thành /dʒ/ có tiếng bật."
+     ],
+     "confused": [
+      "ʃ",
+      "dʒ",
+      "z"
+     ],
+     "why": "Tiếng Việt không có âm này và nó xuất hiện ít trong tiếng Anh.",
+     "fix": "Đặt miệng như /ʃ/ rồi thêm rung dây thanh; âm kéo dài liên tục được.",
+     "tips": [
+      "Luyện: pressure /ʃ/ – pleasure /ʒ/.",
+      "Khác /dʒ/: /ʒ/ không có giai đoạn chặn hơi."
+     ]
+    }
    }
   },
   {
@@ -442,6 +3261,85 @@
    "tip": {
     "vi": "Như 'h' tiếng Việt, chỉ là một luồng hơi nhẹ.",
     "en": "Just a breath of air, like Vietnamese h."
+   },
+   "lesson": {
+    "name": "Phụ âm h",
+    "cls": {
+     "type": "consonant",
+     "place": "glottal",
+     "manner": "fricative",
+     "voiced": false
+    },
+    "level": 1,
+    "art": {
+     "lips": "Môi ở vị trí của nguyên âm theo sau.",
+     "tongue": "Lưỡi ở vị trí của nguyên âm theo sau.",
+     "jaw": "Theo nguyên âm theo sau.",
+     "voice": "Dây thanh không rung, chỉ có hơi.",
+     "air": "Hơi đi qua khe thanh môn mở, tạo một tiếng thở nhẹ.",
+     "steps": [
+      "Chuẩn bị miệng cho nguyên âm phía sau.",
+      "Thở ra một hơi nhẹ.",
+      "Rồi phát âm nguyên âm."
+     ]
+    },
+    "examples": [
+     {
+      "word": "hello",
+      "ipa": "/heˈloʊ/",
+      "vi": "xin chào",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "home",
+      "ipa": "/hoʊm/",
+      "vi": "nhà",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "happy",
+      "ipa": "/ˈhæp.i/",
+      "vi": "vui vẻ",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "house",
+      "ipa": "/haʊs/",
+      "vi": "ngôi nhà",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "who",
+      "ipa": "/huː/",
+      "vi": "ai",
+      "from": 0,
+      "to": 2
+     },
+     {
+      "word": "hat",
+      "ipa": "/hæt/",
+      "vi": "cái mũ",
+      "from": 0,
+      "to": 1
+     }
+    ],
+    "spelling": "Viết là h hoặc wh (who). Chữ h câm trong hour, honest, và sau nhiều phụ âm (what, ghost).",
+    "mistakes": {
+     "errors": [
+      "Đọc h trong hour, honest.",
+      "Phát âm quá mạnh, khàn như 'kh'."
+     ],
+     "confused": [],
+     "why": "Người học đọc mọi chữ h theo chữ viết.",
+     "fix": "/h/ chỉ là hơi thở nhẹ, không có tiếng cọ xát trong miệng.",
+     "tips": [
+      "Nhớ các từ có h câm: hour, honest, honor."
+     ]
+    }
    }
   },
   {
@@ -456,6 +3354,96 @@
    "tip": {
     "vi": "Gần 'ch' tiếng Việt nhưng môi chu ra và bật hơi mạnh hơn. Cuối từ (watch) vẫn phải phát âm.",
     "en": "Like 'ch' with rounded lips and a strong release, also at the end (watch)."
+   },
+   "lesson": {
+    "name": "Phụ âm ch",
+    "cls": {
+     "type": "consonant",
+     "place": "postalveolar",
+     "manner": "affricate",
+     "voiced": false
+    },
+    "level": 2,
+    "art": {
+     "lips": "Môi tròn và chu ra.",
+     "tongue": "Đầu và thân lưỡi chạm vùng sau lợi trên để chặn hơi, rồi hạ xuống từ từ thành /ʃ/.",
+     "jaw": "Hàm gần khép.",
+     "voice": "Dây thanh không rung, chỉ có hơi.",
+     "air": "Hơi bị chặn hoàn toàn, rồi thoát ra qua khe hẹp: một tiếng bật nối liền tiếng xì /ʃ/.",
+     "steps": [
+      "Chu môi, đặt lưỡi sau lợi trên như /t/ lùi về sau.",
+      "Tạo áp lực hơi.",
+      "Hạ lưỡi để hơi thoát ra thành /ʃ/."
+     ]
+    },
+    "examples": [
+     {
+      "word": "chair",
+      "ipa": "/tʃer/",
+      "vi": "cái ghế",
+      "from": 0,
+      "to": 2
+     },
+     {
+      "word": "teacher",
+      "ipa": "/ˈtiː.tʃɚ/",
+      "vi": "giáo viên",
+      "from": 3,
+      "to": 5
+     },
+     {
+      "word": "watch",
+      "ipa": "/wɑːtʃ/",
+      "vi": "xem, đồng hồ",
+      "from": 2,
+      "to": 5
+     },
+     {
+      "word": "kitchen",
+      "ipa": "/ˈkɪtʃ.ən/",
+      "vi": "nhà bếp",
+      "from": 2,
+      "to": 5
+     },
+     {
+      "word": "lunch",
+      "ipa": "/lʌntʃ/",
+      "vi": "bữa trưa",
+      "from": 3,
+      "to": 5
+     },
+     {
+      "word": "picture",
+      "ipa": "/ˈpɪk.tʃɚ/",
+      "vi": "bức tranh",
+      "from": 3,
+      "to": 4
+     },
+     {
+      "word": "cheese",
+      "ipa": "/tʃiːz/",
+      "vi": "phô mai",
+      "from": 0,
+      "to": 2
+     }
+    ],
+    "spelling": "Viết là ch, tch, đôi khi t trước u (picture, future).",
+    "mistakes": {
+     "errors": [
+      "Đọc như 'ch' tiếng Việt: lưỡi đặt sai vị trí, không chu môi và không có phần /ʃ/.",
+      "Bỏ âm cuối: watch thành 'woa'."
+     ],
+     "confused": [
+      "ʃ",
+      "dʒ",
+      "t"
+     ],
+     "why": "'ch' tiếng Việt là âm khác (lưỡi chạm vòm cứng, không bật xì) và không xuất hiện kiểu này ở cuối âm tiết.",
+     "fix": "Nghĩ /tʃ/ = /t/ + /ʃ/ nối liền: chu môi, bật rồi xì.",
+     "tips": [
+      "Luyện: watch – wash, chip – ship, cheap – jeep."
+     ]
+    }
    }
   },
   {
@@ -470,6 +3458,96 @@
    "tip": {
     "vi": "Giống tʃ nhưng cổ họng rung, môi chu ra.",
     "en": "Like ch but voiced, as in juice."
+   },
+   "lesson": {
+    "name": "Phụ âm j",
+    "cls": {
+     "type": "consonant",
+     "place": "postalveolar",
+     "manner": "affricate",
+     "voiced": true
+    },
+    "level": 3,
+    "art": {
+     "lips": "Môi tròn và chu ra.",
+     "tongue": "Như /tʃ/: lưỡi chạm vùng sau lợi rồi hạ xuống thành /ʒ/.",
+     "jaw": "Hàm gần khép.",
+     "voice": "Dây thanh rung. Đặt tay lên cổ họng sẽ thấy rung.",
+     "air": "Hơi bị chặn rồi thoát qua khe hẹp, kèm rung dây thanh.",
+     "steps": [
+      "Đặt môi và lưỡi như /tʃ/.",
+      "Cho dây thanh rung.",
+      "Nhả lưỡi để hơi thoát ra thành /ʒ/."
+     ]
+    },
+    "examples": [
+     {
+      "word": "juice",
+      "ipa": "/dʒuːs/",
+      "vi": "nước ép",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "job",
+      "ipa": "/dʒɑːb/",
+      "vi": "công việc",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "orange",
+      "ipa": "/ˈɔːr.ɪndʒ/",
+      "vi": "quả cam",
+      "from": 4,
+      "to": 6
+     },
+     {
+      "word": "page",
+      "ipa": "/peɪdʒ/",
+      "vi": "trang",
+      "from": 2,
+      "to": 4
+     },
+     {
+      "word": "bridge",
+      "ipa": "/brɪdʒ/",
+      "vi": "cây cầu",
+      "from": 3,
+      "to": 6
+     },
+     {
+      "word": "giraffe",
+      "ipa": "/dʒəˈræf/",
+      "vi": "hươu cao cổ",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "large",
+      "ipa": "/lɑːrdʒ/",
+      "vi": "lớn",
+      "from": 3,
+      "to": 5
+     }
+    ],
+    "spelling": "Viết là j, g trước e/i/y (page, giraffe), dge (bridge).",
+    "mistakes": {
+     "errors": [
+      "Đọc thành 'gi' hoặc 'd' tiếng Việt: job thành 'gióp'.",
+      "Bỏ âm cuối: orange thành 'o-ren'."
+     ],
+     "confused": [
+      "tʃ",
+      "ʒ",
+      "z"
+     ],
+     "why": "Tiếng Việt không có âm tắc – xát hữu thanh này.",
+     "fix": "Chu môi và tạo tiếng bật rồi rè, dây thanh rung.",
+     "tips": [
+      "Luyện: cheap – jeep, rich – ridge, choke – joke."
+     ]
+    }
    }
   },
   {
@@ -484,6 +3562,86 @@
    "tip": {
     "vi": "Như 'm'. Cuối từ (home) nhớ ngậm môi lại.",
     "en": "Like m; close your lips at the end of home."
+   },
+   "lesson": {
+    "name": "Phụ âm m",
+    "cls": {
+     "type": "consonant",
+     "place": "bilabial",
+     "manner": "nasal",
+     "voiced": true
+    },
+    "level": 1,
+    "art": {
+     "lips": "Hai môi khép lại.",
+     "tongue": "Lưỡi ở vị trí nghỉ.",
+     "jaw": "Hàm khép nhẹ.",
+     "voice": "Dây thanh rung. Đặt tay lên cổ họng sẽ thấy rung.",
+     "air": "Miệng bị chặn ở môi; vòm mềm hạ xuống để hơi đi ra qua mũi.",
+     "steps": [
+      "Khép hai môi.",
+      "Cho dây thanh rung.",
+      "Để hơi đi qua mũi (bịt mũi sẽ không nói được)."
+     ]
+    },
+    "examples": [
+     {
+      "word": "milk",
+      "ipa": "/mɪlk/",
+      "vi": "sữa",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "mother",
+      "ipa": "/ˈmʌð.ɚ/",
+      "vi": "mẹ",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "home",
+      "ipa": "/hoʊm/",
+      "vi": "nhà",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "summer",
+      "ipa": "/ˈsʌm.ɚ/",
+      "vi": "mùa hè",
+      "from": 2,
+      "to": 4
+     },
+     {
+      "word": "time",
+      "ipa": "/taɪm/",
+      "vi": "thời gian",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "climb",
+      "ipa": "/klaɪm/",
+      "vi": "leo, trèo",
+      "from": 3,
+      "to": 4
+     }
+    ],
+    "spelling": "Viết là m, mm; mb ở cuối từ chỉ đọc /m/ (climb).",
+    "mistakes": {
+     "errors": [
+      "Mở môi quá sớm ở cuối từ."
+     ],
+     "confused": [
+      "n"
+     ],
+     "why": "Âm có trong tiếng Việt nên ít lỗi.",
+     "fix": "Ở cuối từ, giữ môi khép đến hết âm.",
+     "tips": [
+      "Luyện: home, time, some."
+     ]
+    }
    }
   },
   {
@@ -498,6 +3656,88 @@
    "tip": {
     "vi": "Như 'n'. Cuối từ đầu lưỡi chạm phần lợi sau răng trên.",
     "en": "Like n; tongue tip touches the ridge behind the top teeth."
+   },
+   "lesson": {
+    "name": "Phụ âm n",
+    "cls": {
+     "type": "consonant",
+     "place": "alveolar",
+     "manner": "nasal",
+     "voiced": true
+    },
+    "level": 1,
+    "art": {
+     "lips": "Môi thả lỏng.",
+     "tongue": "Đầu lưỡi chạm lợi sau răng cửa trên, hai bên lưỡi chặn kín.",
+     "jaw": "Hàm hơi mở.",
+     "voice": "Dây thanh rung. Đặt tay lên cổ họng sẽ thấy rung.",
+     "air": "Miệng bị chặn bởi lưỡi; hơi đi ra qua mũi.",
+     "steps": [
+      "Đặt đầu lưỡi lên lợi trên.",
+      "Cho dây thanh rung.",
+      "Để hơi đi qua mũi."
+     ]
+    },
+    "examples": [
+     {
+      "word": "no",
+      "ipa": "/noʊ/",
+      "vi": "không",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "nine",
+      "ipa": "/naɪn/",
+      "vi": "số chín",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "ten",
+      "ipa": "/ten/",
+      "vi": "số mười",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "dinner",
+      "ipa": "/ˈdɪn.ɚ/",
+      "vi": "bữa tối",
+      "from": 2,
+      "to": 4
+     },
+     {
+      "word": "know",
+      "ipa": "/noʊ/",
+      "vi": "biết",
+      "from": 0,
+      "to": 2
+     },
+     {
+      "word": "sun",
+      "ipa": "/sʌn/",
+      "vi": "mặt trời",
+      "from": 2,
+      "to": 3
+     }
+    ],
+    "spelling": "Viết là n, nn, kn (know). Trước k, g chữ n thường đọc /ŋ/ (think, finger).",
+    "mistakes": {
+     "errors": [
+      "Lẫn /n/ cuối với /ŋ/: thin thành thing.",
+      "Lẫn n và l ở đầu từ (một số giọng địa phương)."
+     ],
+     "confused": [
+      "ŋ",
+      "l"
+     ],
+     "why": "Một số giọng tiếng Việt lẫn n/l, và 'n'/'ng' cuối âm tiết.",
+     "fix": "Đầu lưỡi phải chạm lợi trên khi kết thúc /n/; với /ŋ/ đầu lưỡi nằm dưới.",
+     "tips": [
+      "Luyện: thin – thing, sin – sing, win – wing."
+     ]
+    }
    }
   },
   {
@@ -512,6 +3752,94 @@
    "tip": {
     "vi": "Như 'ng' tiếng Việt (ngủ). Không thêm âm 'g' phía sau.",
     "en": "Like Vietnamese ng; don't add a g after it."
+   },
+   "lesson": {
+    "name": "Phụ âm ng",
+    "cls": {
+     "type": "consonant",
+     "place": "velar",
+     "manner": "nasal",
+     "voiced": true
+    },
+    "level": 1,
+    "art": {
+     "lips": "Môi thả lỏng.",
+     "tongue": "Phần sau lưỡi chạm vòm mềm; đầu lưỡi nằm thấp sau răng dưới.",
+     "jaw": "Hàm hơi mở.",
+     "voice": "Dây thanh rung. Đặt tay lên cổ họng sẽ thấy rung.",
+     "air": "Miệng bị chặn ở vòm mềm; hơi đi ra qua mũi.",
+     "steps": [
+      "Nâng cuống lưỡi chạm vòm mềm như /k/.",
+      "Cho dây thanh rung.",
+      "Để hơi đi qua mũi."
+     ]
+    },
+    "examples": [
+     {
+      "word": "sing",
+      "ipa": "/sɪŋ/",
+      "vi": "hát",
+      "from": 2,
+      "to": 4
+     },
+     {
+      "word": "morning",
+      "ipa": "/ˈmɔːr.nɪŋ/",
+      "vi": "buổi sáng",
+      "from": 5,
+      "to": 7
+     },
+     {
+      "word": "young",
+      "ipa": "/jʌŋ/",
+      "vi": "trẻ",
+      "from": 3,
+      "to": 5
+     },
+     {
+      "word": "long",
+      "ipa": "/lɑːŋ/",
+      "vi": "dài",
+      "from": 2,
+      "to": 4
+     },
+     {
+      "word": "think",
+      "ipa": "/θɪŋk/",
+      "vi": "nghĩ",
+      "from": 3,
+      "to": 4
+     },
+     {
+      "word": "bank",
+      "ipa": "/bæŋk/",
+      "vi": "ngân hàng",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "finger",
+      "ipa": "/ˈfɪŋ.ɡɚ/",
+      "vi": "ngón tay",
+      "from": 2,
+      "to": 3
+     }
+    ],
+    "spelling": "Viết là ng, hoặc n trước k/g (think, finger). Lưu ý: singer /ˈsɪŋ.ɚ/ không có /ɡ/, nhưng finger /ˈfɪŋ.ɡɚ/ thì có.",
+    "mistakes": {
+     "errors": [
+      "Thêm /k/ hoặc /ɡ/ sau ng: sing thành 'sinh-g'.",
+      "Đọc thành /n/: thing nghe như thin."
+     ],
+     "confused": [
+      "n"
+     ],
+     "why": "Âm có trong tiếng Việt ('ng'), nhưng tiếng Việt không cho /ŋ/ đứng giữa từ trước nguyên âm như singer.",
+     "fix": "Kết thúc bằng cuống lưỡi chạm vòm mềm, không bật ra.",
+     "tips": [
+      "Đuôi -ing luôn là /ɪŋ/, không phải /ɪn/ trong lối nói chuẩn."
+     ]
+    }
    }
   },
   {
@@ -526,6 +3854,96 @@
    "tip": {
     "vi": "Đầu từ như 'l'. Cuối từ (school, milk) là 'l tối': lưỡi cong về sau, nghe gần như 'âu'. Không được bỏ.",
     "en": "At the end of a word (school, milk) it is a 'dark l' with the tongue pulled back. Don't drop it."
+   },
+   "lesson": {
+    "name": "Phụ âm l",
+    "cls": {
+     "type": "consonant",
+     "place": "alveolar",
+     "manner": "lateral",
+     "voiced": true
+    },
+    "level": 2,
+    "art": {
+     "lips": "Môi thả lỏng.",
+     "tongue": "Đầu lưỡi chạm lợi sau răng cửa trên; hai bên lưỡi hạ xuống.",
+     "jaw": "Hàm hơi mở.",
+     "voice": "Dây thanh rung. Đặt tay lên cổ họng sẽ thấy rung.",
+     "air": "Hơi đi ra qua hai bên lưỡi.",
+     "steps": [
+      "Đặt đầu lưỡi lên lợi trên.",
+      "Hạ hai bên lưỡi để hơi thoát ra hai bên.",
+      "Cho dây thanh rung."
+     ]
+    },
+    "examples": [
+     {
+      "word": "like",
+      "ipa": "/laɪk/",
+      "vi": "thích",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "love",
+      "ipa": "/lʌv/",
+      "vi": "yêu",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "milk",
+      "ipa": "/mɪlk/",
+      "vi": "sữa",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "school",
+      "ipa": "/skuːl/",
+      "vi": "trường học",
+      "from": 5,
+      "to": 6
+     },
+     {
+      "word": "yellow",
+      "ipa": "/ˈjel.oʊ/",
+      "vi": "màu vàng",
+      "from": 2,
+      "to": 4
+     },
+     {
+      "word": "apple",
+      "ipa": "/ˈæp.əl/",
+      "vi": "quả táo",
+      "from": 3,
+      "to": 4
+     },
+     {
+      "word": "light",
+      "ipa": "/laɪt/",
+      "vi": "ánh sáng",
+      "from": 0,
+      "to": 1
+     }
+    ],
+    "spelling": "Viết là l hoặc ll. Câm trong một số từ: walk, talk, could, half.",
+    "mistakes": {
+     "errors": [
+      "Bỏ /l/ cuối từ: school thành 'sku', milk thành 'mích'.",
+      "Đọc /l/ cuối thành 'n' hoặc 'u'."
+     ],
+     "confused": [
+      "r",
+      "n"
+     ],
+     "why": "Tiếng Việt không có 'l' ở cuối âm tiết.",
+     "fix": "Ở cuối từ, nâng đầu lưỡi chạm lợi trên và giữ một chút.",
+     "tips": [
+      "Luyện: light – right, collect – correct."
+     ]
+    },
+    "note": "Biến thể: ở cuối từ hoặc trước phụ âm (milk, school), /l/ là 'l tối': phần sau lưỡi nâng về vòm mềm nên nghe trầm, hơi giống 'âu'. Ở đầu từ là 'l sáng'. Cả hai đều là cùng âm vị /l/."
    }
   },
   {
@@ -540,6 +3958,96 @@
    "tip": {
     "vi": "Không rung lưỡi như 'r' tiếng Việt: cong đầu lưỡi lên và lùi về sau, không chạm vòm miệng, môi hơi tròn.",
     "en": "Curl the tongue tip up and back without touching anything; lips slightly rounded. No trill."
+   },
+   "lesson": {
+    "name": "Phụ âm r",
+    "cls": {
+     "type": "consonant",
+     "place": "postalveolar",
+     "manner": "approximant",
+     "voiced": true
+    },
+    "level": 3,
+    "art": {
+     "lips": "Môi hơi tròn và chu ra.",
+     "tongue": "Đầu lưỡi cong lên và lùi về sau (hoặc thân lưỡi dồn cao), KHÔNG chạm vòm miệng. Hai bên lưỡi tì vào răng hàm trên.",
+     "jaw": "Hàm hơi mở.",
+     "voice": "Dây thanh rung. Đặt tay lên cổ họng sẽ thấy rung.",
+     "air": "Hơi đi qua khe rộng giữa lưỡi và vòm miệng, không có tiếng cọ xát hay rung.",
+     "steps": [
+      "Hơi chu môi.",
+      "Cong đầu lưỡi lên và kéo lùi, không để chạm vào đâu.",
+      "Cho dây thanh rung và chuyển sang nguyên âm."
+     ]
+    },
+    "examples": [
+     {
+      "word": "red",
+      "ipa": "/red/",
+      "vi": "màu đỏ",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "right",
+      "ipa": "/raɪt/",
+      "vi": "đúng, bên phải",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "car",
+      "ipa": "/kɑːr/",
+      "vi": "xe hơi",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "very",
+      "ipa": "/ˈver.i/",
+      "vi": "rất",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "word": "write",
+      "ipa": "/raɪt/",
+      "vi": "viết",
+      "from": 0,
+      "to": 2
+     },
+     {
+      "word": "green",
+      "ipa": "/ɡriːn/",
+      "vi": "màu xanh lá",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "sorry",
+      "ipa": "/ˈsɑːr.i/",
+      "vi": "xin lỗi",
+      "from": 2,
+      "to": 4
+     }
+    ],
+    "spelling": "Viết là r, rr, wr (write). Giọng Mỹ đọc r ở mọi vị trí, kể cả cuối từ (car); giọng Anh bỏ r trước phụ âm và cuối từ.",
+    "mistakes": {
+     "errors": [
+      "Rung lưỡi như 'r' tiếng Việt.",
+      "Đọc thành 'z' hoặc 'gi' (giọng Bắc).",
+      "Lẫn với /l/."
+     ],
+     "confused": [
+      "l",
+      "w"
+     ],
+     "why": "'r' tiếng Việt là âm rung hoặc xát, khác hẳn /r/ tiếng Anh.",
+     "fix": "Lưỡi không được chạm vòm miệng; giữ khoảng hở và chu môi nhẹ.",
+     "tips": [
+      "Luyện: right – light, rain – lane, grass – glass."
+     ]
+    }
    }
   },
   {
@@ -554,6 +4062,94 @@
    "tip": {
     "vi": "Giống 'd' giọng Nam hoặc 'y' trong 'yêu'.",
     "en": "Like y in yes."
+   },
+   "lesson": {
+    "name": "Phụ âm y",
+    "cls": {
+     "type": "consonant",
+     "place": "palatal",
+     "manner": "approximant",
+     "voiced": true
+    },
+    "level": 1,
+    "art": {
+     "lips": "Môi hơi kéo sang hai bên.",
+     "tongue": "Mặt lưỡi nâng cao về vòm cứng như khi nói /iː/, rồi trượt nhanh sang nguyên âm sau.",
+     "jaw": "Hàm gần khép.",
+     "voice": "Dây thanh rung. Đặt tay lên cổ họng sẽ thấy rung.",
+     "air": "Hơi đi qua khe rộng giữa lưỡi và vòm cứng, không cọ xát.",
+     "steps": [
+      "Đặt lưỡi như /iː/.",
+      "Cho dây thanh rung.",
+      "Trượt nhanh sang nguyên âm phía sau."
+     ]
+    },
+    "examples": [
+     {
+      "word": "yes",
+      "ipa": "/jes/",
+      "vi": "vâng, có",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "you",
+      "ipa": "/juː/",
+      "vi": "bạn",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "young",
+      "ipa": "/jʌŋ/",
+      "vi": "trẻ",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "yellow",
+      "ipa": "/ˈjel.oʊ/",
+      "vi": "màu vàng",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "music",
+      "ipa": "/ˈmjuː.zɪk/",
+      "vi": "âm nhạc",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "year",
+      "ipa": "/jɪr/",
+      "vi": "năm",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "computer",
+      "ipa": "/kəmˈpjuː.tɚ/",
+      "vi": "máy tính",
+      "from": 4,
+      "to": 5
+     }
+    ],
+    "spelling": "Viết là y ở đầu từ. Chữ u thường đọc /juː/ (music, computer): /j/ ẩn trong chữ u.",
+    "mistakes": {
+     "errors": [
+      "Bỏ /j/ ẩn trong chữ u: music thành 'mu-zik'.",
+      "Đọc thành 'd' giọng Nam hoặc 'gi'."
+     ],
+     "confused": [
+      "dʒ"
+     ],
+     "why": "/j/ trong chữ u không được viết ra.",
+     "fix": "Khi gặp chữ u đọc 'iu', luôn có /j/.",
+     "tips": [
+      "Luyện: year – ear, yes – jet."
+     ]
+    }
    }
   },
   {
@@ -568,6 +4164,94 @@
    "tip": {
     "vi": "Giống 'qu/oa' tiếng Việt: môi tròn chu ra rồi mở nhanh.",
     "en": "Round your lips, then open them quickly, as in we."
+   },
+   "lesson": {
+    "name": "Phụ âm w",
+    "cls": {
+     "type": "consonant",
+     "place": "labial-velar",
+     "manner": "approximant",
+     "voiced": true
+    },
+    "level": 1,
+    "art": {
+     "lips": "Môi tròn và chu ra mạnh, rồi mở nhanh.",
+     "tongue": "Phần sau lưỡi nâng về vòm mềm như /uː/.",
+     "jaw": "Hàm gần khép.",
+     "voice": "Dây thanh rung. Đặt tay lên cổ họng sẽ thấy rung.",
+     "air": "Hơi đi qua môi tròn, không cọ xát.",
+     "steps": [
+      "Chu môi tròn như /uː/.",
+      "Cho dây thanh rung.",
+      "Mở môi nhanh sang nguyên âm sau."
+     ]
+    },
+    "examples": [
+     {
+      "word": "water",
+      "ipa": "/ˈwɑː.tɚ/",
+      "vi": "nước",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "we",
+      "ipa": "/wiː/",
+      "vi": "chúng tôi",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "one",
+      "ipa": "/wʌn/",
+      "vi": "số một",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "window",
+      "ipa": "/ˈwɪn.doʊ/",
+      "vi": "cửa sổ",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "word": "queen",
+      "ipa": "/kwiːn/",
+      "vi": "nữ hoàng",
+      "from": 1,
+      "to": 2
+     },
+     {
+      "word": "what",
+      "ipa": "/wɑːt/",
+      "vi": "cái gì",
+      "from": 0,
+      "to": 2
+     },
+     {
+      "word": "sweet",
+      "ipa": "/swiːt/",
+      "vi": "ngọt",
+      "from": 1,
+      "to": 2
+     }
+    ],
+    "spelling": "Viết là w, wh (what), u sau q (queen). Đặc biệt: one, once bắt đầu bằng /w/.",
+    "mistakes": {
+     "errors": [
+      "Đọc thành /v/: west nghe như vest.",
+      "Không chu môi đủ."
+     ],
+     "confused": [
+      "v"
+     ],
+     "why": "Tiếng Việt có 'qu/oa' gần giống nhưng người học hay lẫn với 'v' khi thấy chữ w.",
+     "fix": "Môi phải tròn, răng không chạm môi (khác /v/).",
+     "tips": [
+      "Luyện: wet – vet, west – vest, wine – vine."
+     ]
+    }
    }
   }
  ],
@@ -587,6 +4271,34 @@
    "contrast": "/ɪ/ – /iː/"
   },
   {
+   "a": "fit",
+   "b": "feet",
+   "ipaA": "/fɪt/",
+   "ipaB": "/fiːt/",
+   "contrast": "/ɪ/ – /iː/"
+  },
+  {
+   "a": "fill",
+   "b": "feel",
+   "ipaA": "/fɪl/",
+   "ipaB": "/fiːl/",
+   "contrast": "/ɪ/ – /iː/"
+  },
+  {
+   "a": "hit",
+   "b": "heat",
+   "ipaA": "/hɪt/",
+   "ipaB": "/hiːt/",
+   "contrast": "/ɪ/ – /iː/"
+  },
+  {
+   "a": "bin",
+   "b": "bean",
+   "ipaA": "/bɪn/",
+   "ipaB": "/biːn/",
+   "contrast": "/ɪ/ – /iː/"
+  },
+  {
    "a": "full",
    "b": "fool",
    "ipaA": "/fʊl/",
@@ -594,10 +4306,66 @@
    "contrast": "/ʊ/ – /uː/"
   },
   {
+   "a": "pull",
+   "b": "pool",
+   "ipaA": "/pʊl/",
+   "ipaB": "/puːl/",
+   "contrast": "/ʊ/ – /uː/"
+  },
+  {
+   "a": "soot",
+   "b": "suit",
+   "ipaA": "/sʊt/",
+   "ipaB": "/suːt/",
+   "contrast": "/ʊ/ – /uː/"
+  },
+  {
+   "a": "hood",
+   "b": "who'd",
+   "ipaA": "/hʊd/",
+   "ipaB": "/huːd/",
+   "contrast": "/ʊ/ – /uː/"
+  },
+  {
    "a": "bad",
    "b": "bed",
    "ipaA": "/bæd/",
    "ipaB": "/bed/",
+   "contrast": "/æ/ – /e/"
+  },
+  {
+   "a": "man",
+   "b": "men",
+   "ipaA": "/mæn/",
+   "ipaB": "/men/",
+   "contrast": "/æ/ – /e/"
+  },
+  {
+   "a": "sat",
+   "b": "set",
+   "ipaA": "/sæt/",
+   "ipaB": "/set/",
+   "contrast": "/æ/ – /e/"
+  },
+  {
+   "a": "pan",
+   "b": "pen",
+   "ipaA": "/pæn/",
+   "ipaB": "/pen/",
+   "contrast": "/æ/ – /e/"
+  },
+  {
+   "a": "had",
+   "b": "head",
+   "ipaA": "/hæd/",
+   "ipaB": "/hed/",
+   "contrast": "/æ/ – /e/"
+  },
+  {
+   "a": "flash",
+   "b": "flesh",
+   "ipaA": "/flæʃ/",
+   "ipaB": "/fleʃ/",
    "contrast": "/æ/ – /e/"
   },
   {
@@ -609,16 +4377,142 @@
   },
   {
    "a": "hat",
-   "b": "hot",
+   "b": "hut",
    "ipaA": "/hæt/",
+   "ipaB": "/hʌt/",
+   "contrast": "/æ/ – /ʌ/"
+  },
+  {
+   "a": "bag",
+   "b": "bug",
+   "ipaA": "/bæɡ/",
+   "ipaB": "/bʌɡ/",
+   "contrast": "/æ/ – /ʌ/"
+  },
+  {
+   "a": "cap",
+   "b": "cup",
+   "ipaA": "/kæp/",
+   "ipaB": "/kʌp/",
+   "contrast": "/æ/ – /ʌ/"
+  },
+  {
+   "a": "ran",
+   "b": "run",
+   "ipaA": "/ræn/",
+   "ipaB": "/rʌn/",
+   "contrast": "/æ/ – /ʌ/"
+  },
+  {
+   "a": "match",
+   "b": "much",
+   "ipaA": "/mætʃ/",
+   "ipaB": "/mʌtʃ/",
+   "contrast": "/æ/ – /ʌ/"
+  },
+  {
+   "a": "cut",
+   "b": "cot",
+   "ipaA": "/kʌt/",
+   "ipaB": "/kɑːt/",
+   "contrast": "/ʌ/ – /ɑː/"
+  },
+  {
+   "a": "luck",
+   "b": "lock",
+   "ipaA": "/lʌk/",
+   "ipaB": "/lɑːk/",
+   "contrast": "/ʌ/ – /ɑː/"
+  },
+  {
+   "a": "duck",
+   "b": "dock",
+   "ipaA": "/dʌk/",
+   "ipaB": "/dɑːk/",
+   "contrast": "/ʌ/ – /ɑː/"
+  },
+  {
+   "a": "hut",
+   "b": "hot",
+   "ipaA": "/hʌt/",
    "ipaB": "/hɑːt/",
-   "contrast": "/æ/ – /ɑː/"
+   "contrast": "/ʌ/ – /ɑː/"
+  },
+  {
+   "a": "cup",
+   "b": "cop",
+   "ipaA": "/kʌp/",
+   "ipaB": "/kɑːp/",
+   "contrast": "/ʌ/ – /ɑː/"
+  },
+  {
+   "a": "nut",
+   "b": "not",
+   "ipaA": "/nʌt/",
+   "ipaB": "/nɑːt/",
+   "contrast": "/ʌ/ – /ɑː/"
+  },
+  {
+   "a": "wet",
+   "b": "wait",
+   "ipaA": "/wet/",
+   "ipaB": "/weɪt/",
+   "contrast": "/e/ – /eɪ/"
+  },
+  {
+   "a": "pen",
+   "b": "pain",
+   "ipaA": "/pen/",
+   "ipaB": "/peɪn/",
+   "contrast": "/e/ – /eɪ/"
+  },
+  {
+   "a": "get",
+   "b": "gate",
+   "ipaA": "/ɡet/",
+   "ipaB": "/ɡeɪt/",
+   "contrast": "/e/ – /eɪ/"
+  },
+  {
+   "a": "men",
+   "b": "main",
+   "ipaA": "/men/",
+   "ipaB": "/meɪn/",
+   "contrast": "/e/ – /eɪ/"
+  },
+  {
+   "a": "sell",
+   "b": "sale",
+   "ipaA": "/sel/",
+   "ipaB": "/seɪl/",
+   "contrast": "/e/ – /eɪ/"
   },
   {
    "a": "no",
    "b": "now",
    "ipaA": "/noʊ/",
    "ipaB": "/naʊ/",
+   "contrast": "/oʊ/ – /aʊ/"
+  },
+  {
+   "a": "tone",
+   "b": "town",
+   "ipaA": "/toʊn/",
+   "ipaB": "/taʊn/",
+   "contrast": "/oʊ/ – /aʊ/"
+  },
+  {
+   "a": "load",
+   "b": "loud",
+   "ipaA": "/loʊd/",
+   "ipaB": "/laʊd/",
+   "contrast": "/oʊ/ – /aʊ/"
+  },
+  {
+   "a": "boat",
+   "b": "bout",
+   "ipaA": "/boʊt/",
+   "ipaB": "/baʊt/",
    "contrast": "/oʊ/ – /aʊ/"
   },
   {
@@ -629,10 +4523,66 @@
    "contrast": "/θ/ – /s/"
   },
   {
+   "a": "thing",
+   "b": "sing",
+   "ipaA": "/θɪŋ/",
+   "ipaB": "/sɪŋ/",
+   "contrast": "/θ/ – /s/"
+  },
+  {
+   "a": "mouth",
+   "b": "mouse",
+   "ipaA": "/maʊθ/",
+   "ipaB": "/maʊs/",
+   "contrast": "/θ/ – /s/"
+  },
+  {
+   "a": "path",
+   "b": "pass",
+   "ipaA": "/pæθ/",
+   "ipaB": "/pæs/",
+   "contrast": "/θ/ – /s/"
+  },
+  {
+   "a": "thick",
+   "b": "sick",
+   "ipaA": "/θɪk/",
+   "ipaB": "/sɪk/",
+   "contrast": "/θ/ – /s/"
+  },
+  {
    "a": "three",
    "b": "tree",
    "ipaA": "/θriː/",
    "ipaB": "/triː/",
+   "contrast": "/θ/ – /t/"
+  },
+  {
+   "a": "thin",
+   "b": "tin",
+   "ipaA": "/θɪn/",
+   "ipaB": "/tɪn/",
+   "contrast": "/θ/ – /t/"
+  },
+  {
+   "a": "thank",
+   "b": "tank",
+   "ipaA": "/θæŋk/",
+   "ipaB": "/tæŋk/",
+   "contrast": "/θ/ – /t/"
+  },
+  {
+   "a": "both",
+   "b": "boat",
+   "ipaA": "/boʊθ/",
+   "ipaB": "/boʊt/",
+   "contrast": "/θ/ – /t/"
+  },
+  {
+   "a": "theme",
+   "b": "team",
+   "ipaA": "/θiːm/",
+   "ipaB": "/tiːm/",
    "contrast": "/θ/ – /t/"
   },
   {
@@ -643,31 +4593,101 @@
    "contrast": "/ð/ – /d/"
   },
   {
-   "a": "fan",
-   "b": "van",
-   "ipaA": "/fæn/",
-   "ipaB": "/væn/",
-   "contrast": "/f/ – /v/"
+   "a": "then",
+   "b": "den",
+   "ipaA": "/ðen/",
+   "ipaB": "/den/",
+   "contrast": "/ð/ – /d/"
   },
   {
-   "a": "light",
-   "b": "right",
-   "ipaA": "/laɪt/",
-   "ipaB": "/raɪt/",
-   "contrast": "/l/ – /r/"
+   "a": "those",
+   "b": "doze",
+   "ipaA": "/ðoʊz/",
+   "ipaB": "/doʊz/",
+   "contrast": "/ð/ – /d/"
   },
   {
-   "a": "rice",
-   "b": "rise",
-   "ipaA": "/raɪs/",
-   "ipaB": "/raɪz/",
-   "contrast": "/s/ – /z/"
+   "a": "there",
+   "b": "dare",
+   "ipaA": "/ðer/",
+   "ipaB": "/der/",
+   "contrast": "/ð/ – /d/"
+  },
+  {
+   "a": "breathe",
+   "b": "breed",
+   "ipaA": "/briːð/",
+   "ipaB": "/briːd/",
+   "contrast": "/ð/ – /d/"
+  },
+  {
+   "a": "she",
+   "b": "see",
+   "ipaA": "/ʃiː/",
+   "ipaB": "/siː/",
+   "contrast": "/ʃ/ – /s/"
+  },
+  {
+   "a": "ship",
+   "b": "sip",
+   "ipaA": "/ʃɪp/",
+   "ipaB": "/sɪp/",
+   "contrast": "/ʃ/ – /s/"
+  },
+  {
+   "a": "shoe",
+   "b": "sue",
+   "ipaA": "/ʃuː/",
+   "ipaB": "/suː/",
+   "contrast": "/ʃ/ – /s/"
+  },
+  {
+   "a": "sheet",
+   "b": "seat",
+   "ipaA": "/ʃiːt/",
+   "ipaB": "/siːt/",
+   "contrast": "/ʃ/ – /s/"
+  },
+  {
+   "a": "shell",
+   "b": "sell",
+   "ipaA": "/ʃel/",
+   "ipaB": "/sel/",
+   "contrast": "/ʃ/ – /s/"
   },
   {
    "a": "watch",
    "b": "wash",
    "ipaA": "/wɑːtʃ/",
    "ipaB": "/wɑːʃ/",
+   "contrast": "/tʃ/ – /ʃ/"
+  },
+  {
+   "a": "chip",
+   "b": "ship",
+   "ipaA": "/tʃɪp/",
+   "ipaB": "/ʃɪp/",
+   "contrast": "/tʃ/ – /ʃ/"
+  },
+  {
+   "a": "cheap",
+   "b": "sheep",
+   "ipaA": "/tʃiːp/",
+   "ipaB": "/ʃiːp/",
+   "contrast": "/tʃ/ – /ʃ/"
+  },
+  {
+   "a": "match",
+   "b": "mash",
+   "ipaA": "/mætʃ/",
+   "ipaB": "/mæʃ/",
+   "contrast": "/tʃ/ – /ʃ/"
+  },
+  {
+   "a": "chair",
+   "b": "share",
+   "ipaA": "/tʃer/",
+   "ipaB": "/ʃer/",
    "contrast": "/tʃ/ – /ʃ/"
   },
   {
@@ -678,18 +4698,1144 @@
    "contrast": "/tʃ/ – /dʒ/"
   },
   {
-   "a": "bag",
-   "b": "back",
-   "ipaA": "/bæɡ/",
-   "ipaB": "/bæk/",
-   "contrast": "/ɡ/ – /k/"
+   "a": "choke",
+   "b": "joke",
+   "ipaA": "/tʃoʊk/",
+   "ipaB": "/dʒoʊk/",
+   "contrast": "/tʃ/ – /dʒ/"
   },
   {
-   "a": "side",
-   "b": "sight",
-   "ipaA": "/saɪd/",
-   "ipaB": "/saɪt/",
-   "contrast": "/d/ – /t/"
+   "a": "chin",
+   "b": "gin",
+   "ipaA": "/tʃɪn/",
+   "ipaB": "/dʒɪn/",
+   "contrast": "/tʃ/ – /dʒ/"
+  },
+  {
+   "a": "rich",
+   "b": "ridge",
+   "ipaA": "/rɪtʃ/",
+   "ipaB": "/rɪdʒ/",
+   "contrast": "/tʃ/ – /dʒ/"
+  },
+  {
+   "a": "batch",
+   "b": "badge",
+   "ipaA": "/bætʃ/",
+   "ipaB": "/bædʒ/",
+   "contrast": "/tʃ/ – /dʒ/"
+  },
+  {
+   "a": "thin",
+   "b": "thing",
+   "ipaA": "/θɪn/",
+   "ipaB": "/θɪŋ/",
+   "contrast": "/n/ – /ŋ/"
+  },
+  {
+   "a": "sin",
+   "b": "sing",
+   "ipaA": "/sɪn/",
+   "ipaB": "/sɪŋ/",
+   "contrast": "/n/ – /ŋ/"
+  },
+  {
+   "a": "ban",
+   "b": "bang",
+   "ipaA": "/bæn/",
+   "ipaB": "/bæŋ/",
+   "contrast": "/n/ – /ŋ/"
+  },
+  {
+   "a": "ran",
+   "b": "rang",
+   "ipaA": "/ræn/",
+   "ipaB": "/ræŋ/",
+   "contrast": "/n/ – /ŋ/"
+  },
+  {
+   "a": "win",
+   "b": "wing",
+   "ipaA": "/wɪn/",
+   "ipaB": "/wɪŋ/",
+   "contrast": "/n/ – /ŋ/"
+  },
+  {
+   "a": "kin",
+   "b": "king",
+   "ipaA": "/kɪn/",
+   "ipaB": "/kɪŋ/",
+   "contrast": "/n/ – /ŋ/"
+  },
+  {
+   "a": "fan",
+   "b": "van",
+   "ipaA": "/fæn/",
+   "ipaB": "/væn/",
+   "contrast": "/f/ – /v/"
+  },
+  {
+   "a": "fine",
+   "b": "vine",
+   "ipaA": "/faɪn/",
+   "ipaB": "/vaɪn/",
+   "contrast": "/f/ – /v/"
+  },
+  {
+   "a": "few",
+   "b": "view",
+   "ipaA": "/fjuː/",
+   "ipaB": "/vjuː/",
+   "contrast": "/f/ – /v/"
+  },
+  {
+   "a": "safe",
+   "b": "save",
+   "ipaA": "/seɪf/",
+   "ipaB": "/seɪv/",
+   "contrast": "/f/ – /v/"
+  },
+  {
+   "a": "leaf",
+   "b": "leave",
+   "ipaA": "/liːf/",
+   "ipaB": "/liːv/",
+   "contrast": "/f/ – /v/"
+  },
+  {
+   "a": "ferry",
+   "b": "very",
+   "ipaA": "/ˈfer.i/",
+   "ipaB": "/ˈver.i/",
+   "contrast": "/f/ – /v/"
+  },
+  {
+   "a": "light",
+   "b": "right",
+   "ipaA": "/laɪt/",
+   "ipaB": "/raɪt/",
+   "contrast": "/l/ – /r/"
+  },
+  {
+   "a": "lane",
+   "b": "rain",
+   "ipaA": "/leɪn/",
+   "ipaB": "/reɪn/",
+   "contrast": "/l/ – /r/"
+  },
+  {
+   "a": "long",
+   "b": "wrong",
+   "ipaA": "/lɑːŋ/",
+   "ipaB": "/rɑːŋ/",
+   "contrast": "/l/ – /r/"
+  },
+  {
+   "a": "fly",
+   "b": "fry",
+   "ipaA": "/flaɪ/",
+   "ipaB": "/fraɪ/",
+   "contrast": "/l/ – /r/"
+  },
+  {
+   "a": "glass",
+   "b": "grass",
+   "ipaA": "/ɡlæs/",
+   "ipaB": "/ɡræs/",
+   "contrast": "/l/ – /r/"
+  },
+  {
+   "a": "collect",
+   "b": "correct",
+   "ipaA": "/kəˈlekt/",
+   "ipaB": "/kəˈrekt/",
+   "contrast": "/l/ – /r/"
+  },
+  {
+   "a": "rice",
+   "b": "rise",
+   "ipaA": "/raɪs/",
+   "ipaB": "/raɪz/",
+   "contrast": "/s/ – /z/"
+  },
+  {
+   "a": "bus",
+   "b": "buzz",
+   "ipaA": "/bʌs/",
+   "ipaB": "/bʌz/",
+   "contrast": "/s/ – /z/"
+  },
+  {
+   "a": "place",
+   "b": "plays",
+   "ipaA": "/pleɪs/",
+   "ipaB": "/pleɪz/",
+   "contrast": "/s/ – /z/"
+  },
+  {
+   "a": "peace",
+   "b": "peas",
+   "ipaA": "/piːs/",
+   "ipaB": "/piːz/",
+   "contrast": "/s/ – /z/"
+  },
+  {
+   "a": "sip",
+   "b": "zip",
+   "ipaA": "/sɪp/",
+   "ipaB": "/zɪp/",
+   "contrast": "/s/ – /z/"
+  },
+  {
+   "a": "pin",
+   "b": "bin",
+   "ipaA": "/pɪn/",
+   "ipaB": "/bɪn/",
+   "contrast": "/p/ – /b/"
+  },
+  {
+   "a": "pea",
+   "b": "bee",
+   "ipaA": "/piː/",
+   "ipaB": "/biː/",
+   "contrast": "/p/ – /b/"
+  },
+  {
+   "a": "pack",
+   "b": "back",
+   "ipaA": "/pæk/",
+   "ipaB": "/bæk/",
+   "contrast": "/p/ – /b/"
+  },
+  {
+   "a": "cap",
+   "b": "cab",
+   "ipaA": "/kæp/",
+   "ipaB": "/kæb/",
+   "contrast": "/p/ – /b/"
+  },
+  {
+   "a": "rope",
+   "b": "robe",
+   "ipaA": "/roʊp/",
+   "ipaB": "/roʊb/",
+   "contrast": "/p/ – /b/"
+  },
+  {
+   "a": "tie",
+   "b": "die",
+   "ipaA": "/taɪ/",
+   "ipaB": "/daɪ/",
+   "contrast": "/t/ – /d/"
+  },
+  {
+   "a": "sight",
+   "b": "side",
+   "ipaA": "/saɪt/",
+   "ipaB": "/saɪd/",
+   "contrast": "/t/ – /d/"
+  },
+  {
+   "a": "bet",
+   "b": "bed",
+   "ipaA": "/bet/",
+   "ipaB": "/bed/",
+   "contrast": "/t/ – /d/"
+  },
+  {
+   "a": "write",
+   "b": "ride",
+   "ipaA": "/raɪt/",
+   "ipaB": "/raɪd/",
+   "contrast": "/t/ – /d/"
+  },
+  {
+   "a": "cart",
+   "b": "card",
+   "ipaA": "/kɑːrt/",
+   "ipaB": "/kɑːrd/",
+   "contrast": "/t/ – /d/"
+  },
+  {
+   "a": "coat",
+   "b": "goat",
+   "ipaA": "/koʊt/",
+   "ipaB": "/ɡoʊt/",
+   "contrast": "/k/ – /ɡ/"
+  },
+  {
+   "a": "cold",
+   "b": "gold",
+   "ipaA": "/koʊld/",
+   "ipaB": "/ɡoʊld/",
+   "contrast": "/k/ – /ɡ/"
+  },
+  {
+   "a": "back",
+   "b": "bag",
+   "ipaA": "/bæk/",
+   "ipaB": "/bæɡ/",
+   "contrast": "/k/ – /ɡ/"
+  },
+  {
+   "a": "pick",
+   "b": "pig",
+   "ipaA": "/pɪk/",
+   "ipaB": "/pɪɡ/",
+   "contrast": "/k/ – /ɡ/"
+  },
+  {
+   "a": "clue",
+   "b": "glue",
+   "ipaA": "/kluː/",
+   "ipaB": "/ɡluː/",
+   "contrast": "/k/ – /ɡ/"
   }
+ ],
+ "contrasts": [
+  {
+   "id": "i-short-long",
+   "a": "ɪ",
+   "b": "iː",
+   "difference": "/iː/ căng, môi bành như cười, lưỡi cao hơn và âm dài hơn. /ɪ/ lỏng, lưỡi thấp và lùi hơn một chút, âm ngắn.",
+   "tip": "Đừng chỉ kéo dài: hãy thay đổi cả độ căng của môi.",
+   "pairs": [
+    {
+     "a": "ship",
+     "b": "sheep",
+     "ipaA": "/ʃɪp/",
+     "ipaB": "/ʃiːp/"
+    },
+    {
+     "a": "sit",
+     "b": "seat",
+     "ipaA": "/sɪt/",
+     "ipaB": "/siːt/"
+    },
+    {
+     "a": "fit",
+     "b": "feet",
+     "ipaA": "/fɪt/",
+     "ipaB": "/fiːt/"
+    },
+    {
+     "a": "fill",
+     "b": "feel",
+     "ipaA": "/fɪl/",
+     "ipaB": "/fiːl/"
+    },
+    {
+     "a": "hit",
+     "b": "heat",
+     "ipaA": "/hɪt/",
+     "ipaB": "/hiːt/"
+    },
+    {
+     "a": "bin",
+     "b": "bean",
+     "ipaA": "/bɪn/",
+     "ipaB": "/biːn/"
+    }
+   ]
+  },
+  {
+   "id": "u-short-long",
+   "a": "ʊ",
+   "b": "uː",
+   "difference": "/uː/ môi tròn chu mạnh, lưỡi cao và căng, âm dài. /ʊ/ môi tròn lỏng, lưỡi thấp hơn, âm ngắn.",
+   "tip": "Thả lỏng môi cho /ʊ/; chu môi rõ cho /uː/.",
+   "pairs": [
+    {
+     "a": "full",
+     "b": "fool",
+     "ipaA": "/fʊl/",
+     "ipaB": "/fuːl/"
+    },
+    {
+     "a": "pull",
+     "b": "pool",
+     "ipaA": "/pʊl/",
+     "ipaB": "/puːl/"
+    },
+    {
+     "a": "soot",
+     "b": "suit",
+     "ipaA": "/sʊt/",
+     "ipaB": "/suːt/"
+    },
+    {
+     "a": "hood",
+     "b": "who'd",
+     "ipaA": "/hʊd/",
+     "ipaB": "/huːd/"
+    }
+   ]
+  },
+  {
+   "id": "ae-e",
+   "a": "æ",
+   "b": "e",
+   "difference": "/æ/ hàm mở rộng gần như 'a', lưỡi thấp. /e/ hàm mở vừa, lưỡi cao hơn.",
+   "tip": "Soi gương: hàm phải hạ thấp rõ rệt khi đọc /æ/.",
+   "pairs": [
+    {
+     "a": "bad",
+     "b": "bed",
+     "ipaA": "/bæd/",
+     "ipaB": "/bed/"
+    },
+    {
+     "a": "man",
+     "b": "men",
+     "ipaA": "/mæn/",
+     "ipaB": "/men/"
+    },
+    {
+     "a": "sat",
+     "b": "set",
+     "ipaA": "/sæt/",
+     "ipaB": "/set/"
+    },
+    {
+     "a": "pan",
+     "b": "pen",
+     "ipaA": "/pæn/",
+     "ipaB": "/pen/"
+    },
+    {
+     "a": "had",
+     "b": "head",
+     "ipaA": "/hæd/",
+     "ipaB": "/hed/"
+    },
+    {
+     "a": "flash",
+     "b": "flesh",
+     "ipaA": "/flæʃ/",
+     "ipaB": "/fleʃ/"
+    }
+   ]
+  },
+  {
+   "id": "ae-uh",
+   "a": "æ",
+   "b": "ʌ",
+   "difference": "/æ/ lưỡi ở phía trước, môi kéo ngang. /ʌ/ lưỡi ở giữa, môi thả lỏng, hàm mở ít hơn.",
+   "tip": "/ʌ/ giống 'â', /æ/ giống 'a' kéo về phía 'e'.",
+   "pairs": [
+    {
+     "a": "cat",
+     "b": "cut",
+     "ipaA": "/kæt/",
+     "ipaB": "/kʌt/"
+    },
+    {
+     "a": "hat",
+     "b": "hut",
+     "ipaA": "/hæt/",
+     "ipaB": "/hʌt/"
+    },
+    {
+     "a": "bag",
+     "b": "bug",
+     "ipaA": "/bæɡ/",
+     "ipaB": "/bʌɡ/"
+    },
+    {
+     "a": "cap",
+     "b": "cup",
+     "ipaA": "/kæp/",
+     "ipaB": "/kʌp/"
+    },
+    {
+     "a": "ran",
+     "b": "run",
+     "ipaA": "/ræn/",
+     "ipaB": "/rʌn/"
+    },
+    {
+     "a": "match",
+     "b": "much",
+     "ipaA": "/mætʃ/",
+     "ipaB": "/mʌtʃ/"
+    }
+   ]
+  },
+  {
+   "id": "uh-ah",
+   "a": "ʌ",
+   "b": "ɑː",
+   "difference": "/ɑː/ hàm mở rộng, lưỡi thấp phía sau, âm dài. /ʌ/ hàm mở vừa, lưỡi ở giữa, âm ngắn.",
+   "tip": "Giọng Mỹ: chữ o trong hot, lock là /ɑː/, không phải 'o'.",
+   "pairs": [
+    {
+     "a": "cut",
+     "b": "cot",
+     "ipaA": "/kʌt/",
+     "ipaB": "/kɑːt/"
+    },
+    {
+     "a": "luck",
+     "b": "lock",
+     "ipaA": "/lʌk/",
+     "ipaB": "/lɑːk/"
+    },
+    {
+     "a": "duck",
+     "b": "dock",
+     "ipaA": "/dʌk/",
+     "ipaB": "/dɑːk/"
+    },
+    {
+     "a": "hut",
+     "b": "hot",
+     "ipaA": "/hʌt/",
+     "ipaB": "/hɑːt/"
+    },
+    {
+     "a": "cup",
+     "b": "cop",
+     "ipaA": "/kʌp/",
+     "ipaB": "/kɑːp/"
+    },
+    {
+     "a": "nut",
+     "b": "not",
+     "ipaA": "/nʌt/",
+     "ipaB": "/nɑːt/"
+    }
+   ]
+  },
+  {
+   "id": "e-ei",
+   "a": "e",
+   "b": "eɪ",
+   "difference": "/eɪ/ trượt từ 'ê' lên 'i'. /e/ giữ nguyên một vị trí, không trượt.",
+   "tip": "Giữ lưỡi yên cho /e/.",
+   "pairs": [
+    {
+     "a": "wet",
+     "b": "wait",
+     "ipaA": "/wet/",
+     "ipaB": "/weɪt/"
+    },
+    {
+     "a": "pen",
+     "b": "pain",
+     "ipaA": "/pen/",
+     "ipaB": "/peɪn/"
+    },
+    {
+     "a": "get",
+     "b": "gate",
+     "ipaA": "/ɡet/",
+     "ipaB": "/ɡeɪt/"
+    },
+    {
+     "a": "men",
+     "b": "main",
+     "ipaA": "/men/",
+     "ipaB": "/meɪn/"
+    },
+    {
+     "a": "sell",
+     "b": "sale",
+     "ipaA": "/sel/",
+     "ipaB": "/seɪl/"
+    }
+   ]
+  },
+  {
+   "id": "ou-au",
+   "a": "oʊ",
+   "b": "aʊ",
+   "difference": "/oʊ/ bắt đầu từ 'ô' môi tròn. /aʊ/ bắt đầu từ 'a' miệng mở rộng. Cả hai cùng kết thúc ở /ʊ/.",
+   "tip": "Chú ý điểm bắt đầu: hàm mở rộng là /aʊ/.",
+   "pairs": [
+    {
+     "a": "no",
+     "b": "now",
+     "ipaA": "/noʊ/",
+     "ipaB": "/naʊ/"
+    },
+    {
+     "a": "tone",
+     "b": "town",
+     "ipaA": "/toʊn/",
+     "ipaB": "/taʊn/"
+    },
+    {
+     "a": "load",
+     "b": "loud",
+     "ipaA": "/loʊd/",
+     "ipaB": "/laʊd/"
+    },
+    {
+     "a": "boat",
+     "b": "bout",
+     "ipaA": "/boʊt/",
+     "ipaB": "/baʊt/"
+    }
+   ]
+  },
+  {
+   "id": "th-s",
+   "a": "θ",
+   "b": "s",
+   "difference": "/θ/: đầu lưỡi giữa hai răng, tiếng xì nhẹ. /s/: đầu lưỡi sau răng, gần lợi, tiếng xì mạnh.",
+   "tip": "Nếu không thấy đầu lưỡi trong gương, bạn đang đọc /s/.",
+   "pairs": [
+    {
+     "a": "think",
+     "b": "sink",
+     "ipaA": "/θɪŋk/",
+     "ipaB": "/sɪŋk/"
+    },
+    {
+     "a": "thing",
+     "b": "sing",
+     "ipaA": "/θɪŋ/",
+     "ipaB": "/sɪŋ/"
+    },
+    {
+     "a": "mouth",
+     "b": "mouse",
+     "ipaA": "/maʊθ/",
+     "ipaB": "/maʊs/"
+    },
+    {
+     "a": "path",
+     "b": "pass",
+     "ipaA": "/pæθ/",
+     "ipaB": "/pæs/"
+    },
+    {
+     "a": "thick",
+     "b": "sick",
+     "ipaA": "/θɪk/",
+     "ipaB": "/sɪk/"
+    }
+   ]
+  },
+  {
+   "id": "th-t",
+   "a": "θ",
+   "b": "t",
+   "difference": "/θ/ là âm xát: hơi thoát ra liên tục qua lưỡi giữa hai răng. /t/ là âm tắc: lưỡi chặn ở lợi rồi bật.",
+   "tip": "/θ/ kéo dài được ('θθθ'), /t/ thì không.",
+   "pairs": [
+    {
+     "a": "three",
+     "b": "tree",
+     "ipaA": "/θriː/",
+     "ipaB": "/triː/"
+    },
+    {
+     "a": "thin",
+     "b": "tin",
+     "ipaA": "/θɪn/",
+     "ipaB": "/tɪn/"
+    },
+    {
+     "a": "thank",
+     "b": "tank",
+     "ipaA": "/θæŋk/",
+     "ipaB": "/tæŋk/"
+    },
+    {
+     "a": "both",
+     "b": "boat",
+     "ipaA": "/boʊθ/",
+     "ipaB": "/boʊt/"
+    },
+    {
+     "a": "theme",
+     "b": "team",
+     "ipaA": "/θiːm/",
+     "ipaB": "/tiːm/"
+    }
+   ]
+  },
+  {
+   "id": "dh-d",
+   "a": "ð",
+   "b": "d",
+   "difference": "/ð/: lưỡi giữa hai răng, hơi thoát liên tục, có rung. /d/: lưỡi chặn ở lợi rồi nhả.",
+   "tip": "Kéo dài thử: /ð/ giữ được, /d/ thì không.",
+   "pairs": [
+    {
+     "a": "they",
+     "b": "day",
+     "ipaA": "/ðeɪ/",
+     "ipaB": "/deɪ/"
+    },
+    {
+     "a": "then",
+     "b": "den",
+     "ipaA": "/ðen/",
+     "ipaB": "/den/"
+    },
+    {
+     "a": "those",
+     "b": "doze",
+     "ipaA": "/ðoʊz/",
+     "ipaB": "/doʊz/"
+    },
+    {
+     "a": "there",
+     "b": "dare",
+     "ipaA": "/ðer/",
+     "ipaB": "/der/"
+    },
+    {
+     "a": "breathe",
+     "b": "breed",
+     "ipaA": "/briːð/",
+     "ipaB": "/briːd/"
+    }
+   ]
+  },
+  {
+   "id": "sh-s",
+   "a": "ʃ",
+   "b": "s",
+   "difference": "/ʃ/: môi chu ra, lưỡi lùi về sau, tiếng xì trầm. /s/: môi kéo ngang, lưỡi phía trước, tiếng xì cao và sắc.",
+   "tip": "Chu môi là chìa khoá của /ʃ/.",
+   "pairs": [
+    {
+     "a": "she",
+     "b": "see",
+     "ipaA": "/ʃiː/",
+     "ipaB": "/siː/"
+    },
+    {
+     "a": "ship",
+     "b": "sip",
+     "ipaA": "/ʃɪp/",
+     "ipaB": "/sɪp/"
+    },
+    {
+     "a": "shoe",
+     "b": "sue",
+     "ipaA": "/ʃuː/",
+     "ipaB": "/suː/"
+    },
+    {
+     "a": "sheet",
+     "b": "seat",
+     "ipaA": "/ʃiːt/",
+     "ipaB": "/siːt/"
+    },
+    {
+     "a": "shell",
+     "b": "sell",
+     "ipaA": "/ʃel/",
+     "ipaB": "/sel/"
+    }
+   ]
+  },
+  {
+   "id": "ch-sh",
+   "a": "tʃ",
+   "b": "ʃ",
+   "difference": "/tʃ/ bắt đầu bằng một lần chặn hơi rồi bật (như có /t/ phía trước). /ʃ/ chỉ có tiếng xì liên tục.",
+   "tip": "Nghe đầu âm: /tʃ/ có tiếng 'tặc' ngắn.",
+   "pairs": [
+    {
+     "a": "watch",
+     "b": "wash",
+     "ipaA": "/wɑːtʃ/",
+     "ipaB": "/wɑːʃ/"
+    },
+    {
+     "a": "chip",
+     "b": "ship",
+     "ipaA": "/tʃɪp/",
+     "ipaB": "/ʃɪp/"
+    },
+    {
+     "a": "cheap",
+     "b": "sheep",
+     "ipaA": "/tʃiːp/",
+     "ipaB": "/ʃiːp/"
+    },
+    {
+     "a": "match",
+     "b": "mash",
+     "ipaA": "/mætʃ/",
+     "ipaB": "/mæʃ/"
+    },
+    {
+     "a": "chair",
+     "b": "share",
+     "ipaA": "/tʃer/",
+     "ipaB": "/ʃer/"
+    }
+   ]
+  },
+  {
+   "id": "ch-j",
+   "a": "tʃ",
+   "b": "dʒ",
+   "difference": "Cùng vị trí lưỡi và môi. /tʃ/ vô thanh, bật hơi; /dʒ/ hữu thanh, dây thanh rung.",
+   "tip": "Nguyên âm trước /dʒ/ dài hơn trước /tʃ/ (ridge dài hơn rich).",
+   "pairs": [
+    {
+     "a": "cheap",
+     "b": "jeep",
+     "ipaA": "/tʃiːp/",
+     "ipaB": "/dʒiːp/"
+    },
+    {
+     "a": "choke",
+     "b": "joke",
+     "ipaA": "/tʃoʊk/",
+     "ipaB": "/dʒoʊk/"
+    },
+    {
+     "a": "chin",
+     "b": "gin",
+     "ipaA": "/tʃɪn/",
+     "ipaB": "/dʒɪn/"
+    },
+    {
+     "a": "rich",
+     "b": "ridge",
+     "ipaA": "/rɪtʃ/",
+     "ipaB": "/rɪdʒ/"
+    },
+    {
+     "a": "batch",
+     "b": "badge",
+     "ipaA": "/bætʃ/",
+     "ipaB": "/bædʒ/"
+    }
+   ]
+  },
+  {
+   "id": "n-ng",
+   "a": "n",
+   "b": "ŋ",
+   "difference": "/n/: đầu lưỡi chạm lợi trên. /ŋ/: cuống lưỡi chạm vòm mềm, đầu lưỡi nằm dưới.",
+   "tip": "Cuối /n/ đầu lưỡi phải chạm lợi; cuối /ŋ/ đầu lưỡi không chạm.",
+   "pairs": [
+    {
+     "a": "thin",
+     "b": "thing",
+     "ipaA": "/θɪn/",
+     "ipaB": "/θɪŋ/"
+    },
+    {
+     "a": "sin",
+     "b": "sing",
+     "ipaA": "/sɪn/",
+     "ipaB": "/sɪŋ/"
+    },
+    {
+     "a": "ban",
+     "b": "bang",
+     "ipaA": "/bæn/",
+     "ipaB": "/bæŋ/"
+    },
+    {
+     "a": "ran",
+     "b": "rang",
+     "ipaA": "/ræn/",
+     "ipaB": "/ræŋ/"
+    },
+    {
+     "a": "win",
+     "b": "wing",
+     "ipaA": "/wɪn/",
+     "ipaB": "/wɪŋ/"
+    },
+    {
+     "a": "kin",
+     "b": "king",
+     "ipaA": "/kɪn/",
+     "ipaB": "/kɪŋ/"
+    }
+   ]
+  },
+  {
+   "id": "f-v",
+   "a": "f",
+   "b": "v",
+   "difference": "Cùng vị trí răng – môi. /f/ chỉ có hơi; /v/ có rung dây thanh.",
+   "tip": "Đặt tay lên cổ: /v/ rung, /f/ không.",
+   "pairs": [
+    {
+     "a": "fan",
+     "b": "van",
+     "ipaA": "/fæn/",
+     "ipaB": "/væn/"
+    },
+    {
+     "a": "fine",
+     "b": "vine",
+     "ipaA": "/faɪn/",
+     "ipaB": "/vaɪn/"
+    },
+    {
+     "a": "few",
+     "b": "view",
+     "ipaA": "/fjuː/",
+     "ipaB": "/vjuː/"
+    },
+    {
+     "a": "safe",
+     "b": "save",
+     "ipaA": "/seɪf/",
+     "ipaB": "/seɪv/"
+    },
+    {
+     "a": "leaf",
+     "b": "leave",
+     "ipaA": "/liːf/",
+     "ipaB": "/liːv/"
+    },
+    {
+     "a": "ferry",
+     "b": "very",
+     "ipaA": "/ˈfer.i/",
+     "ipaB": "/ˈver.i/"
+    }
+   ]
+  },
+  {
+   "id": "l-r",
+   "a": "l",
+   "b": "r",
+   "difference": "/l/: đầu lưỡi chạm lợi trên, hơi đi hai bên. /r/: lưỡi cong, không chạm, môi chu nhẹ.",
+   "tip": "Chạm = /l/; không chạm = /r/.",
+   "pairs": [
+    {
+     "a": "light",
+     "b": "right",
+     "ipaA": "/laɪt/",
+     "ipaB": "/raɪt/"
+    },
+    {
+     "a": "lane",
+     "b": "rain",
+     "ipaA": "/leɪn/",
+     "ipaB": "/reɪn/"
+    },
+    {
+     "a": "long",
+     "b": "wrong",
+     "ipaA": "/lɑːŋ/",
+     "ipaB": "/rɑːŋ/"
+    },
+    {
+     "a": "fly",
+     "b": "fry",
+     "ipaA": "/flaɪ/",
+     "ipaB": "/fraɪ/"
+    },
+    {
+     "a": "glass",
+     "b": "grass",
+     "ipaA": "/ɡlæs/",
+     "ipaB": "/ɡræs/"
+    },
+    {
+     "a": "collect",
+     "b": "correct",
+     "ipaA": "/kəˈlekt/",
+     "ipaB": "/kəˈrekt/"
+    }
+   ]
+  },
+  {
+   "id": "s-z",
+   "a": "s",
+   "b": "z",
+   "difference": "Cùng vị trí lưỡi. /s/ vô thanh; /z/ hữu thanh. Nguyên âm trước /z/ dài hơn.",
+   "tip": "Ở cuối từ, nghe độ dài nguyên âm: rise dài hơn rice.",
+   "pairs": [
+    {
+     "a": "rice",
+     "b": "rise",
+     "ipaA": "/raɪs/",
+     "ipaB": "/raɪz/"
+    },
+    {
+     "a": "bus",
+     "b": "buzz",
+     "ipaA": "/bʌs/",
+     "ipaB": "/bʌz/"
+    },
+    {
+     "a": "place",
+     "b": "plays",
+     "ipaA": "/pleɪs/",
+     "ipaB": "/pleɪz/"
+    },
+    {
+     "a": "peace",
+     "b": "peas",
+     "ipaA": "/piːs/",
+     "ipaB": "/piːz/"
+    },
+    {
+     "a": "sip",
+     "b": "zip",
+     "ipaA": "/sɪp/",
+     "ipaB": "/zɪp/"
+    }
+   ]
+  },
+  {
+   "id": "p-b",
+   "a": "p",
+   "b": "b",
+   "difference": "Cùng vị trí môi. /p/ vô thanh, bật hơi ở đầu từ; /b/ hữu thanh, không bật hơi.",
+   "tip": "Đặt tờ giấy trước miệng: /p/ làm giấy rung, /b/ thì không.",
+   "pairs": [
+    {
+     "a": "pin",
+     "b": "bin",
+     "ipaA": "/pɪn/",
+     "ipaB": "/bɪn/"
+    },
+    {
+     "a": "pea",
+     "b": "bee",
+     "ipaA": "/piː/",
+     "ipaB": "/biː/"
+    },
+    {
+     "a": "pack",
+     "b": "back",
+     "ipaA": "/pæk/",
+     "ipaB": "/bæk/"
+    },
+    {
+     "a": "cap",
+     "b": "cab",
+     "ipaA": "/kæp/",
+     "ipaB": "/kæb/"
+    },
+    {
+     "a": "rope",
+     "b": "robe",
+     "ipaA": "/roʊp/",
+     "ipaB": "/roʊb/"
+    }
+   ]
+  },
+  {
+   "id": "t-d",
+   "a": "t",
+   "b": "d",
+   "difference": "Cùng vị trí lưỡi. /t/ vô thanh, bật hơi ở đầu từ; /d/ hữu thanh. Nguyên âm trước /d/ dài hơn.",
+   "tip": "Ở cuối từ, đừng bỏ phụ âm: side – sight khác nhau.",
+   "pairs": [
+    {
+     "a": "tie",
+     "b": "die",
+     "ipaA": "/taɪ/",
+     "ipaB": "/daɪ/"
+    },
+    {
+     "a": "sight",
+     "b": "side",
+     "ipaA": "/saɪt/",
+     "ipaB": "/saɪd/"
+    },
+    {
+     "a": "bet",
+     "b": "bed",
+     "ipaA": "/bet/",
+     "ipaB": "/bed/"
+    },
+    {
+     "a": "write",
+     "b": "ride",
+     "ipaA": "/raɪt/",
+     "ipaB": "/raɪd/"
+    },
+    {
+     "a": "cart",
+     "b": "card",
+     "ipaA": "/kɑːrt/",
+     "ipaB": "/kɑːrd/"
+    }
+   ]
+  },
+  {
+   "id": "k-g",
+   "a": "k",
+   "b": "ɡ",
+   "difference": "Cùng vị trí cuống lưỡi – vòm mềm. /k/ vô thanh, bật hơi; /ɡ/ hữu thanh.",
+   "tip": "Nguyên âm trước /ɡ/ dài hơn: bag dài hơn back.",
+   "pairs": [
+    {
+     "a": "coat",
+     "b": "goat",
+     "ipaA": "/koʊt/",
+     "ipaB": "/ɡoʊt/"
+    },
+    {
+     "a": "cold",
+     "b": "gold",
+     "ipaA": "/koʊld/",
+     "ipaB": "/ɡoʊld/"
+    },
+    {
+     "a": "back",
+     "b": "bag",
+     "ipaA": "/bæk/",
+     "ipaB": "/bæɡ/"
+    },
+    {
+     "a": "pick",
+     "b": "pig",
+     "ipaA": "/pɪk/",
+     "ipaB": "/pɪɡ/"
+    },
+    {
+     "a": "clue",
+     "b": "glue",
+     "ipaA": "/kluː/",
+     "ipaB": "/ɡluː/"
+    }
+   ]
+  }
+ ],
+ "voicingPairs": [
+  [
+   "p",
+   "b"
+  ],
+  [
+   "t",
+   "d"
+  ],
+  [
+   "k",
+   "ɡ"
+  ],
+  [
+   "f",
+   "v"
+  ],
+  [
+   "θ",
+   "ð"
+  ],
+  [
+   "s",
+   "z"
+  ],
+  [
+   "ʃ",
+   "ʒ"
+  ],
+  [
+   "tʃ",
+   "dʒ"
+  ]
  ]
 }

@@ -29,4 +29,24 @@ class ContentAssetsTest {
         assertTrue(chart.minimalPairs.isNotEmpty())
         assertTrue(chart.phonemes.all { it.examples.isNotEmpty() })
     }
+
+    @Test
+    fun everyPhonemeHasLessonAndDiagram() {
+        val chart = json.decodeFromString(IpaChart.serializer(), asset("ipa.json"))
+        val diagrams = json.decodeFromString(DiagramSet.serializer(), asset("ipa_diagrams.json"))
+        for (p in chart.phonemes) {
+            val lesson = requireNotNull(p.lesson) { "no lesson for /${p.symbol}/" }
+            assertTrue("/${p.symbol}/ examples", lesson.examples.size in 5..10)
+            assertTrue("/${p.symbol}/ steps", lesson.art.steps.size >= 2)
+            lesson.examples.forEach { e -> assertTrue("${e.word} highlight", e.from in 0 until e.to && e.to <= e.word.length) }
+            val d = requireNotNull(diagrams.phonemes[p.symbol]) { "no diagram for /${p.symbol}/" }
+            assertTrue(d.side.isNotEmpty() && d.front.isNotEmpty())
+            // Voicing in the diagram must agree with the lesson's classification.
+            lesson.cls.voiced?.let { assertEquals("/${p.symbol}/ voicing", it, d.voiced) }
+            assertEquals("/${p.symbol}/ nasal", lesson.cls.manner == "nasal", d.nasal)
+        }
+        assertTrue(chart.contrasts.size >= 8)
+        val vowels = chart.phonemes.filter { it.isVowel }.map { it.symbol }.toSet()
+        assertEquals(vowels, diagrams.vowelChart.keys)
+    }
 }

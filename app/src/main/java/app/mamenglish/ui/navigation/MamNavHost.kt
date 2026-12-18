@@ -30,7 +30,12 @@ import app.mamenglish.R
 import app.mamenglish.ui.dictionary.DictEntryScreen
 import app.mamenglish.ui.dictionary.DictionaryScreen
 import app.mamenglish.ui.ipa.IpaScreen
+import app.mamenglish.ui.ipa.ContrastScreen
+import app.mamenglish.ui.ipa.ListeningDrillScreen
 import app.mamenglish.ui.ipa.MinimalPairsScreen
+import app.mamenglish.ui.ipa.PhonemeScreen
+import app.mamenglish.ui.ipa.VowelChartScreen
+import app.mamenglish.ui.ipa.WordExplorerScreen
 import app.mamenglish.ui.lesson.LessonScreen
 import app.mamenglish.ui.path.PathScreen
 import app.mamenglish.ui.review.ReviewScreen
@@ -51,6 +56,13 @@ import kotlin.reflect.KClass
 @Serializable object DictionaryRoute
 @Serializable object SettingsRoute
 @Serializable object MinimalPairsRoute
+@Serializable data class PhonemeRoute(val symbol: String)
+@Serializable object VowelChartRoute
+@Serializable data class ContrastRoute(val id: String)
+
+/** Listening drill: [contrast] limits it to one contrast; [focus] is a comma-separated list of sounds to favour. */
+@Serializable data class DrillRoute(val contrast: String = "", val focus: String = "")
+@Serializable data class WordExplorerRoute(val word: String = "")
 @Serializable data class LessonRoute(val lessonId: String)
 
 /** One vocabulary category at a level, e.g. ("B2", "domain", "business"). */
@@ -148,10 +160,42 @@ fun MamNavHost(deepLink: Pair<String, String?>? = null, onDeepLinkHandled: () ->
             composable<VocabListRoute> {
                 VocabListScreen(onBack = nav::navigateUp, onStudy = { nav.navigate(LessonRoute(it)) })
             }
-            composable<IpaRoute> { IpaScreen(onOpenMinimalPairs = { nav.navigate(MinimalPairsRoute) }) }
+            composable<IpaRoute> {
+                IpaScreen(
+                    onOpenMinimalPairs = { nav.navigate(MinimalPairsRoute) },
+                    onOpenPhoneme = { nav.navigate(PhonemeRoute(it)) },
+                    onOpenDrill = { focus -> nav.navigate(DrillRoute(focus = focus)) },
+                    onOpenVowelChart = { nav.navigate(VowelChartRoute) },
+                    onOpenExplorer = { nav.navigate(WordExplorerRoute()) },
+                )
+            }
+            composable<PhonemeRoute> {
+                PhonemeScreen(
+                    onBack = nav::navigateUp,
+                    onOpenPhoneme = { nav.navigate(PhonemeRoute(it)) },
+                    onOpenContrast = { nav.navigate(ContrastRoute(it)) },
+                    onPractice = { focus -> nav.navigate(DrillRoute(focus = focus)) },
+                )
+            }
+            composable<VowelChartRoute> { VowelChartScreen(onBack = nav::navigateUp, onOpenPhoneme = { nav.navigate(PhonemeRoute(it)) }) }
+            composable<ContrastRoute> {
+                ContrastScreen(
+                    onBack = nav::navigateUp,
+                    onOpenPhoneme = { nav.navigate(PhonemeRoute(it)) },
+                    onDrill = { id -> nav.navigate(DrillRoute(contrast = id)) },
+                )
+            }
+            composable<DrillRoute> { ListeningDrillScreen(onClose = nav::navigateUp, onOpenPhoneme = { nav.navigate(PhonemeRoute(it)) }) }
+            composable<WordExplorerRoute> { WordExplorerScreen(onBack = nav::navigateUp, onOpenPhoneme = { nav.navigate(PhonemeRoute(it)) }) }
             composable<DictionaryRoute> { DictionaryScreen(onOpenEntry = { nav.navigate(DictEntryRoute(id = it)) }) }
             composable<SettingsRoute> { SettingsScreen(onBack = nav::navigateUp) }
-            composable<MinimalPairsRoute> { MinimalPairsScreen(onBack = nav::navigateUp) }
+            composable<MinimalPairsRoute> {
+                MinimalPairsScreen(
+                    onBack = nav::navigateUp,
+                    onOpenContrast = { nav.navigate(ContrastRoute(it)) },
+                    onDrill = { nav.navigate(DrillRoute()) },
+                )
+            }
             composable<LessonRoute> { LessonScreen(onClose = nav::navigateUp) }
             composable<DictEntryRoute> {
                 DictEntryScreen(onBack = nav::navigateUp, onOpenWord = { w -> nav.navigate(DictEntryRoute(word = w)) })

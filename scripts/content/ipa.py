@@ -136,22 +136,4 @@ PHONEMES = [
      "Round your lips, then open them quickly, as in we."),
 ]
 
-MINIMAL_PAIRS = [
-    ("ship", "sheep", "/ʃɪp/", "/ʃiːp/", "/ɪ/ – /iː/"),
-    ("sit", "seat", "/sɪt/", "/siːt/", "/ɪ/ – /iː/"),
-    ("full", "fool", "/fʊl/", "/fuːl/", "/ʊ/ – /uː/"),
-    ("bad", "bed", "/bæd/", "/bed/", "/æ/ – /e/"),
-    ("cat", "cut", "/kæt/", "/kʌt/", "/æ/ – /ʌ/"),
-    ("hat", "hot", "/hæt/", "/hɑːt/", "/æ/ – /ɑː/"),
-    ("no", "now", "/noʊ/", "/naʊ/", "/oʊ/ – /aʊ/"),
-    ("think", "sink", "/θɪŋk/", "/sɪŋk/", "/θ/ – /s/"),
-    ("three", "tree", "/θriː/", "/triː/", "/θ/ – /t/"),
-    ("they", "day", "/ðeɪ/", "/deɪ/", "/ð/ – /d/"),
-    ("fan", "van", "/fæn/", "/væn/", "/f/ – /v/"),
-    ("light", "right", "/laɪt/", "/raɪt/", "/l/ – /r/"),
-    ("rice", "rise", "/raɪs/", "/raɪz/", "/s/ – /z/"),
-    ("watch", "wash", "/wɑːtʃ/", "/wɑːʃ/", "/tʃ/ – /ʃ/"),
-    ("cheap", "jeep", "/tʃiːp/", "/dʒiːp/", "/tʃ/ – /dʒ/"),
-    ("bag", "back", "/bæɡ/", "/bæk/", "/ɡ/ – /k/"),
-    ("side", "sight", "/saɪd/", "/saɪt/", "/d/ – /t/"),
-]
+# Minimal pairs now live in ipa_lessons.CONTRASTS (grouped by contrast, validated as true minimal pairs).

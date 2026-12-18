@@ -21,6 +21,7 @@ class ContentRepository(
     private var curriculum: Curriculum? = null
     private var index: Map<String, Word> = emptyMap()
     private var ipa: IpaChart? = null
+    private var diagrams: DiagramSet? = null
 
     suspend fun curriculum(): Curriculum = mutex.withLock {
         curriculum ?: withContext(io) {
@@ -35,6 +36,12 @@ class ContentRepository(
         ipa ?: withContext(io) {
             assets.open(IPA).bufferedReader().use { json.decodeFromString<IpaChart>(it.readText()) }
         }.also { ipa = it }
+    }
+
+    suspend fun diagrams(): DiagramSet = mutex.withLock {
+        diagrams ?: withContext(io) {
+            assets.open(DIAGRAMS).bufferedReader().use { json.decodeFromString<DiagramSet>(it.readText()) }
+        }.also { diagrams = it }
     }
 
     suspend fun word(id: String): Word? {
@@ -66,5 +73,6 @@ class ContentRepository(
     private companion object {
         const val CURRICULUM = "content/curriculum.json"
         const val IPA = "content/ipa.json"
+        const val DIAGRAMS = "content/ipa_diagrams.json"
     }
 }

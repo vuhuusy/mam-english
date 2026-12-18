@@ -10,7 +10,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from course import UNITS  # noqa: E402
-from ipa import MINIMAL_PAIRS, PHONEMES  # noqa: E402
+from ipa import PHONEMES  # noqa: E402
+from ipa_lessons import CONTRASTS, LESSONS, VOICING_PAIRS  # noqa: E402
+from ipa_text import tokens  # noqa: E402
 from words import TOPICS  # noqa: E402
 
 OUT = Path("app/src/main/assets/content")
@@ -84,42 +86,106 @@ symbols = [p[0] for p in PHONEMES]
 if len(set(symbols)) != len(symbols):
     errors.append("duplicate phoneme symbols")
 
-# Every transcription must be fully covered by chart symbols (longest match first),
-# ignoring stress marks and syllable dots. r-coloured vowels are written as vowel + r.
-ordered = sorted(symbols, key=len, reverse=True)
-
 
 def uncovered(ipa: str) -> str:
-    s = ipa.strip("/").replace("ˈ", "").replace("ˌ", "").replace(".", "")
-    rest = ""
-    i = 0
-    while i < len(s):
-        for sym in ordered:
-            if s.startswith(sym, i):
-                i += len(sym)
-                break
-        else:
-            rest += s[i]
-            i += 1
-    return rest
+    return "".join(t for t in tokens(ipa, symbols, keep_unknown=True) if t not in symbols)
 
 
 for w in words:
     if (left := uncovered(w["ipa"])):
         errors.append(f"{w['id']} {w['ipa']}: symbols not in chart: {left!r}")
-for a, b, ia, ib, _ in MINIMAL_PAIRS:
-    for word, ipa in ((a, ia), (b, ib)):
+
+# ---- phoneme lessons ---------------------------------------------------------
+LEVELS = {1, 2, 3}
+lessons_json = {}
+for sym in symbols:
+    les = LESSONS.get(sym)
+    if les is None:
+        errors.append(f"/{sym}/: no lesson")
+        continue
+    if les["level"] not in LEVELS:
+        errors.append(f"/{sym}/: bad level")
+    art = les["art"]
+    for key in ("lips", "tongue", "jaw", "voice", "air"):
+        if not art.get(key):
+            errors.append(f"/{sym}/: articulation '{key}' missing")
+    if len(art["steps"]) < 2:
+        errors.append(f"/{sym}/: needs at least 2 steps")
+    if not 5 <= len(les["ex"]) <= 10:
+        errors.append(f"/{sym}/: needs 5-10 examples, has {len(les['ex'])}")
+    examples = []
+    for spelled, ipa, vi in les["ex"]:
+        m = re.fullmatch(r"([^\[\]]*)\[([^\[\]]+)\]([^\[\]]*)", spelled)
+        if not m:
+            errors.append(f"/{sym}/ {spelled}: mark the target letters once with [..]")
+            continue
+        word = m.group(1) + m.group(2) + m.group(3)
+        if not (ipa.startswith("/") and ipa.endswith("/")):
+            errors.append(f"/{sym}/ {word}: IPA must be wrapped in slashes")
         if (left := uncovered(ipa)):
-            errors.append(f"pair {word} {ipa}: symbols not in chart: {left!r}")
+            errors.append(f"/{sym}/ {word} {ipa}: symbols not in chart: {left!r}")
+        if sym not in tokens(ipa, symbols):
+            errors.append(f"/{sym}/ {word} {ipa}: target sound not in transcription")
+        if not vi:
+            errors.append(f"/{sym}/ {word}: Vietnamese meaning missing")
+        examples.append({"word": word, "ipa": ipa, "vi": vi, "from": len(m.group(1)), "to": len(m.group(1)) + len(m.group(2))})
+    err = les["err"]
+    for c in err["confused"]:
+        if c not in symbols:
+            errors.append(f"/{sym}/: confused-with /{c}/ is not in the chart")
+    lessons_json[sym] = {
+        "name": les["name"],
+        "cls": les["cls"],
+        "level": les["level"],
+        "art": art,
+        "examples": examples,
+        "spelling": les["spell"],
+        "mistakes": err,
+        **({"note": les["note"]} if les.get("note") else {}),
+    }
+for sym in LESSONS:
+    if sym not in symbols:
+        errors.append(f"lesson /{sym}/ is not in the chart")
+
+for a, b in VOICING_PAIRS:
+    if LESSONS[a]["cls"]["voiced"] or not LESSONS[b]["cls"]["voiced"]:
+        errors.append(f"voicing pair /{a}/–/{b}/ must be voiceless–voiced")
+    if (LESSONS[a]["cls"]["place"], LESSONS[a]["cls"]["manner"]) != (LESSONS[b]["cls"]["place"], LESSONS[b]["cls"]["manner"]):
+        errors.append(f"voicing pair /{a}/–/{b}/ must share place and manner")
+
+# ---- minimal-pair contrasts: every pair must differ by exactly that one phoneme ---------------
+contrasts_json = []
+for cid, a, b, diff, tip, pairs in CONTRASTS:
+    if a not in symbols or b not in symbols:
+        errors.append(f"contrast {cid}: unknown phoneme")
+        continue
+    out = []
+    for wa, ia, wb, ib in pairs:
+        ta, tb = tokens(ia, symbols), tokens(ib, symbols)
+        for word, ipa in ((wa, ia), (wb, ib)):
+            if (left := uncovered(ipa)):
+                errors.append(f"contrast {cid} {word} {ipa}: symbols not in chart: {left!r}")
+        diffs = [(x, y) for x, y in zip(ta, tb) if x != y]
+        if len(ta) != len(tb) or diffs != [(a, b)]:
+            errors.append(f"contrast {cid}: {wa} {ia} / {wb} {ib} is not a /{a}/–/{b}/ minimal pair")
+        out.append({"a": wa, "b": wb, "ipaA": ia, "ipaB": ib})
+    if len(out) < 4:
+        errors.append(f"contrast {cid}: needs at least 4 pairs")
+    contrasts_json.append({"id": cid, "a": a, "b": b, "difference": diff, "tip": tip, "pairs": out})
 
 ipa_json = {
+    "version": 2,
+    "accent": "General American (Cambridge Dictionary US symbols)",
     "phonemes": [
-        {"symbol": s, "category": c, "voiced": v, "examples": ex, "tip": {"vi": vi, "en": en}}
+        {"symbol": s, "category": c, "voiced": v, "examples": ex, "tip": {"vi": vi, "en": en}, "lesson": lessons_json.get(s)}
         for s, c, v, ex, vi, en in PHONEMES
     ],
+    # Flat list kept for older readers of this file; derived from the contrasts.
     "minimalPairs": [
-        {"a": a, "b": b, "ipaA": ia, "ipaB": ib, "contrast": c} for a, b, ia, ib, c in MINIMAL_PAIRS
+        {**p, "contrast": f"/{c['a']}/ – /{c['b']}/"} for c in contrasts_json for p in c["pairs"]
     ],
+    "contrasts": contrasts_json,
+    "voicingPairs": [list(p) for p in VOICING_PAIRS],
 }
 for p in ipa_json["phonemes"]:
     if p["voiced"] is None:
@@ -134,4 +200,4 @@ OUT.mkdir(parents=True, exist_ok=True)
     json.dumps({"version": 1, "units": units, "words": words}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 (OUT / "ipa.json").write_text(json.dumps(ipa_json, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(f"OK: {len(units)} units, {len(lesson_ids)} lessons, {len(words)} words, "
-      f"{len(PHONEMES)} phonemes, {len(MINIMAL_PAIRS)} minimal pairs")
+      f"{len(PHONEMES)} phonemes, {len(contrasts_json)} contrasts, {len(ipa_json['minimalPairs'])} minimal pairs")

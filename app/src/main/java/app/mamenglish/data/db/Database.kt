@@ -87,7 +87,8 @@ abstract class StudyDao {
         insertLog(log)
     }
 
-    @Query("SELECT reviewedAt FROM review_log WHERE reviewedAt >= :since")
+    /** Study activity for streaks: vocabulary reviews plus completed listening drills. */
+    @Query("SELECT reviewedAt FROM review_log WHERE reviewedAt >= :since UNION ALL SELECT finishedAt FROM phoneme_session WHERE finishedAt >= :since")
     abstract fun observeActivitySince(since: Long): Flow<List<Long>>
 
     @Query("SELECT * FROM lesson_progress")
@@ -101,10 +102,14 @@ abstract class StudyDao {
 }
 
 @Database(
-    entities = [CardEntity::class, ReviewLogEntity::class, LessonProgressEntity::class],
-    version = 1,
+    entities = [
+        CardEntity::class, ReviewLogEntity::class, LessonProgressEntity::class,
+        PhonemeProgressEntity::class, PhonemeSessionEntity::class, PhonemeAttemptEntity::class,
+    ],
+    version = 2,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun studyDao(): StudyDao
+    abstract fun phonicsDao(): PhonicsDao
 }
