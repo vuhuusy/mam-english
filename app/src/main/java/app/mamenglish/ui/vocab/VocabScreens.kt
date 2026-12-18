@@ -17,9 +17,11 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.BarChart
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material3.AssistChip
 import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -40,9 +42,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -57,8 +56,23 @@ import app.mamenglish.data.vocab.VocabItem
 import app.mamenglish.ui.components.LocalSettings
 import app.mamenglish.ui.components.Pill
 import app.mamenglish.ui.components.SpeakButtons
-import app.mamenglish.ui.components.WordCard
 import app.mamenglish.ui.theme.Feedback
+
+private data class CollectionEntry(val label: Int, val kind: String? = null, val group: VocabGroup? = null, val key: String? = null)
+
+private val collections = listOf(
+    CollectionEntry(R.string.coll_saved, kind = "Saved"),
+    CollectionEntry(R.string.coll_weak, kind = "Weak"),
+    CollectionEntry(R.string.coll_everyday, group = VocabGroup.DOMAIN, key = "everyday"),
+    CollectionEntry(R.string.coll_academic, group = VocabGroup.DOMAIN, key = "academic"),
+    CollectionEntry(R.string.coll_business, group = VocabGroup.DOMAIN, key = "business"),
+    CollectionEntry(R.string.coll_technology, group = VocabGroup.DOMAIN, key = "technology"),
+    CollectionEntry(R.string.coll_travel, group = VocabGroup.DOMAIN, key = "travel"),
+    CollectionEntry(R.string.coll_work, group = VocabGroup.TOPIC, key = "work"),
+    CollectionEntry(R.string.coll_phrasal, group = VocabGroup.TYPE, key = "phrasal"),
+    CollectionEntry(R.string.coll_collocations, kind = "Collocations"),
+    CollectionEntry(R.string.coll_confusables, kind = "Confusables"),
+)
 
 private val groupTabs = listOf(
     VocabGroup.TOPIC to R.string.vocab_by_topic,
@@ -70,13 +84,40 @@ private val groupTabs = listOf(
 @Composable
 fun VocabScreen(
     onOpenCategory: (level: String, group: VocabGroup, key: String) -> Unit,
+    onOpenCollection: (kind: String) -> Unit,
+    onOpenSearch: () -> Unit,
+    onOpenStats: () -> Unit,
     vm: VocabHomeViewModel = viewModel(factory = VocabHomeViewModel.Factory),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val lang = LocalSettings.current.explainLang
 
-    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.vocab_title)) }) }) { padding ->
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(R.string.vocab_title)) },
+                actions = {
+                    IconButton(onClick = onOpenSearch) { Icon(Icons.Rounded.Search, stringResource(R.string.vocab_search_title)) }
+                    IconButton(onClick = onOpenStats) { Icon(Icons.Rounded.BarChart, stringResource(R.string.stats_title)) }
+                },
+            )
+        },
+    ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
+            // Learning collections: curated sets and cross-level domains, each a sequenced list (level, then frequency).
+            LazyRow(
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                items(collections, key = { it.label }) { c ->
+                    AssistChip(
+                        onClick = {
+                            if (c.kind != null) onOpenCollection(c.kind) else onOpenCategory("", c.group!!, c.key!!)
+                        },
+                        label = { Text(stringResource(c.label)) },
+                    )
+                }
+            }
             LazyRow(
                 contentPadding = PaddingValues(horizontal = 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -168,11 +209,12 @@ private fun levelDescription(level: String) = when (level) {
 fun VocabListScreen(
     onBack: () -> Unit,
     onStudy: (sessionId: String) -> Unit,
+    onOpenItem: (id: String) -> Unit,
+    onPractice: (ids: String) -> Unit,
     vm: VocabListViewModel = viewModel(factory = VocabListViewModel.Factory),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
     val lang = LocalSettings.current.explainLang
-    var expanded by rememberSaveable { mutableStateOf<String?>(null) }
     val remaining = state.items.count { it.id !in state.learned }
 
     Scaffold(
@@ -229,12 +271,17 @@ fun VocabListScreen(
                     }
                 }
             }
-            items(state.items, key = { it.id }) { item ->
-                if (expanded == item.id) {
-                    Column(Modifier.clickable { expanded = null }) { WordCard(item.toWord()) }
-                } else {
-                    VocabRow(item, learned = item.id in state.learned) { expanded = item.id }
+            val learnedHere = state.items.filter { it.id in state.learned }
+            if (learnedHere.isNotEmpty()) {
+                item(key = "practice") {
+                    androidx.compose.material3.OutlinedButton(
+                        onClick = { onPractice(learnedHere.shuffled().take(10).joinToString(",") { it.id }) },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text(stringResource(R.string.list_practice_learned, minOf(10, learnedHere.size))) }
                 }
+            }
+            items(state.items, key = { it.id }) { item ->
+                VocabRow(item, learned = item.id in state.learned) { onOpenItem(item.id) }
             }
         }
     }
@@ -266,54 +313,4 @@ private fun VocabRow(item: VocabItem, learned: Boolean, onClick: () -> Unit) {
         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
         modifier = Modifier.clickable(onClick = onClick),
     )
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun VocabItemScreen(
-    onBack: () -> Unit,
-    onOpenDictionary: (word: String) -> Unit,
-    onOpenList: (level: String, topic: String) -> Unit,
-    vm: VocabItemViewModel = viewModel(factory = VocabItemViewModel.Factory),
-) {
-    val state by vm.state.collectAsStateWithLifecycle()
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.widget_word_name)) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back)) }
-                },
-            )
-        },
-    ) { padding ->
-        val item = state.item
-        if (state.loading || item == null) {
-            Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) {
-                if (state.loading) CircularProgressIndicator() else Text(stringResource(R.string.vocab_item_missing))
-            }
-            return@Scaffold
-        }
-        Column(
-            Modifier.fillMaxSize().padding(padding).padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Pill(item.level)
-                if (state.learned) {
-                    Icon(Icons.Rounded.CheckCircle, null, tint = Feedback.correct)
-                    Text(stringResource(R.string.vocab_learned), style = MaterialTheme.typography.labelLarge)
-                }
-            }
-            WordCard(item.toWord())
-            if (item.type == "word") {
-                OutlinedButton(onClick = { onOpenDictionary(item.text) }, modifier = Modifier.fillMaxWidth()) {
-                    Text(stringResource(R.string.vocab_item_dictionary))
-                }
-            }
-            Button(onClick = { onOpenList(item.level, item.topic) }, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.vocab_item_study_topic))
-            }
-        }
-    }
 }

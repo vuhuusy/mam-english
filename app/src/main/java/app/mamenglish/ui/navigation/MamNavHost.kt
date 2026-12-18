@@ -41,7 +41,11 @@ import app.mamenglish.ui.path.PathScreen
 import app.mamenglish.ui.review.ReviewScreen
 import app.mamenglish.ui.settings.SettingsScreen
 import app.mamenglish.data.vocab.VocabGroup
-import app.mamenglish.ui.vocab.VocabItemScreen
+import app.mamenglish.ui.vocab.VocabCollectionScreen
+import app.mamenglish.ui.vocab.VocabPracticeScreen
+import app.mamenglish.ui.vocab.VocabSearchScreen
+import app.mamenglish.ui.vocab.VocabStatsScreen
+import app.mamenglish.ui.vocab.WordDetailScreen
 import app.mamenglish.ui.vocab.VocabListScreen
 import app.mamenglish.widget.DeepLink
 import app.mamenglish.ui.vocab.VocabScreen
@@ -68,8 +72,13 @@ import kotlin.reflect.KClass
 /** One vocabulary category at a level, e.g. ("B2", "domain", "business"). */
 @Serializable data class VocabListRoute(val level: String, val group: String, val key: String)
 
-/** A single vocabulary item (opened from the word-of-the-day widget). */
+/** A vocabulary item's detail page; id may be "t:<word>" to look the word up by spelling. */
 @Serializable data class VocabItemRoute(val id: String)
+/** Mixed practice for up to 10 vocabulary ids (comma-separated). */
+@Serializable data class VocabPracticeRoute(val ids: String)
+@Serializable object VocabSearchRoute
+@Serializable object VocabStatsRoute
+@Serializable data class VocabCollectionRoute(val kind: String)
 
 /** Offline dictionary entry, by headword id (from search) or by word (synonym / lemma links). */
 @Serializable data class DictEntryRoute(val id: Long = -1, val word: String = "")
@@ -148,17 +157,47 @@ fun MamNavHost(deepLink: Pair<String, String?>? = null, onDeepLinkHandled: () ->
             }
             composable<ReviewRoute> { ReviewScreen() }
             composable<VocabRoute> {
-                VocabScreen(onOpenCategory = { level, group, key -> nav.navigate(VocabListRoute(level, group.key, key)) })
+                VocabScreen(
+                    onOpenCategory = { level, group, key -> nav.navigate(VocabListRoute(level, group.key, key)) },
+                    onOpenCollection = { kind -> nav.navigate(VocabCollectionRoute(kind)) },
+                    onOpenSearch = { nav.navigate(VocabSearchRoute) },
+                    onOpenStats = { nav.navigate(VocabStatsRoute) },
+                )
             }
             composable<VocabItemRoute> {
-                VocabItemScreen(
+                WordDetailScreen(
                     onBack = nav::navigateUp,
                     onOpenDictionary = { w -> nav.navigate(DictEntryRoute(word = w)) },
                     onOpenList = { level, topic -> nav.navigate(VocabListRoute(level, VocabGroup.TOPIC.key, topic)) },
+                    onPractice = { ids -> nav.navigate(VocabPracticeRoute(ids)) },
+                    onOpenItem = { id -> nav.navigate(VocabItemRoute(id)) },
+                    onOpenWord = { w -> nav.navigate(VocabItemRoute("t:$w")) },
+                )
+            }
+            composable<VocabPracticeRoute> { VocabPracticeScreen(onClose = nav::navigateUp) }
+            composable<VocabSearchRoute> {
+                VocabSearchScreen(
+                    onBack = nav::navigateUp,
+                    onOpenItem = { nav.navigate(VocabItemRoute(it)) },
+                    onOpenDictionary = { w -> nav.navigate(DictEntryRoute(word = w)) },
+                )
+            }
+            composable<VocabStatsRoute> { VocabStatsScreen(onBack = nav::navigateUp) }
+            composable<VocabCollectionRoute> {
+                VocabCollectionScreen(
+                    onBack = nav::navigateUp,
+                    onOpenItem = { nav.navigate(VocabItemRoute(it)) },
+                    onOpenWord = { w -> nav.navigate(VocabItemRoute("t:$w")) },
+                    onPractice = { ids -> nav.navigate(VocabPracticeRoute(ids)) },
                 )
             }
             composable<VocabListRoute> {
-                VocabListScreen(onBack = nav::navigateUp, onStudy = { nav.navigate(LessonRoute(it)) })
+                VocabListScreen(
+                    onBack = nav::navigateUp,
+                    onStudy = { nav.navigate(LessonRoute(it)) },
+                    onOpenItem = { nav.navigate(VocabItemRoute(it)) },
+                    onPractice = { ids -> nav.navigate(VocabPracticeRoute(ids)) },
+                )
             }
             composable<IpaRoute> {
                 IpaScreen(

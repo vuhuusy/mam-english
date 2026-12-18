@@ -69,6 +69,48 @@ class StudyRepository(
         return entity
     }
 
+    /**
+     * One practice session's result for a word: a single FSRS review (so several activities in one
+     * session don't count as several spaced reviews), plus one log row per activity so accuracy can
+     * be tracked per recall dimension.
+     */
+    suspend fun recordPractice(wordId: String, rating: Rating, attempts: List<Pair<String, Rating>>, elapsedMs: Long): CardEntity {
+        val now = now()
+        val existing = dao.card(wordId)
+        val scheduler = scheduler()
+        val before = existing?.toDomain() ?: scheduler.newCard(now)
+        val after = scheduler.review(before, rating, now)
+        val wasReview = existing?.phase == CardPhase.Review.value
+        val entity = CardEntity(
+            wordId = wordId,
+            phase = after.phase.value,
+            step = after.step,
+            stability = after.stability,
+            difficulty = after.difficulty,
+            dueAt = after.due.toEpochMilli(),
+            lastReviewAt = after.lastReview?.toEpochMilli(),
+            reps = (existing?.reps ?: 0) + 1,
+            lapses = (existing?.lapses ?: 0) + if (wasReview && rating == Rating.Again) 1 else 0,
+        )
+        val per = if (attempts.isEmpty()) 0 else elapsedMs / attempts.size
+        dao.savePractice(entity, attempts.map { (type, r) ->
+            ReviewLogEntity(wordId = wordId, rating = r.value, exerciseType = type, elapsedMs = per, reviewedAt = now.toEpochMilli())
+        })
+        return entity
+    }
+
+    /** "Mark as learning": puts the word in the deck, due now, without counting a review. */
+    suspend fun addToDeck(wordId: String) {
+        val card = FsrsScheduler().newCard(now())
+        dao.insertCardIfAbsent(
+            CardEntity(wordId, card.phase.value, card.step, null, null, card.due.toEpochMilli(), null, 0, 0),
+        )
+    }
+
+    fun observeCards(): Flow<List<CardEntity>> = dao.observeCards()
+    fun observeWeakIds(limit: Int = 50): Flow<List<String>> = dao.observeWeakIds(limit)
+    fun observeLogStats(since: Instant) = dao.observeLogStats(since.toEpochMilli())
+
     suspend fun completeLesson(lessonId: String, scorePercent: Int) {
         val best = maxOf(scorePercent, dao.lessonProgress(lessonId)?.bestScorePercent ?: 0)
         dao.saveLessonProgress(LessonProgressEntity(lessonId, now().toEpochMilli(), best))

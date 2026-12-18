@@ -3,6 +3,8 @@ package app.mamenglish
 import android.content.Context
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.room.Room
+import app.mamenglish.data.ai.AiAssistant
+import app.mamenglish.data.ai.NoAiAssistant
 import app.mamenglish.data.content.ContentRepository
 import app.mamenglish.data.db.AppDatabase
 import app.mamenglish.data.db.MIGRATION_1_2
@@ -12,6 +14,8 @@ import app.mamenglish.data.phonics.PhonicsRepository
 import app.mamenglish.data.settings.SettingsRepository
 import app.mamenglish.data.study.StudyRepository
 import app.mamenglish.data.vocab.LexiconRepository
+import app.mamenglish.data.vocab.VocabExtrasRepository
+import app.mamenglish.data.vocab.VocabPrefs
 import app.mamenglish.data.vocab.VocabRepository
 import app.mamenglish.platform.SoundManager
 import app.mamenglish.platform.Speaker
@@ -48,6 +52,11 @@ class AppContainer(context: Context) {
     val study = StudyRepository(database.studyDao(), settings, clock)
     val phonics = PhonicsRepository(database.phonicsDao(), content, settings, clock)
     val vocab = VocabRepository(app, io)
+    val vocabExtras = VocabExtrasRepository(app.assets, io)
+    val vocabPrefs = VocabPrefs(app.settingsStore)
+
+    /** Optional LLM features; none configured yet (see AiAssistant). */
+    val ai: AiAssistant = NoAiAssistant
     val lexicon = LexiconRepository(content, vocab)
     val speaker = Speaker(app)
     val sound = SoundManager(app, settings, speaker, appScope)

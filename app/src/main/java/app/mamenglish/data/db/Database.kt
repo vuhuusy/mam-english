@@ -45,6 +45,9 @@ data class LessonProgressEntity(
     val bestScorePercent: Int,
 )
 
+/** Review counts per exercise type ("dimension"); good = rated Hard or better. */
+data class LogStat(val exerciseType: String, val total: Int, val good: Int)
+
 @Dao
 abstract class StudyDao {
     @Query("SELECT * FROM card WHERE wordId = :wordId")
@@ -90,6 +93,25 @@ abstract class StudyDao {
     /** Study activity for streaks: vocabulary reviews plus completed listening drills. */
     @Query("SELECT reviewedAt FROM review_log WHERE reviewedAt >= :since UNION ALL SELECT finishedAt FROM phoneme_session WHERE finishedAt >= :since")
     abstract fun observeActivitySince(since: Long): Flow<List<Long>>
+
+    @Query("SELECT * FROM card")
+    abstract fun observeCards(): Flow<List<CardEntity>>
+
+    /** Frequently forgotten or hard words first. */
+    @Query("SELECT wordId FROM card WHERE lapses > 0 OR difficulty >= 7 ORDER BY lapses DESC, difficulty DESC LIMIT :limit")
+    abstract fun observeWeakIds(limit: Int): Flow<List<String>>
+
+    @Query("SELECT exerciseType, COUNT(*) AS total, SUM(rating > 1) AS good FROM review_log WHERE reviewedAt >= :since GROUP BY exerciseType")
+    abstract fun observeLogStats(since: Long): Flow<List<LogStat>>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    abstract suspend fun insertCardIfAbsent(card: CardEntity)
+
+    @Transaction
+    open suspend fun savePractice(card: CardEntity, logs: List<ReviewLogEntity>) {
+        upsertCard(card)
+        logs.forEach { insertLog(it) }
+    }
 
     @Query("SELECT * FROM lesson_progress")
     abstract fun observeLessonProgress(): Flow<List<LessonProgressEntity>>

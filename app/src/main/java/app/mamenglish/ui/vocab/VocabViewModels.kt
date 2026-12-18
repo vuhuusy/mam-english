@@ -17,7 +17,6 @@ import app.mamenglish.data.vocab.VocabGroup
 import app.mamenglish.data.vocab.VocabIndexRow
 import app.mamenglish.data.vocab.VocabItem
 import app.mamenglish.data.vocab.VocabRepository
-import app.mamenglish.ui.navigation.VocabItemRoute
 import app.mamenglish.ui.navigation.VocabListRoute
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -111,23 +110,6 @@ class VocabListViewModel(
     companion object {
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer { container.let { VocabListViewModel(createSavedStateHandle(), it.vocab, it.study, it.settings) } }
-        }
-    }
-}
-
-data class VocabItemState(val loading: Boolean = true, val item: VocabItem? = null, val learned: Boolean = false)
-
-/** One vocabulary item, opened from the word-of-the-day widget. */
-class VocabItemViewModel(saved: SavedStateHandle, vocab: VocabRepository, study: StudyRepository) : ViewModel() {
-    private val id = saved.toRoute<VocabItemRoute>().id
-
-    val state: StateFlow<VocabItemState> = combine(flow { emit(vocab.items(listOf(id)).firstOrNull()) }, study.observeCardIds()) { item, ids ->
-        VocabItemState(false, item, id in ids)
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), VocabItemState())
-
-    companion object {
-        val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer { container.let { VocabItemViewModel(createSavedStateHandle(), it.vocab, it.study) } }
         }
     }
 }

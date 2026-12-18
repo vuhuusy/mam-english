@@ -1,0 +1,3110 @@
+{
+ "version": 1,
+ "collocations": {
+  "make": [
+   {
+    "phrase": "make a decision",
+    "vi": "đưa ra quyết định",
+    "en": "We need to make a decision by Friday.",
+    "exVi": "Chúng ta cần đưa ra quyết định trước thứ Sáu."
+   },
+   {
+    "phrase": "make a mistake",
+    "vi": "mắc lỗi",
+    "en": "Everyone makes mistakes when they learn a language.",
+    "exVi": "Ai cũng mắc lỗi khi học một ngôn ngữ."
+   },
+   {
+    "phrase": "make money",
+    "vi": "kiếm tiền",
+    "en": "She makes money by selling cakes online.",
+    "exVi": "Cô ấy kiếm tiền bằng cách bán bánh trên mạng."
+   },
+   {
+    "phrase": "make progress",
+    "vi": "tiến bộ",
+    "en": "You are making good progress with your English.",
+    "exVi": "Bạn đang tiến bộ tốt với tiếng Anh."
+   },
+   {
+    "phrase": "make an effort",
+    "vi": "cố gắng, nỗ lực",
+    "en": "Please make an effort to arrive on time.",
+    "exVi": "Hãy cố gắng đến đúng giờ."
+   }
+  ],
+  "do": [
+   {
+    "phrase": "do homework",
+    "vi": "làm bài tập về nhà",
+    "en": "I usually do my homework after dinner.",
+    "exVi": "Tôi thường làm bài tập sau bữa tối."
+   },
+   {
+    "phrase": "do the shopping",
+    "vi": "đi mua sắm (đồ dùng hằng ngày)",
+    "en": "My dad does the shopping on Saturdays.",
+    "exVi": "Bố tôi đi chợ vào thứ Bảy."
+   },
+   {
+    "phrase": "do business",
+    "vi": "làm ăn, kinh doanh",
+    "en": "They do business with companies in Japan.",
+    "exVi": "Họ làm ăn với các công ty ở Nhật."
+   },
+   {
+    "phrase": "do your best",
+    "vi": "cố gắng hết sức",
+    "en": "Just do your best in the exam.",
+    "exVi": "Cứ cố gắng hết sức trong kỳ thi."
+   },
+   {
+    "phrase": "do exercise",
+    "vi": "tập thể dục",
+    "en": "I try to do some exercise every morning.",
+    "exVi": "Tôi cố gắng tập thể dục mỗi sáng."
+   }
+  ],
+  "take": [
+   {
+    "phrase": "take a photo",
+    "vi": "chụp ảnh",
+    "en": "Can you take a photo of us?",
+    "exVi": "Bạn chụp giúp chúng tôi một tấm ảnh được không?"
+   },
+   {
+    "phrase": "take a break",
+    "vi": "nghỉ giải lao",
+    "en": "Let's take a short break.",
+    "exVi": "Mình nghỉ giải lao một chút nhé."
+   },
+   {
+    "phrase": "take responsibility",
+    "vi": "chịu trách nhiệm",
+    "en": "The manager took responsibility for the problem.",
+    "exVi": "Người quản lý đã nhận trách nhiệm về vấn đề đó."
+   },
+   {
+    "phrase": "take part in",
+    "vi": "tham gia",
+    "en": "Thirty students took part in the competition.",
+    "exVi": "Ba mươi học sinh đã tham gia cuộc thi."
+   },
+   {
+    "phrase": "take a bus",
+    "vi": "đi xe buýt",
+    "en": "I take the bus to work every day.",
+    "exVi": "Ngày nào tôi cũng đi xe buýt đi làm."
+   }
+  ],
+  "have": [
+   {
+    "phrase": "have breakfast",
+    "vi": "ăn sáng",
+    "en": "We usually have breakfast at seven.",
+    "exVi": "Chúng tôi thường ăn sáng lúc bảy giờ."
+   },
+   {
+    "phrase": "have a look",
+    "vi": "xem qua",
+    "en": "Can I have a look at your notes?",
+    "exVi": "Tôi xem qua ghi chép của bạn được không?"
+   },
+   {
+    "phrase": "have fun",
+    "vi": "vui vẻ, chơi vui",
+    "en": "Have fun at the party!",
+    "exVi": "Chúc bạn vui ở bữa tiệc!"
+   },
+   {
+    "phrase": "have a problem",
+    "vi": "gặp vấn đề",
+    "en": "I have a problem with my phone.",
+    "exVi": "Điện thoại của tôi đang có vấn đề."
+   }
+  ],
+  "get": [
+   {
+    "phrase": "get married",
+    "vi": "kết hôn",
+    "en": "They got married last summer.",
+    "exVi": "Họ đã kết hôn vào mùa hè năm ngoái."
+   },
+   {
+    "phrase": "get a job",
+    "vi": "kiếm được việc làm",
+    "en": "He got a job at a bank.",
+    "exVi": "Anh ấy đã tìm được việc ở một ngân hàng."
+   },
+   {
+    "phrase": "get ready",
+    "vi": "chuẩn bị sẵn sàng",
+    "en": "Get ready, we're leaving in five minutes.",
+    "exVi": "Chuẩn bị đi, năm phút nữa mình đi."
+   },
+   {
+    "phrase": "get lost",
+    "vi": "bị lạc",
+    "en": "We got lost in the old town.",
+    "exVi": "Chúng tôi bị lạc trong khu phố cổ."
+   }
+  ],
+  "pay": [
+   {
+    "phrase": "pay attention",
+    "vi": "chú ý",
+    "en": "Please pay attention to the instructions.",
+    "exVi": "Hãy chú ý đến phần hướng dẫn."
+   },
+   {
+    "phrase": "pay a bill",
+    "vi": "thanh toán hoá đơn",
+    "en": "I paid the electricity bill online.",
+    "exVi": "Tôi đã thanh toán hoá đơn tiền điện trên mạng."
+   },
+   {
+    "phrase": "pay a visit",
+    "vi": "đến thăm",
+    "en": "We paid a visit to our grandparents.",
+    "exVi": "Chúng tôi đã đến thăm ông bà."
+   }
+  ],
+  "keep": [
+   {
+    "phrase": "keep a promise",
+    "vi": "giữ lời hứa",
+    "en": "He always keeps his promises.",
+    "exVi": "Anh ấy luôn giữ lời hứa."
+   },
+   {
+    "phrase": "keep in touch",
+    "vi": "giữ liên lạc",
+    "en": "Let's keep in touch after the course.",
+    "exVi": "Sau khoá học mình giữ liên lạc nhé."
+   },
+   {
+    "phrase": "keep calm",
+    "vi": "giữ bình tĩnh",
+    "en": "Try to keep calm during the interview.",
+    "exVi": "Hãy cố giữ bình tĩnh trong buổi phỏng vấn."
+   }
+  ],
+  "catch": [
+   {
+    "phrase": "catch a cold",
+    "vi": "bị cảm lạnh",
+    "en": "Wear a coat or you'll catch a cold.",
+    "exVi": "Mặc áo khoác vào kẻo bị cảm lạnh."
+   },
+   {
+    "phrase": "catch a train",
+    "vi": "bắt kịp chuyến tàu",
+    "en": "We need to leave now to catch the train.",
+    "exVi": "Phải đi ngay để kịp chuyến tàu."
+   },
+   {
+    "phrase": "catch someone's attention",
+    "vi": "thu hút sự chú ý của ai",
+    "en": "The bright poster caught my attention.",
+    "exVi": "Tấm áp phích sặc sỡ thu hút sự chú ý của tôi."
+   }
+  ],
+  "save": [
+   {
+    "phrase": "save money",
+    "vi": "tiết kiệm tiền",
+    "en": "I'm saving money for a new laptop.",
+    "exVi": "Tôi đang tiết kiệm tiền mua laptop mới."
+   },
+   {
+    "phrase": "save time",
+    "vi": "tiết kiệm thời gian",
+    "en": "Online banking saves a lot of time.",
+    "exVi": "Ngân hàng trực tuyến tiết kiệm rất nhiều thời gian."
+   },
+   {
+    "phrase": "save a life",
+    "vi": "cứu một mạng người",
+    "en": "The doctors saved his life.",
+    "exVi": "Các bác sĩ đã cứu sống anh ấy."
+   }
+  ],
+  "tell": [
+   {
+    "phrase": "tell the truth",
+    "vi": "nói sự thật",
+    "en": "Please tell me the truth.",
+    "exVi": "Hãy nói cho tôi sự thật."
+   },
+   {
+    "phrase": "tell a lie",
+    "vi": "nói dối",
+    "en": "He told a lie to his parents.",
+    "exVi": "Cậu ấy đã nói dối bố mẹ."
+   },
+   {
+    "phrase": "tell a story",
+    "vi": "kể chuyện",
+    "en": "Grandma told us a story before bed.",
+    "exVi": "Bà kể cho chúng tôi một câu chuyện trước khi ngủ."
+   }
+  ],
+  "decision": [
+   {
+    "phrase": "make a decision",
+    "vi": "đưa ra quyết định",
+    "en": "It was hard to make a decision.",
+    "exVi": "Thật khó để đưa ra quyết định."
+   },
+   {
+    "phrase": "a difficult decision",
+    "vi": "một quyết định khó khăn",
+    "en": "Leaving my hometown was a difficult decision.",
+    "exVi": "Rời quê là một quyết định khó khăn."
+   },
+   {
+    "phrase": "a final decision",
+    "vi": "quyết định cuối cùng",
+    "en": "The final decision is yours.",
+    "exVi": "Quyết định cuối cùng là của bạn."
+   }
+  ],
+  "rain": [
+   {
+    "phrase": "heavy rain",
+    "vi": "mưa to",
+    "en": "Heavy rain caused flooding in the city.",
+    "exVi": "Mưa to gây ngập lụt trong thành phố."
+   },
+   {
+    "phrase": "light rain",
+    "vi": "mưa nhỏ, mưa phùn",
+    "en": "There was light rain in the morning.",
+    "exVi": "Buổi sáng có mưa nhỏ."
+   },
+   {
+    "phrase": "pouring rain",
+    "vi": "mưa như trút",
+    "en": "We walked home in the pouring rain.",
+    "exVi": "Chúng tôi đi bộ về nhà dưới mưa như trút."
+   }
+  ],
+  "traffic": [
+   {
+    "phrase": "heavy traffic",
+    "vi": "giao thông đông đúc, kẹt xe",
+    "en": "There is always heavy traffic at rush hour.",
+    "exVi": "Giờ cao điểm lúc nào cũng kẹt xe."
+   },
+   {
+    "phrase": "traffic jam",
+    "vi": "tắc đường",
+    "en": "I was stuck in a traffic jam for an hour.",
+    "exVi": "Tôi bị kẹt xe cả tiếng đồng hồ."
+   },
+   {
+    "phrase": "traffic lights",
+    "vi": "đèn giao thông",
+    "en": "Turn left at the traffic lights.",
+    "exVi": "Rẽ trái ở chỗ đèn giao thông."
+   }
+  ],
+  "attention": [
+   {
+    "phrase": "pay attention",
+    "vi": "chú ý",
+    "en": "Pay attention to the road.",
+    "exVi": "Chú ý nhìn đường."
+   },
+   {
+    "phrase": "attract attention",
+    "vi": "thu hút sự chú ý",
+    "en": "The new phone attracted a lot of attention.",
+    "exVi": "Chiếc điện thoại mới thu hút rất nhiều sự chú ý."
+   },
+   {
+    "phrase": "draw attention to",
+    "vi": "khiến người khác chú ý tới",
+    "en": "The report draws attention to the problem.",
+    "exVi": "Bản báo cáo khiến mọi người chú ý tới vấn đề."
+   }
+  ],
+  "problem": [
+   {
+    "phrase": "solve a problem",
+    "vi": "giải quyết vấn đề",
+    "en": "We worked together to solve the problem.",
+    "exVi": "Chúng tôi cùng nhau giải quyết vấn đề."
+   },
+   {
+    "phrase": "a serious problem",
+    "vi": "một vấn đề nghiêm trọng",
+    "en": "Pollution is a serious problem in big cities.",
+    "exVi": "Ô nhiễm là vấn đề nghiêm trọng ở các thành phố lớn."
+   },
+   {
+    "phrase": "cause a problem",
+    "vi": "gây ra vấn đề",
+    "en": "The update caused a problem with the app.",
+    "exVi": "Bản cập nhật gây lỗi cho ứng dụng."
+   }
+  ],
+  "question": [
+   {
+    "phrase": "ask a question",
+    "vi": "đặt câu hỏi",
+    "en": "Can I ask a question?",
+    "exVi": "Tôi hỏi một câu được không?"
+   },
+   {
+    "phrase": "answer a question",
+    "vi": "trả lời câu hỏi",
+    "en": "She answered every question correctly.",
+    "exVi": "Cô ấy trả lời đúng mọi câu hỏi."
+   },
+   {
+    "phrase": "a good question",
+    "vi": "câu hỏi hay",
+    "en": "That's a good question.",
+    "exVi": "Câu hỏi hay đấy."
+   }
+  ],
+  "opportunity": [
+   {
+    "phrase": "take the opportunity",
+    "vi": "tận dụng cơ hội",
+    "en": "I took the opportunity to practise my English.",
+    "exVi": "Tôi tận dụng cơ hội để luyện tiếng Anh."
+   },
+   {
+    "phrase": "miss an opportunity",
+    "vi": "bỏ lỡ cơ hội",
+    "en": "Don't miss this opportunity.",
+    "exVi": "Đừng bỏ lỡ cơ hội này."
+   },
+   {
+    "phrase": "a job opportunity",
+    "vi": "cơ hội việc làm",
+    "en": "She was offered a job opportunity in Singapore.",
+    "exVi": "Cô ấy được mời một cơ hội việc làm ở Singapore."
+   }
+  ],
+  "experience": [
+   {
+    "phrase": "gain experience",
+    "vi": "tích luỹ kinh nghiệm",
+    "en": "I want to gain experience before starting my own business.",
+    "exVi": "Tôi muốn tích luỹ kinh nghiệm trước khi tự kinh doanh."
+   },
+   {
+    "phrase": "work experience",
+    "vi": "kinh nghiệm làm việc",
+    "en": "Do you have any work experience?",
+    "exVi": "Bạn có kinh nghiệm làm việc không?"
+   },
+   {
+    "phrase": "a great experience",
+    "vi": "một trải nghiệm tuyệt vời",
+    "en": "Studying abroad was a great experience.",
+    "exVi": "Du học là một trải nghiệm tuyệt vời."
+   }
+  ],
+  "effort": [
+   {
+    "phrase": "make an effort",
+    "vi": "nỗ lực, cố gắng",
+    "en": "He made an effort to be friendly.",
+    "exVi": "Anh ấy đã cố gắng tỏ ra thân thiện."
+   },
+   {
+    "phrase": "a lot of effort",
+    "vi": "rất nhiều công sức",
+    "en": "The project took a lot of effort.",
+    "exVi": "Dự án tốn rất nhiều công sức."
+   },
+   {
+    "phrase": "worth the effort",
+    "vi": "đáng công sức bỏ ra",
+    "en": "Learning a language is worth the effort.",
+    "exVi": "Học một ngôn ngữ là đáng công sức."
+   }
+  ],
+  "information": [
+   {
+    "phrase": "useful information",
+    "vi": "thông tin hữu ích",
+    "en": "This website has a lot of useful information.",
+    "exVi": "Trang web này có nhiều thông tin hữu ích."
+   },
+   {
+    "phrase": "a piece of information",
+    "vi": "một mẩu thông tin",
+    "en": "That's an interesting piece of information.",
+    "exVi": "Đó là một thông tin thú vị."
+   },
+   {
+    "phrase": "further information",
+    "vi": "thông tin thêm",
+    "en": "For further information, please call us.",
+    "exVi": "Để biết thêm thông tin, vui lòng gọi cho chúng tôi."
+   }
+  ],
+  "money": [
+   {
+    "phrase": "save money",
+    "vi": "tiết kiệm tiền",
+    "en": "We cook at home to save money.",
+    "exVi": "Chúng tôi nấu ăn ở nhà để tiết kiệm tiền."
+   },
+   {
+    "phrase": "spend money",
+    "vi": "tiêu tiền",
+    "en": "She spends a lot of money on books.",
+    "exVi": "Cô ấy tiêu nhiều tiền vào sách."
+   },
+   {
+    "phrase": "waste money",
+    "vi": "phí tiền",
+    "en": "Don't waste money on things you don't need.",
+    "exVi": "Đừng phí tiền vào những thứ không cần."
+   }
+  ],
+  "time": [
+   {
+    "phrase": "spend time",
+    "vi": "dành thời gian",
+    "en": "I like to spend time with my family.",
+    "exVi": "Tôi thích dành thời gian cho gia đình."
+   },
+   {
+    "phrase": "waste time",
+    "vi": "lãng phí thời gian",
+    "en": "Stop wasting time and start studying.",
+    "exVi": "Đừng lãng phí thời gian nữa, học đi."
+   },
+   {
+    "phrase": "on time",
+    "vi": "đúng giờ",
+    "en": "The train arrived on time.",
+    "exVi": "Tàu đến đúng giờ."
+   },
+   {
+    "phrase": "in time",
+    "vi": "kịp lúc",
+    "en": "We got there just in time.",
+    "exVi": "Chúng tôi đến vừa kịp lúc."
+   }
+  ],
+  "mind": [
+   {
+    "phrase": "change your mind",
+    "vi": "đổi ý",
+    "en": "If you change your mind, call me.",
+    "exVi": "Nếu đổi ý thì gọi tôi nhé."
+   },
+   {
+    "phrase": "make up your mind",
+    "vi": "quyết định",
+    "en": "I can't make up my mind.",
+    "exVi": "Tôi không quyết định được."
+   },
+   {
+    "phrase": "keep in mind",
+    "vi": "ghi nhớ, lưu ý",
+    "en": "Keep in mind that the shop closes at six.",
+    "exVi": "Lưu ý là cửa hàng đóng cửa lúc sáu giờ."
+   }
+  ],
+  "advice": [
+   {
+    "phrase": "give advice",
+    "vi": "cho lời khuyên",
+    "en": "My teacher gave me some good advice.",
+    "exVi": "Thầy giáo cho tôi vài lời khuyên hay."
+   },
+   {
+    "phrase": "ask for advice",
+    "vi": "xin lời khuyên",
+    "en": "You should ask a doctor for advice.",
+    "exVi": "Bạn nên xin ý kiến bác sĩ."
+   },
+   {
+    "phrase": "follow advice",
+    "vi": "làm theo lời khuyên",
+    "en": "I followed her advice and it worked.",
+    "exVi": "Tôi làm theo lời khuyên của cô ấy và nó hiệu quả."
+   }
+  ],
+  "goal": [
+   {
+    "phrase": "set a goal",
+    "vi": "đặt mục tiêu",
+    "en": "Set a goal for each week.",
+    "exVi": "Hãy đặt mục tiêu cho mỗi tuần."
+   },
+   {
+    "phrase": "achieve a goal",
+    "vi": "đạt được mục tiêu",
+    "en": "She achieved her goal of running a marathon.",
+    "exVi": "Cô ấy đã đạt mục tiêu chạy marathon."
+   },
+   {
+    "phrase": "a long-term goal",
+    "vi": "mục tiêu dài hạn",
+    "en": "My long-term goal is to work abroad.",
+    "exVi": "Mục tiêu dài hạn của tôi là làm việc ở nước ngoài."
+   }
+  ],
+  "research": [
+   {
+    "phrase": "carry out research",
+    "vi": "tiến hành nghiên cứu",
+    "en": "Scientists carried out research on the new vaccine.",
+    "exVi": "Các nhà khoa học tiến hành nghiên cứu về vắc-xin mới."
+   },
+   {
+    "phrase": "do research",
+    "vi": "nghiên cứu, tìm hiểu",
+    "en": "Do some research before you buy a car.",
+    "exVi": "Hãy tìm hiểu kỹ trước khi mua xe."
+   },
+   {
+    "phrase": "research shows",
+    "vi": "nghiên cứu cho thấy",
+    "en": "Research shows that sleep improves memory.",
+    "exVi": "Nghiên cứu cho thấy giấc ngủ cải thiện trí nhớ."
+   }
+  ],
+  "impact": [
+   {
+    "phrase": "have an impact on",
+    "vi": "có tác động đến",
+    "en": "Social media has a big impact on young people.",
+    "exVi": "Mạng xã hội có tác động lớn đến giới trẻ."
+   },
+   {
+    "phrase": "a negative impact",
+    "vi": "tác động tiêu cực",
+    "en": "Stress can have a negative impact on health.",
+    "exVi": "Căng thẳng có thể tác động tiêu cực đến sức khoẻ."
+   },
+   {
+    "phrase": "a significant impact",
+    "vi": "tác động đáng kể",
+    "en": "The new law had a significant impact on prices.",
+    "exVi": "Luật mới có tác động đáng kể đến giá cả."
+   }
+  ],
+  "role": [
+   {
+    "phrase": "play a role",
+    "vi": "đóng vai trò",
+    "en": "Parents play an important role in education.",
+    "exVi": "Cha mẹ đóng vai trò quan trọng trong giáo dục."
+   },
+   {
+    "phrase": "a key role",
+    "vi": "vai trò then chốt",
+    "en": "Technology plays a key role in modern life.",
+    "exVi": "Công nghệ đóng vai trò then chốt trong cuộc sống hiện đại."
+   }
+  ],
+  "attempt": [
+   {
+    "phrase": "make an attempt",
+    "vi": "thử, cố gắng làm",
+    "en": "He made an attempt to fix the computer.",
+    "exVi": "Anh ấy đã thử sửa máy tính."
+   },
+   {
+    "phrase": "a failed attempt",
+    "vi": "một lần thử thất bại",
+    "en": "After several failed attempts, she passed the test.",
+    "exVi": "Sau vài lần thất bại, cô ấy đã thi đỗ."
+   }
+  ],
+  "highly": [
+   {
+    "phrase": "highly recommended",
+    "vi": "rất được khuyên dùng",
+    "en": "This restaurant is highly recommended.",
+    "exVi": "Nhà hàng này rất được khen ngợi."
+   },
+   {
+    "phrase": "highly unlikely",
+    "vi": "rất khó xảy ra",
+    "en": "It's highly unlikely that it will snow.",
+    "exVi": "Rất khó có chuyện trời đổ tuyết."
+   },
+   {
+    "phrase": "highly skilled",
+    "vi": "tay nghề cao",
+    "en": "The company needs highly skilled workers.",
+    "exVi": "Công ty cần công nhân tay nghề cao."
+   }
+  ],
+  "deeply": [
+   {
+    "phrase": "deeply concerned",
+    "vi": "hết sức lo ngại",
+    "en": "We are deeply concerned about the situation.",
+    "exVi": "Chúng tôi hết sức lo ngại về tình hình."
+   },
+   {
+    "phrase": "deeply grateful",
+    "vi": "vô cùng biết ơn",
+    "en": "I am deeply grateful for your help.",
+    "exVi": "Tôi vô cùng biết ơn sự giúp đỡ của bạn."
+   }
+  ],
+  "strong": [
+   {
+    "phrase": "strong coffee",
+    "vi": "cà phê đặc",
+    "en": "I need a cup of strong coffee.",
+    "exVi": "Tôi cần một cốc cà phê đặc."
+   },
+   {
+    "phrase": "strong wind",
+    "vi": "gió mạnh",
+    "en": "Strong winds damaged several houses.",
+    "exVi": "Gió mạnh làm hư hại nhiều ngôi nhà."
+   },
+   {
+    "phrase": "a strong accent",
+    "vi": "giọng địa phương nặng",
+    "en": "He speaks with a strong accent.",
+    "exVi": "Anh ấy nói giọng địa phương rất nặng."
+   }
+  ],
+  "heavy": [
+   {
+    "phrase": "heavy rain",
+    "vi": "mưa to",
+    "en": "The match was cancelled because of heavy rain.",
+    "exVi": "Trận đấu bị huỷ vì mưa to."
+   },
+   {
+    "phrase": "heavy traffic",
+    "vi": "giao thông đông đúc",
+    "en": "Heavy traffic made us late.",
+    "exVi": "Kẹt xe khiến chúng tôi đến muộn."
+   },
+   {
+    "phrase": "a heavy smoker",
+    "vi": "người hút thuốc nhiều",
+    "en": "My uncle was a heavy smoker.",
+    "exVi": "Chú tôi từng hút thuốc rất nhiều."
+   }
+  ],
+  "fast": [
+   {
+    "phrase": "fast food",
+    "vi": "đồ ăn nhanh",
+    "en": "Too much fast food is bad for you.",
+    "exVi": "Ăn quá nhiều đồ ăn nhanh không tốt cho sức khoẻ."
+   },
+   {
+    "phrase": "fast asleep",
+    "vi": "ngủ say",
+    "en": "The baby is fast asleep.",
+    "exVi": "Em bé đang ngủ say."
+   }
+  ],
+  "high": [
+   {
+    "phrase": "high price",
+    "vi": "giá cao",
+    "en": "People complain about high prices.",
+    "exVi": "Mọi người phàn nàn về giá cả cao."
+   },
+   {
+    "phrase": "high quality",
+    "vi": "chất lượng cao",
+    "en": "They only sell high-quality products.",
+    "exVi": "Họ chỉ bán sản phẩm chất lượng cao."
+   },
+   {
+    "phrase": "high temperature",
+    "vi": "nhiệt độ cao, sốt cao",
+    "en": "She has a high temperature.",
+    "exVi": "Cô bé đang sốt cao."
+   }
+  ],
+  "commit": [
+   {
+    "phrase": "commit a crime",
+    "vi": "phạm tội",
+    "en": "He was accused of committing a crime.",
+    "exVi": "Anh ta bị cáo buộc phạm tội."
+   },
+   {
+    "phrase": "commit a mistake",
+    "vi": "phạm sai lầm (trang trọng)",
+    "en": "The report admits that the company committed a mistake.",
+    "exVi": "Báo cáo thừa nhận công ty đã phạm sai lầm."
+   }
+  ],
+  "meet": [
+   {
+    "phrase": "meet a deadline",
+    "vi": "kịp hạn chót",
+    "en": "We worked late to meet the deadline.",
+    "exVi": "Chúng tôi làm muộn để kịp hạn chót."
+   },
+   {
+    "phrase": "meet the needs",
+    "vi": "đáp ứng nhu cầu",
+    "en": "The school tries to meet the needs of every student.",
+    "exVi": "Trường cố gắng đáp ứng nhu cầu của mọi học sinh."
+   }
+  ],
+  "raise": [
+   {
+    "phrase": "raise your hand",
+    "vi": "giơ tay",
+    "en": "Raise your hand if you know the answer.",
+    "exVi": "Ai biết câu trả lời thì giơ tay."
+   },
+   {
+    "phrase": "raise money",
+    "vi": "quyên góp tiền",
+    "en": "They are raising money for the hospital.",
+    "exVi": "Họ đang quyên góp tiền cho bệnh viện."
+   },
+   {
+    "phrase": "raise awareness",
+    "vi": "nâng cao nhận thức",
+    "en": "The campaign aims to raise awareness of climate change.",
+    "exVi": "Chiến dịch nhằm nâng cao nhận thức về biến đổi khí hậu."
+   }
+  ],
+  "break": [
+   {
+    "phrase": "break a promise",
+    "vi": "thất hứa",
+    "en": "Don't break your promise.",
+    "exVi": "Đừng thất hứa."
+   },
+   {
+    "phrase": "break the rules",
+    "vi": "phá luật, vi phạm quy định",
+    "en": "Students who break the rules will be punished.",
+    "exVi": "Học sinh vi phạm nội quy sẽ bị phạt."
+   },
+   {
+    "phrase": "break a record",
+    "vi": "phá kỷ lục",
+    "en": "She broke the world record.",
+    "exVi": "Cô ấy đã phá kỷ lục thế giới."
+   }
+  ],
+  "fall": [
+   {
+    "phrase": "fall asleep",
+    "vi": "ngủ thiếp đi",
+    "en": "I fell asleep watching TV.",
+    "exVi": "Tôi ngủ quên khi đang xem TV."
+   },
+   {
+    "phrase": "fall in love",
+    "vi": "phải lòng, yêu",
+    "en": "They fell in love at university.",
+    "exVi": "Họ yêu nhau từ hồi đại học."
+   },
+   {
+    "phrase": "fall ill",
+    "vi": "ngã bệnh",
+    "en": "He fell ill during the trip.",
+    "exVi": "Anh ấy bị ốm trong chuyến đi."
+   }
+  ],
+  "run": [
+   {
+    "phrase": "run a business",
+    "vi": "điều hành công việc kinh doanh",
+    "en": "My aunt runs a small business selling flowers.",
+    "exVi": "Dì tôi điều hành một cửa hàng hoa nhỏ."
+   },
+   {
+    "phrase": "run out of",
+    "vi": "hết, cạn",
+    "en": "We've run out of milk.",
+    "exVi": "Nhà mình hết sữa rồi."
+   }
+  ],
+  "free": [
+   {
+    "phrase": "free time",
+    "vi": "thời gian rảnh",
+    "en": "What do you do in your free time?",
+    "exVi": "Lúc rảnh bạn làm gì?"
+   },
+   {
+    "phrase": "free of charge",
+    "vi": "miễn phí",
+    "en": "Delivery is free of charge.",
+    "exVi": "Giao hàng miễn phí."
+   }
+  ],
+  "public": [
+   {
+    "phrase": "public transport",
+    "vi": "giao thông công cộng",
+    "en": "I use public transport to get to school.",
+    "exVi": "Tôi đi học bằng phương tiện công cộng."
+   },
+   {
+    "phrase": "public opinion",
+    "vi": "dư luận",
+    "en": "Public opinion changed after the news.",
+    "exVi": "Dư luận đã thay đổi sau tin tức đó."
+   }
+  ],
+  "environment": [
+   {
+    "phrase": "protect the environment",
+    "vi": "bảo vệ môi trường",
+    "en": "We must protect the environment for future generations.",
+    "exVi": "Chúng ta phải bảo vệ môi trường cho thế hệ sau."
+   },
+   {
+    "phrase": "damage the environment",
+    "vi": "gây hại cho môi trường",
+    "en": "Plastic waste damages the environment.",
+    "exVi": "Rác thải nhựa gây hại cho môi trường."
+   }
+  ],
+  "interview": [
+   {
+    "phrase": "a job interview",
+    "vi": "buổi phỏng vấn xin việc",
+    "en": "I have a job interview tomorrow.",
+    "exVi": "Mai tôi có buổi phỏng vấn xin việc."
+   },
+   {
+    "phrase": "give an interview",
+    "vi": "trả lời phỏng vấn",
+    "en": "The singer gave an interview to a magazine.",
+    "exVi": "Ca sĩ đã trả lời phỏng vấn một tạp chí."
+   }
+  ]
+ },
+ "families": [
+  {
+   "root": "decide",
+   "members": [
+    {
+     "word": "decide",
+     "pos": "v",
+     "vi": "quyết định"
+    },
+    {
+     "word": "decision",
+     "pos": "n",
+     "vi": "sự quyết định"
+    },
+    {
+     "word": "decisive",
+     "pos": "adj",
+     "vi": "quyết đoán; mang tính quyết định"
+    },
+    {
+     "word": "decisively",
+     "pos": "adv",
+     "vi": "một cách dứt khoát"
+    },
+    {
+     "word": "indecisive",
+     "pos": "adj",
+     "vi": "do dự, thiếu quyết đoán"
+    }
+   ],
+   "note": "decide → decision: đuôi -sion tạo danh từ, chữ d đổi thành s và trọng âm chuyển: deˈcide → deˈcision. Tiền tố in- tạo nghĩa phủ định.",
+   "exercises": [
+    {
+     "sentence": "She made a very ___ decision and never looked back.",
+     "answer": "decisive",
+     "vi": "Cô ấy đưa ra một quyết định rất dứt khoát và không hối tiếc.",
+     "options": [
+      "decide",
+      "decision",
+      "decisive",
+      "decisively",
+      "indecisive"
+     ]
+    },
+    {
+     "sentence": "We need to ___ where to go on holiday.",
+     "answer": "decide",
+     "vi": "Chúng ta cần quyết định đi nghỉ ở đâu.",
+     "options": [
+      "decide",
+      "decision",
+      "decisive",
+      "decisively",
+      "indecisive"
+     ]
+    },
+    {
+     "sentence": "The ___ was made after a long meeting.",
+     "answer": "decision",
+     "vi": "Quyết định được đưa ra sau một cuộc họp dài.",
+     "options": [
+      "decide",
+      "decision",
+      "decisive",
+      "decisively",
+      "indecisive"
+     ]
+    }
+   ]
+  },
+  {
+   "root": "success",
+   "members": [
+    {
+     "word": "succeed",
+     "pos": "v",
+     "vi": "thành công"
+    },
+    {
+     "word": "success",
+     "pos": "n",
+     "vi": "sự thành công"
+    },
+    {
+     "word": "successful",
+     "pos": "adj",
+     "vi": "thành công"
+    },
+    {
+     "word": "successfully",
+     "pos": "adv",
+     "vi": "một cách thành công"
+    },
+    {
+     "word": "unsuccessful",
+     "pos": "adj",
+     "vi": "không thành công"
+    }
+   ],
+   "note": "succeed (động từ) – success (danh từ) – successful (tính từ). Trọng âm luôn ở âm tiết thứ hai: sucˈceed, sucˈcess, sucˈcessful.",
+   "exercises": [
+    {
+     "sentence": "Hard work is the key to ___.",
+     "answer": "success",
+     "vi": "Chăm chỉ là chìa khoá của thành công.",
+     "options": [
+      "succeed",
+      "success",
+      "successful",
+      "successfully",
+      "unsuccessful"
+     ]
+    },
+    {
+     "sentence": "He is a ___ businessman.",
+     "answer": "successful",
+     "vi": "Ông ấy là một doanh nhân thành đạt.",
+     "options": [
+      "succeed",
+      "success",
+      "successful",
+      "successfully",
+      "unsuccessful"
+     ]
+    },
+    {
+     "sentence": "I hope you ___ in your exams.",
+     "answer": "succeed",
+     "vi": "Chúc bạn thi đỗ.",
+     "options": [
+      "succeed",
+      "success",
+      "successful",
+      "successfully",
+      "unsuccessful"
+     ]
+    },
+    {
+     "sentence": "The team ___ completed the project.",
+     "answer": "successfully",
+     "vi": "Nhóm đã hoàn thành dự án thành công.",
+     "options": [
+      "succeed",
+      "success",
+      "successful",
+      "successfully",
+      "unsuccessful"
+     ]
+    }
+   ]
+  },
+  {
+   "root": "beauty",
+   "members": [
+    {
+     "word": "beauty",
+     "pos": "n",
+     "vi": "vẻ đẹp"
+    },
+    {
+     "word": "beautiful",
+     "pos": "adj",
+     "vi": "đẹp"
+    },
+    {
+     "word": "beautifully",
+     "pos": "adv",
+     "vi": "một cách đẹp đẽ"
+    }
+   ],
+   "note": "Đuôi -ful (đầy) tạo tính từ; thêm -ly tạo trạng từ. Chữ y trong beauty đổi thành i: beauty → beautiful.",
+   "exercises": [
+    {
+     "sentence": "The view from the hotel is ___.",
+     "answer": "beautiful",
+     "vi": "Quang cảnh từ khách sạn rất đẹp.",
+     "options": [
+      "beauty",
+      "beautiful",
+      "beautifully"
+     ]
+    },
+    {
+     "sentence": "She sings ___.",
+     "answer": "beautifully",
+     "vi": "Cô ấy hát rất hay.",
+     "options": [
+      "beauty",
+      "beautiful",
+      "beautifully"
+     ]
+    },
+    {
+     "sentence": "The ___ of the beach surprised us.",
+     "answer": "beauty",
+     "vi": "Vẻ đẹp của bãi biển khiến chúng tôi ngạc nhiên.",
+     "options": [
+      "beauty",
+      "beautiful",
+      "beautifully"
+     ]
+    }
+   ]
+  },
+  {
+   "root": "help",
+   "members": [
+    {
+     "word": "help",
+     "pos": "v/n",
+     "vi": "giúp đỡ; sự giúp đỡ"
+    },
+    {
+     "word": "helpful",
+     "pos": "adj",
+     "vi": "hữu ích, hay giúp đỡ"
+    },
+    {
+     "word": "helpless",
+     "pos": "adj",
+     "vi": "bất lực"
+    },
+    {
+     "word": "helpfully",
+     "pos": "adv",
+     "vi": "một cách nhiệt tình giúp đỡ"
+    }
+   ],
+   "note": "-ful mang nghĩa 'có', -less mang nghĩa 'không có': helpful (giúp ích) ↔ helpless (bất lực).",
+   "exercises": [
+    {
+     "sentence": "Thank you, that's very ___.",
+     "answer": "helpful",
+     "vi": "Cảm ơn, điều đó rất hữu ích.",
+     "options": [
+      "help",
+      "helpful",
+      "helpless",
+      "helpfully"
+     ]
+    },
+    {
+     "sentence": "Without a phone, I felt completely ___.",
+     "answer": "helpless",
+     "vi": "Không có điện thoại, tôi thấy hoàn toàn bất lực.",
+     "options": [
+      "help",
+      "helpful",
+      "helpless",
+      "helpfully"
+     ]
+    }
+   ]
+  },
+  {
+   "root": "care",
+   "members": [
+    {
+     "word": "care",
+     "pos": "v/n",
+     "vi": "quan tâm; sự chăm sóc"
+    },
+    {
+     "word": "careful",
+     "pos": "adj",
+     "vi": "cẩn thận"
+    },
+    {
+     "word": "carefully",
+     "pos": "adv",
+     "vi": "một cách cẩn thận"
+    },
+    {
+     "word": "careless",
+     "pos": "adj",
+     "vi": "bất cẩn"
+    },
+    {
+     "word": "carelessly",
+     "pos": "adv",
+     "vi": "một cách bất cẩn"
+    }
+   ],
+   "note": "careful ↔ careless là cặp trái nghĩa nhờ -ful / -less. Trạng từ thêm -ly: carefully, carelessly.",
+   "exercises": [
+    {
+     "sentence": "Be ___ – the floor is wet.",
+     "answer": "careful",
+     "vi": "Cẩn thận – sàn nhà ướt.",
+     "options": [
+      "care",
+      "careful",
+      "carefully",
+      "careless",
+      "carelessly"
+     ]
+    },
+    {
+     "sentence": "Please read the instructions ___.",
+     "answer": "carefully",
+     "vi": "Vui lòng đọc kỹ hướng dẫn.",
+     "options": [
+      "care",
+      "careful",
+      "carefully",
+      "careless",
+      "carelessly"
+     ]
+    },
+    {
+     "sentence": "It was ___ of me to leave the door open.",
+     "answer": "careless",
+     "vi": "Tôi thật bất cẩn khi để cửa mở.",
+     "options": [
+      "care",
+      "careful",
+      "carefully",
+      "careless",
+      "carelessly"
+     ]
+    }
+   ]
+  },
+  {
+   "root": "happy",
+   "members": [
+    {
+     "word": "happy",
+     "pos": "adj",
+     "vi": "vui vẻ, hạnh phúc"
+    },
+    {
+     "word": "happiness",
+     "pos": "n",
+     "vi": "niềm hạnh phúc"
+    },
+    {
+     "word": "happily",
+     "pos": "adv",
+     "vi": "một cách vui vẻ"
+    },
+    {
+     "word": "unhappy",
+     "pos": "adj",
+     "vi": "không vui"
+    }
+   ],
+   "note": "Chữ y đổi thành i trước -ness, -ly: happy → happiness, happily. Tiền tố un- tạo nghĩa ngược lại.",
+   "exercises": [
+    {
+     "sentence": "Money can't buy ___.",
+     "answer": "happiness",
+     "vi": "Tiền không mua được hạnh phúc.",
+     "options": [
+      "happy",
+      "happiness",
+      "happily",
+      "unhappy"
+     ]
+    },
+    {
+     "sentence": "The children played ___ in the garden.",
+     "answer": "happily",
+     "vi": "Bọn trẻ chơi vui vẻ trong vườn.",
+     "options": [
+      "happy",
+      "happiness",
+      "happily",
+      "unhappy"
+     ]
+    },
+    {
+     "sentence": "He looked ___ when he heard the news.",
+     "answer": "unhappy",
+     "vi": "Anh ấy trông không vui khi nghe tin.",
+     "options": [
+      "happy",
+      "happiness",
+      "happily",
+      "unhappy"
+     ]
+    }
+   ]
+  },
+  {
+   "root": "develop",
+   "members": [
+    {
+     "word": "develop",
+     "pos": "v",
+     "vi": "phát triển"
+    },
+    {
+     "word": "development",
+     "pos": "n",
+     "vi": "sự phát triển"
+    },
+    {
+     "word": "developed",
+     "pos": "adj",
+     "vi": "phát triển (nước)"
+    },
+    {
+     "word": "developing",
+     "pos": "adj",
+     "vi": "đang phát triển"
+    }
+   ],
+   "note": "Đuôi -ment tạo danh từ. developed country (nước phát triển) khác developing country (nước đang phát triển).",
+   "exercises": [
+    {
+     "sentence": "The city has seen rapid ___ in recent years.",
+     "answer": "development",
+     "vi": "Thành phố phát triển nhanh trong những năm gần đây.",
+     "options": [
+      "develop",
+      "development",
+      "developed",
+      "developing"
+     ]
+    },
+    {
+     "sentence": "Vietnam is a ___ country with a fast-growing economy.",
+     "answer": "developing",
+     "vi": "Việt Nam là nước đang phát triển với nền kinh tế tăng trưởng nhanh.",
+     "options": [
+      "develop",
+      "development",
+      "developed",
+      "developing"
+     ]
+    },
+    {
+     "sentence": "The company wants to ___ new products.",
+     "answer": "develop",
+     "vi": "Công ty muốn phát triển sản phẩm mới.",
+     "options": [
+      "develop",
+      "development",
+      "developed",
+      "developing"
+     ]
+    }
+   ]
+  },
+  {
+   "root": "educate",
+   "members": [
+    {
+     "word": "educate",
+     "pos": "v",
+     "vi": "giáo dục"
+    },
+    {
+     "word": "education",
+     "pos": "n",
+     "vi": "nền giáo dục"
+    },
+    {
+     "word": "educational",
+     "pos": "adj",
+     "vi": "mang tính giáo dục"
+    },
+    {
+     "word": "educated",
+     "pos": "adj",
+     "vi": "có học thức"
+    }
+   ],
+   "note": "eˈducate → eduˈcation: đuôi -tion kéo trọng âm về âm tiết ngay trước nó.",
+   "exercises": [
+    {
+     "sentence": "Everyone has the right to ___.",
+     "answer": "education",
+     "vi": "Ai cũng có quyền được học hành.",
+     "options": [
+      "educate",
+      "education",
+      "educational",
+      "educated"
+     ]
+    },
+    {
+     "sentence": "This is an ___ game for children.",
+     "answer": "educational",
+     "vi": "Đây là trò chơi mang tính giáo dục cho trẻ em.",
+     "options": [
+      "educate",
+      "education",
+      "educational",
+      "educated"
+     ]
+    },
+    {
+     "sentence": "She is a well-___ woman.",
+     "answer": "educated",
+     "vi": "Bà ấy là người có học thức.",
+     "options": [
+      "educate",
+      "education",
+      "educational",
+      "educated"
+     ]
+    }
+   ]
+  },
+  {
+   "root": "differ",
+   "members": [
+    {
+     "word": "differ",
+     "pos": "v",
+     "vi": "khác"
+    },
+    {
+     "word": "difference",
+     "pos": "n",
+     "vi": "sự khác biệt"
+    },
+    {
+     "word": "different",
+     "pos": "adj",
+     "vi": "khác nhau"
+    },
+    {
+     "word": "differently",
+     "pos": "adv",
+     "vi": "một cách khác"
+    }
+   ],
+   "note": "different (tính từ) – difference (danh từ): đuôi -ent → -ence. Lưu ý: different from (không dùng different than trong văn trang trọng).",
+   "exercises": [
+    {
+     "sentence": "What's the ___ between these two phones?",
+     "answer": "difference",
+     "vi": "Hai chiếc điện thoại này khác nhau ở điểm nào?",
+     "options": [
+      "differ",
+      "difference",
+      "different",
+      "differently"
+     ]
+    },
+    {
+     "sentence": "My opinion is ___ from yours.",
+     "answer": "different",
+     "vi": "Ý kiến của tôi khác ý kiến của bạn.",
+     "options": [
+      "differ",
+      "difference",
+      "different",
+      "differently"
+     ]
+    },
+    {
+     "sentence": "Everyone learns ___.",
+     "answer": "differently",
+     "vi": "Mỗi người học theo một cách khác nhau.",
+     "options": [
+      "differ",
+      "difference",
+      "different",
+      "differently"
+     ]
+    }
+   ]
+  },
+  {
+   "root": "depend",
+   "members": [
+    {
+     "word": "depend",
+     "pos": "v",
+     "vi": "phụ thuộc"
+    },
+    {
+     "word": "dependent",
+     "pos": "adj",
+     "vi": "phụ thuộc"
+    },
+    {
+     "word": "independent",
+     "pos": "adj",
+     "vi": "độc lập"
+    },
+    {
+     "word": "independence",
+     "pos": "n",
+     "vi": "sự độc lập"
+    }
+   ],
+   "note": "depend on (phụ thuộc vào) – dependent on – independent of. Tiền tố in- tạo nghĩa trái ngược.",
+   "exercises": [
+    {
+     "sentence": "Our plans ___ on the weather.",
+     "answer": "depend",
+     "vi": "Kế hoạch của chúng tôi phụ thuộc vào thời tiết.",
+     "options": [
+      "depend",
+      "dependent",
+      "independent",
+      "independence"
+     ]
+    },
+    {
+     "sentence": "She is very ___ and lives alone.",
+     "answer": "independent",
+     "vi": "Cô ấy rất độc lập và sống một mình.",
+     "options": [
+      "depend",
+      "dependent",
+      "independent",
+      "independence"
+     ]
+    },
+    {
+     "sentence": "Vietnam declared ___ in 1945.",
+     "answer": "independence",
+     "vi": "Việt Nam tuyên bố độc lập năm 1945.",
+     "options": [
+      "depend",
+      "dependent",
+      "independent",
+      "independence"
+     ]
+    }
+   ]
+  },
+  {
+   "root": "employ",
+   "members": [
+    {
+     "word": "employ",
+     "pos": "v",
+     "vi": "thuê, tuyển dụng"
+    },
+    {
+     "word": "employer",
+     "pos": "n",
+     "vi": "người chủ, nhà tuyển dụng"
+    },
+    {
+     "word": "employee",
+     "pos": "n",
+     "vi": "nhân viên"
+    },
+    {
+     "word": "employment",
+     "pos": "n",
+     "vi": "việc làm"
+    },
+    {
+     "word": "unemployed",
+     "pos": "adj",
+     "vi": "thất nghiệp"
+    }
+   ],
+   "note": "-er chỉ người làm (employer: người thuê), -ee chỉ người nhận hành động (employee: người được thuê).",
+   "exercises": [
+    {
+     "sentence": "Many shops ___ students during the summer.",
+     "answer": "employ",
+     "vi": "Nhiều cửa hàng thuê sinh viên vào mùa hè.",
+     "options": [
+      "employ",
+      "employer",
+      "employee",
+      "employment",
+      "unemployed"
+     ]
+    },
+    {
+     "sentence": "Every ___ gets a bonus at the end of the year.",
+     "answer": "employee",
+     "vi": "Mỗi nhân viên được thưởng cuối năm.",
+     "options": [
+      "employ",
+      "employer",
+      "employee",
+      "employment",
+      "unemployed"
+     ]
+    },
+    {
+     "sentence": "He has been ___ since the company closed.",
+     "answer": "unemployed",
+     "vi": "Anh ấy thất nghiệp từ khi công ty đóng cửa.",
+     "options": [
+      "employ",
+      "employer",
+      "employee",
+      "employment",
+      "unemployed"
+     ]
+    }
+   ]
+  },
+  {
+   "root": "danger",
+   "members": [
+    {
+     "word": "danger",
+     "pos": "n",
+     "vi": "sự nguy hiểm"
+    },
+    {
+     "word": "dangerous",
+     "pos": "adj",
+     "vi": "nguy hiểm"
+    },
+    {
+     "word": "dangerously",
+     "pos": "adv",
+     "vi": "một cách nguy hiểm"
+    },
+    {
+     "word": "endanger",
+     "pos": "v",
+     "vi": "gây nguy hiểm"
+    }
+   ],
+   "note": "-ous tạo tính từ (dangerous); en- biến danh từ thành động từ (endanger); endangered animals = động vật có nguy cơ tuyệt chủng.",
+   "exercises": [
+    {
+     "sentence": "Swimming here is ___.",
+     "answer": "dangerous",
+     "vi": "Bơi ở đây rất nguy hiểm.",
+     "options": [
+      "danger",
+      "dangerous",
+      "dangerously",
+      "endanger"
+     ]
+    },
+    {
+     "sentence": "He was driving ___ fast.",
+     "answer": "dangerously",
+     "vi": "Anh ta lái xe nhanh một cách nguy hiểm.",
+     "options": [
+      "danger",
+      "dangerous",
+      "dangerously",
+      "endanger"
+     ]
+    },
+    {
+     "sentence": "The patient is now out of ___.",
+     "answer": "danger",
+     "vi": "Bệnh nhân đã qua cơn nguy hiểm.",
+     "options": [
+      "danger",
+      "dangerous",
+      "dangerously",
+      "endanger"
+     ]
+    }
+   ]
+  },
+  {
+   "root": "comfort",
+   "members": [
+    {
+     "word": "comfort",
+     "pos": "n/v",
+     "vi": "sự thoải mái; an ủi"
+    },
+    {
+     "word": "comfortable",
+     "pos": "adj",
+     "vi": "thoải mái"
+    },
+    {
+     "word": "comfortably",
+     "pos": "adv",
+     "vi": "một cách thoải mái"
+    },
+    {
+     "word": "uncomfortable",
+     "pos": "adj",
+     "vi": "không thoải mái"
+    }
+   ],
+   "note": "comfortable thường đọc /ˈkʌmf.tɚ.bəl/: âm tiết 'or' gần như biến mất. -able tạo tính từ.",
+   "exercises": [
+    {
+     "sentence": "This sofa is really ___.",
+     "answer": "comfortable",
+     "vi": "Ghế sofa này thật thoải mái.",
+     "options": [
+      "comfort",
+      "comfortable",
+      "comfortably",
+      "uncomfortable"
+     ]
+    },
+    {
+     "sentence": "I felt ___ in the tight shoes.",
+     "answer": "uncomfortable",
+     "vi": "Tôi thấy khó chịu trong đôi giày chật.",
+     "options": [
+      "comfort",
+      "comfortable",
+      "comfortably",
+      "uncomfortable"
+     ]
+    }
+   ]
+  },
+  {
+   "root": "possible",
+   "members": [
+    {
+     "word": "possible",
+     "pos": "adj",
+     "vi": "có thể"
+    },
+    {
+     "word": "possibility",
+     "pos": "n",
+     "vi": "khả năng"
+    },
+    {
+     "word": "possibly",
+     "pos": "adv",
+     "vi": "có lẽ"
+    },
+    {
+     "word": "impossible",
+     "pos": "adj",
+     "vi": "không thể"
+    }
+   ],
+   "note": "Trước p, b, m tiền tố phủ định in- thành im-: impossible. -ity tạo danh từ và kéo trọng âm: ˈpossible → possiˈbility.",
+   "exercises": [
+    {
+     "sentence": "It's ___ to finish this in one day.",
+     "answer": "impossible",
+     "vi": "Không thể hoàn thành việc này trong một ngày.",
+     "options": [
+      "possible",
+      "possibility",
+      "possibly",
+      "impossible"
+     ]
+    },
+    {
+     "sentence": "Is there any ___ of rain today?",
+     "answer": "possibility",
+     "vi": "Hôm nay có khả năng mưa không?",
+     "options": [
+      "possible",
+      "possibility",
+      "possibly",
+      "impossible"
+     ]
+    },
+    {
+     "sentence": "He is ___ the best player in the team.",
+     "answer": "possibly",
+     "vi": "Anh ấy có lẽ là cầu thủ giỏi nhất đội.",
+     "options": [
+      "possible",
+      "possibility",
+      "possibly",
+      "impossible"
+     ]
+    }
+   ]
+  },
+  {
+   "root": "act",
+   "members": [
+    {
+     "word": "act",
+     "pos": "v",
+     "vi": "hành động; diễn"
+    },
+    {
+     "word": "action",
+     "pos": "n",
+     "vi": "hành động"
+    },
+    {
+     "word": "active",
+     "pos": "adj",
+     "vi": "năng động"
+    },
+    {
+     "word": "activity",
+     "pos": "n",
+     "vi": "hoạt động"
+    },
+    {
+     "word": "actor",
+     "pos": "n",
+     "vi": "diễn viên"
+    }
+   ],
+   "note": "Cùng gốc act: -ion (danh từ), -ive (tính từ), -ity (danh từ trừu tượng), -or (người).",
+   "exercises": [
+    {
+     "sentence": "We need to take ___ now.",
+     "answer": "action",
+     "vi": "Chúng ta cần hành động ngay.",
+     "options": [
+      "act",
+      "action",
+      "active",
+      "activity",
+      "actor"
+     ]
+    },
+    {
+     "sentence": "My grandfather is still very ___.",
+     "answer": "active",
+     "vi": "Ông tôi vẫn rất năng động.",
+     "options": [
+      "act",
+      "action",
+      "active",
+      "activity",
+      "actor"
+     ]
+    },
+    {
+     "sentence": "Swimming is my favourite ___.",
+     "answer": "activity",
+     "vi": "Bơi lội là hoạt động tôi thích nhất.",
+     "options": [
+      "act",
+      "action",
+      "active",
+      "activity",
+      "actor"
+     ]
+    }
+   ]
+  },
+  {
+   "root": "nation",
+   "members": [
+    {
+     "word": "nation",
+     "pos": "n",
+     "vi": "quốc gia"
+    },
+    {
+     "word": "national",
+     "pos": "adj",
+     "vi": "thuộc quốc gia"
+    },
+    {
+     "word": "nationality",
+     "pos": "n",
+     "vi": "quốc tịch"
+    },
+    {
+     "word": "international",
+     "pos": "adj",
+     "vi": "quốc tế"
+    }
+   ],
+   "note": "Phát âm thay đổi: nation /ˈneɪ.ʃən/ nhưng national /ˈnæʃ.ən.əl/ – nguyên âm đầu đổi từ /eɪ/ sang /æ/.",
+   "exercises": [
+    {
+     "sentence": "What is your ___?",
+     "answer": "nationality",
+     "vi": "Bạn mang quốc tịch gì?",
+     "options": [
+      "nation",
+      "national",
+      "nationality",
+      "international"
+     ]
+    },
+    {
+     "sentence": "Pho is a ___ dish of Vietnam.",
+     "answer": "national",
+     "vi": "Phở là món ăn quốc dân của Việt Nam.",
+     "options": [
+      "nation",
+      "national",
+      "nationality",
+      "international"
+     ]
+    },
+    {
+     "sentence": "She works for an ___ company.",
+     "answer": "international",
+     "vi": "Cô ấy làm cho một công ty quốc tế.",
+     "options": [
+      "nation",
+      "national",
+      "nationality",
+      "international"
+     ]
+    }
+   ]
+  },
+  {
+   "root": "bore",
+   "members": [
+    {
+     "word": "bore",
+     "pos": "v",
+     "vi": "làm chán"
+    },
+    {
+     "word": "bored",
+     "pos": "adj",
+     "vi": "thấy chán"
+    },
+    {
+     "word": "boring",
+     "pos": "adj",
+     "vi": "nhàm chán"
+    },
+    {
+     "word": "boredom",
+     "pos": "n",
+     "vi": "sự buồn chán"
+    }
+   ],
+   "note": "-ed miêu tả cảm xúc của người (I'm bored); -ing miêu tả thứ gây ra cảm xúc (The film is boring).",
+   "exercises": [
+    {
+     "sentence": "The lesson was so ___ that I fell asleep.",
+     "answer": "boring",
+     "vi": "Bài học chán đến mức tôi ngủ gật.",
+     "options": [
+      "bore",
+      "bored",
+      "boring",
+      "boredom"
+     ]
+    },
+    {
+     "sentence": "I'm ___. Let's go out.",
+     "answer": "bored",
+     "vi": "Tôi chán quá. Mình ra ngoài đi.",
+     "options": [
+      "bore",
+      "bored",
+      "boring",
+      "boredom"
+     ]
+    }
+   ]
+  },
+  {
+   "root": "interest",
+   "members": [
+    {
+     "word": "interest",
+     "pos": "n/v",
+     "vi": "sự quan tâm; làm quan tâm"
+    },
+    {
+     "word": "interested",
+     "pos": "adj",
+     "vi": "quan tâm, hứng thú"
+    },
+    {
+     "word": "interesting",
+     "pos": "adj",
+     "vi": "thú vị"
+    }
+   ],
+   "note": "interested in (người thấy hứng thú) ↔ interesting (thứ gây hứng thú). Thường đọc 3 âm tiết: /ˈɪn.trə.stɪŋ/.",
+   "exercises": [
+    {
+     "sentence": "Are you ___ in music?",
+     "answer": "interested",
+     "vi": "Bạn có thích âm nhạc không?",
+     "options": [
+      "interest",
+      "interested",
+      "interesting"
+     ]
+    },
+    {
+     "sentence": "That's an ___ idea.",
+     "answer": "interesting",
+     "vi": "Ý tưởng thú vị đấy.",
+     "options": [
+      "interest",
+      "interested",
+      "interesting"
+     ]
+    }
+   ]
+  },
+  {
+   "root": "create",
+   "members": [
+    {
+     "word": "create",
+     "pos": "v",
+     "vi": "tạo ra"
+    },
+    {
+     "word": "creation",
+     "pos": "n",
+     "vi": "sự sáng tạo, tác phẩm"
+    },
+    {
+     "word": "creative",
+     "pos": "adj",
+     "vi": "sáng tạo"
+    },
+    {
+     "word": "creativity",
+     "pos": "n",
+     "vi": "tính sáng tạo"
+    }
+   ],
+   "note": "creˈate → creˈation → creˈative → creaˈtivity: trọng âm dịch về sau khi thêm -ity.",
+   "exercises": [
+    {
+     "sentence": "Children are naturally ___.",
+     "answer": "creative",
+     "vi": "Trẻ em vốn có tính sáng tạo.",
+     "options": [
+      "create",
+      "creation",
+      "creative",
+      "creativity"
+     ]
+    },
+    {
+     "sentence": "The job requires a lot of ___.",
+     "answer": "creativity",
+     "vi": "Công việc đòi hỏi nhiều sáng tạo.",
+     "options": [
+      "create",
+      "creation",
+      "creative",
+      "creativity"
+     ]
+    }
+   ]
+  },
+  {
+   "root": "health",
+   "members": [
+    {
+     "word": "health",
+     "pos": "n",
+     "vi": "sức khoẻ"
+    },
+    {
+     "word": "healthy",
+     "pos": "adj",
+     "vi": "khoẻ mạnh, tốt cho sức khoẻ"
+    },
+    {
+     "word": "unhealthy",
+     "pos": "adj",
+     "vi": "không lành mạnh"
+    },
+    {
+     "word": "healthily",
+     "pos": "adv",
+     "vi": "một cách lành mạnh"
+    }
+   ],
+   "note": "-y tạo tính từ từ danh từ (health → healthy). Lưu ý /θ/ cuối health.",
+   "exercises": [
+    {
+     "sentence": "Fruit is a ___ snack.",
+     "answer": "healthy",
+     "vi": "Trái cây là món ăn vặt lành mạnh.",
+     "options": [
+      "health",
+      "healthy",
+      "unhealthy",
+      "healthily"
+     ]
+    },
+    {
+     "sentence": "Smoking is bad for your ___.",
+     "answer": "health",
+     "vi": "Hút thuốc có hại cho sức khoẻ.",
+     "options": [
+      "health",
+      "healthy",
+      "unhealthy",
+      "healthily"
+     ]
+    }
+   ]
+  },
+  {
+   "root": "economy",
+   "members": [
+    {
+     "word": "economy",
+     "pos": "n",
+     "vi": "nền kinh tế"
+    },
+    {
+     "word": "economic",
+     "pos": "adj",
+     "vi": "thuộc kinh tế"
+    },
+    {
+     "word": "economical",
+     "pos": "adj",
+     "vi": "tiết kiệm"
+    },
+    {
+     "word": "economist",
+     "pos": "n",
+     "vi": "nhà kinh tế học"
+    }
+   ],
+   "note": "economic (liên quan đến kinh tế) khác economical (tiết kiệm, ít tốn kém). Trọng âm: eˈconomy nhưng ecoˈnomic.",
+   "exercises": [
+    {
+     "sentence": "The country is facing ___ problems.",
+     "answer": "economic",
+     "vi": "Đất nước đang gặp các vấn đề kinh tế.",
+     "options": [
+      "economy",
+      "economic",
+      "economical",
+      "economist"
+     ]
+    },
+    {
+     "sentence": "This small car is very ___.",
+     "answer": "economical",
+     "vi": "Chiếc xe nhỏ này rất tiết kiệm.",
+     "options": [
+      "economy",
+      "economic",
+      "economical",
+      "economist"
+     ]
+    }
+   ]
+  }
+ ],
+ "synonyms": [
+  {
+   "topic": "kích thước lớn",
+   "overview": "Xếp từ trung tính đến mạnh: big/large → huge → enormous/massive.",
+   "items": [
+    {
+     "word": "big",
+     "note": "Phổ biến nhất, thân mật; dùng cho cả vật và sự việc (a big problem)."
+    },
+    {
+     "word": "large",
+     "note": "Trang trọng hơn big; hay dùng cho số lượng, kích cỡ (a large number, size L). Ít dùng cho sự việc."
+    },
+    {
+     "word": "huge",
+     "note": "Rất lớn; mạnh hơn big. Dùng được trong văn nói lẫn viết."
+    },
+    {
+     "word": "enormous",
+     "note": "Cực kỳ lớn, nhấn mạnh hơn huge; hơi trang trọng."
+    },
+    {
+     "word": "massive",
+     "note": "Rất lớn và nặng, đồ sộ; văn nói hay dùng để nhấn mạnh (a massive mistake)."
+    }
+   ]
+  },
+  {
+   "topic": "kích thước nhỏ",
+   "overview": "small trung tính; little mang sắc thái cảm xúc; tiny rất nhỏ.",
+   "items": [
+    {
+     "word": "small",
+     "note": "Trung tính, dùng cho kích cỡ, số lượng (a small room, a small amount)."
+    },
+    {
+     "word": "little",
+     "note": "Thường mang sắc thái dễ thương hoặc cảm xúc (a little girl); ít khi dùng sau động từ be."
+    },
+    {
+     "word": "tiny",
+     "note": "Rất nhỏ, nhấn mạnh."
+    },
+    {
+     "word": "minor",
+     "note": "Nhỏ về mức độ quan trọng, không phải kích thước (a minor problem)."
+    }
+   ]
+  },
+  {
+   "topic": "vui",
+   "overview": "Khác nhau ở mức độ và độ trang trọng.",
+   "items": [
+    {
+     "word": "happy",
+     "note": "Trung tính, dùng rộng rãi, có thể đứng trước danh từ (a happy child)."
+    },
+    {
+     "word": "glad",
+     "note": "Vui vì một điều cụ thể; thường đứng sau be (I'm glad you came), không đứng trước danh từ."
+    },
+    {
+     "word": "pleased",
+     "note": "Hài lòng, hơi trang trọng (We are pleased to announce...)."
+    },
+    {
+     "word": "delighted",
+     "note": "Rất vui, mạnh hơn happy; lịch sự, trang trọng."
+    }
+   ]
+  },
+  {
+   "topic": "buồn",
+   "overview": "",
+   "items": [
+    {
+     "word": "sad",
+     "note": "Trung tính, dùng phổ biến."
+    },
+    {
+     "word": "unhappy",
+     "note": "Không vui, không hài lòng với hoàn cảnh (unhappy with my job)."
+    },
+    {
+     "word": "upset",
+     "note": "Buồn bực vì chuyện vừa xảy ra, thường kèm lo lắng hoặc giận."
+    },
+    {
+     "word": "depressed",
+     "note": "Buồn chán kéo dài; cũng là thuật ngữ y khoa (trầm cảm), cần dùng cẩn thận."
+    }
+   ]
+  },
+  {
+   "topic": "nhìn",
+   "overview": "Khác nhau ở chủ ý và thời gian nhìn.",
+   "items": [
+    {
+     "word": "see",
+     "note": "Nhìn thấy, không cần chủ ý (I saw an accident)."
+    },
+    {
+     "word": "look",
+     "note": "Chủ động hướng mắt về (look at the board); cần at trước tân ngữ."
+    },
+    {
+     "word": "watch",
+     "note": "Theo dõi thứ đang chuyển động hoặc diễn ra trong một khoảng thời gian (watch TV, watch a match)."
+    },
+    {
+     "word": "notice",
+     "note": "Để ý, chợt nhận ra."
+    }
+   ]
+  },
+  {
+   "topic": "nói",
+   "overview": "Cấu trúc đi kèm khác nhau – lỗi rất hay gặp.",
+   "items": [
+    {
+     "word": "say",
+     "note": "Nhấn vào lời nói; say something (to somebody): She said hello."
+    },
+    {
+     "word": "tell",
+     "note": "Cần người nghe ngay sau: tell somebody something; tell a story/the truth/a lie."
+    },
+    {
+     "word": "speak",
+     "note": "Trang trọng hơn; nói một ngôn ngữ (speak English) hoặc phát biểu."
+    },
+    {
+     "word": "talk",
+     "note": "Trò chuyện, trao đổi: talk to/with somebody about something."
+    }
+   ]
+  },
+  {
+   "topic": "bắt đầu",
+   "overview": "",
+   "items": [
+    {
+     "word": "start",
+     "note": "Thông dụng nhất; dùng cho máy móc (the car won't start)."
+    },
+    {
+     "word": "begin",
+     "note": "Hơi trang trọng hơn start; không dùng cho máy móc."
+    },
+    {
+     "word": "commence",
+     "note": "Rất trang trọng, dùng trong văn bản chính thức."
+    }
+   ]
+  },
+  {
+   "topic": "thông minh",
+   "overview": "",
+   "items": [
+    {
+     "word": "smart",
+     "note": "Thân mật, phổ biến trong tiếng Anh Mỹ; còn nghĩa 'ăn mặc lịch sự' trong tiếng Anh Anh."
+    },
+    {
+     "word": "clever",
+     "note": "Nhanh trí, khéo léo; phổ biến trong tiếng Anh Anh."
+    },
+    {
+     "word": "intelligent",
+     "note": "Trang trọng hơn; nói về khả năng tư duy."
+    },
+    {
+     "word": "bright",
+     "note": "Sáng dạ, thường dùng cho trẻ em và học sinh."
+    }
+   ]
+  },
+  {
+   "topic": "quan trọng",
+   "overview": "",
+   "items": [
+    {
+     "word": "important",
+     "note": "Trung tính, dùng rộng rãi."
+    },
+    {
+     "word": "essential",
+     "note": "Thiết yếu, không thể thiếu – mạnh hơn important."
+    },
+    {
+     "word": "crucial",
+     "note": "Then chốt, quyết định kết quả; hay dùng trong văn viết (IELTS)."
+    },
+    {
+     "word": "significant",
+     "note": "Đáng kể, có ý nghĩa (a significant increase); trang trọng."
+    }
+   ]
+  },
+  {
+   "topic": "đẹp",
+   "overview": "Sắc thái tuỳ người/vật được miêu tả.",
+   "items": [
+    {
+     "word": "beautiful",
+     "note": "Rất đẹp, dùng cho người (thường nữ), cảnh vật, đồ vật."
+    },
+    {
+     "word": "pretty",
+     "note": "Xinh xắn, dễ thương; nhẹ hơn beautiful; thường cho nữ hoặc đồ vật nhỏ."
+    },
+    {
+     "word": "handsome",
+     "note": "Đẹp trai (nam); dùng cho nữ mang nghĩa đẹp mạnh mẽ, đường nét."
+    },
+    {
+     "word": "attractive",
+     "note": "Thu hút, hấp dẫn; trung tính về giới."
+    }
+   ]
+  },
+  {
+   "topic": "nhanh",
+   "overview": "",
+   "items": [
+    {
+     "word": "fast",
+     "note": "Tốc độ di chuyển hoặc hoạt động cao (a fast car)."
+    },
+    {
+     "word": "quick",
+     "note": "Diễn ra trong thời gian ngắn (a quick question, a quick lunch)."
+    },
+    {
+     "word": "rapid",
+     "note": "Nhanh chóng về sự thay đổi, trang trọng (rapid growth)."
+    }
+   ]
+  },
+  {
+   "topic": "đắt / rẻ",
+   "overview": "",
+   "items": [
+    {
+     "word": "expensive",
+     "note": "Đắt; dùng cho hàng hoá, dịch vụ."
+    },
+    {
+     "word": "high",
+     "note": "Dùng với price/cost: The price is high (không nói the price is expensive)."
+    },
+    {
+     "word": "cheap",
+     "note": "Rẻ; đôi khi hàm ý kém chất lượng."
+    },
+    {
+     "word": "affordable",
+     "note": "Giá phải chăng, mua được – sắc thái tích cực hơn cheap."
+    }
+   ]
+  },
+  {
+   "topic": "sai lầm",
+   "overview": "",
+   "items": [
+    {
+     "word": "mistake",
+     "note": "Lỗi sai thông thường (make a mistake)."
+    },
+    {
+     "word": "error",
+     "note": "Trang trọng hoặc kỹ thuật (a spelling error, an error message)."
+    },
+    {
+     "word": "fault",
+     "note": "Lỗi thuộc về trách nhiệm của ai (It's my fault) hoặc hỏng hóc kỹ thuật."
+    }
+   ]
+  },
+  {
+   "topic": "cố gắng",
+   "overview": "",
+   "items": [
+    {
+     "word": "try",
+     "note": "Thông dụng; try to do (cố làm) khác try doing (thử làm)."
+    },
+    {
+     "word": "attempt",
+     "note": "Trang trọng hơn try, thường ngụ ý việc khó."
+    },
+    {
+     "word": "make an effort",
+     "note": "Nhấn mạnh sự nỗ lực."
+    }
+   ]
+  },
+  {
+   "topic": "tăng",
+   "overview": "",
+   "items": [
+    {
+     "word": "increase",
+     "note": "Trung tính, dùng cho số lượng, mức độ (prices increased)."
+    },
+    {
+     "word": "rise",
+     "note": "Tự tăng lên (nội động từ): The temperature rose."
+    },
+    {
+     "word": "raise",
+     "note": "Làm cho tăng (ngoại động từ, cần tân ngữ): raise prices, raise your hand."
+    },
+    {
+     "word": "grow",
+     "note": "Tăng dần, phát triển tự nhiên (the population grew)."
+    }
+   ]
+  },
+  {
+   "topic": "bạn bè",
+   "overview": "",
+   "items": [
+    {
+     "word": "friend",
+     "note": "Bạn nói chung."
+    },
+    {
+     "word": "mate",
+     "note": "Bạn thân mật (Anh, Úc); văn nói."
+    },
+    {
+     "word": "colleague",
+     "note": "Đồng nghiệp – không phải bạn bè thân."
+    },
+    {
+     "word": "classmate",
+     "note": "Bạn cùng lớp."
+    }
+   ]
+  },
+  {
+   "topic": "công việc",
+   "overview": "Đếm được hay không là điểm khác biệt chính.",
+   "items": [
+    {
+     "word": "job",
+     "note": "Công việc cụ thể, đếm được (a job, two jobs)."
+    },
+    {
+     "word": "work",
+     "note": "Việc làm nói chung, không đếm được (I have a lot of work). Không nói a work trong nghĩa này."
+    },
+    {
+     "word": "career",
+     "note": "Sự nghiệp, quá trình làm việc lâu dài."
+    },
+    {
+     "word": "occupation",
+     "note": "Nghề nghiệp – dùng trong văn bản, biểu mẫu."
+    }
+   ]
+  }
+ ],
+ "confusables": [
+  {
+   "id": "make-do",
+   "words": [
+    "make",
+    "do"
+   ],
+   "explain": "make: tạo ra một thứ gì đó mới hoặc kết quả (make a cake, make a decision, make a mistake). do: làm một hoạt động, công việc, nhiệm vụ (do homework, do the dishes, do business).",
+   "exercises": [
+    {
+     "sentence": "I need to ___ a decision before Friday.",
+     "answer": "make",
+     "vi": "Tôi cần đưa ra quyết định trước thứ Sáu.",
+     "why": "Cụm cố định: make a decision.",
+     "options": [
+      "make",
+      "do"
+     ]
+    },
+    {
+     "sentence": "Have you ___ your homework yet?",
+     "answer": "done",
+     "vi": "Con đã làm bài tập chưa?",
+     "why": "Bài tập là nhiệm vụ: do homework (quá khứ phân từ: done).",
+     "options": [
+      "done",
+      "made"
+     ]
+    },
+    {
+     "sentence": "Everyone ___ mistakes sometimes.",
+     "answer": "makes",
+     "vi": "Ai cũng có lúc mắc lỗi.",
+     "why": "Cụm cố định: make a mistake.",
+     "options": [
+      "makes",
+      "does"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "say-tell",
+   "words": [
+    "say",
+    "tell",
+    "speak",
+    "talk"
+   ],
+   "explain": "tell cần người nghe ngay sau (tell me). say không cần (say something; say something to me). speak dùng với ngôn ngữ; talk là trò chuyện.",
+   "exercises": [
+    {
+     "sentence": "Can you ___ me the time?",
+     "answer": "tell",
+     "vi": "Bạn cho tôi biết mấy giờ rồi được không?",
+     "why": "Có người nghe 'me' ngay sau động từ → tell.",
+     "options": [
+      "say",
+      "tell",
+      "speak",
+      "talk"
+     ]
+    },
+    {
+     "sentence": "She ___ that she was tired.",
+     "answer": "said",
+     "vi": "Cô ấy nói rằng cô ấy mệt.",
+     "why": "Không có người nghe sau động từ, theo sau là mệnh đề that → say.",
+     "options": [
+      "said",
+      "told",
+      "spoke",
+      "talked"
+     ]
+    },
+    {
+     "sentence": "Do you ___ English?",
+     "answer": "speak",
+     "vi": "Bạn có nói tiếng Anh không?",
+     "why": "Nói một ngôn ngữ → speak.",
+     "options": [
+      "say",
+      "tell",
+      "speak",
+      "talk"
+     ]
+    },
+    {
+     "sentence": "We ___ about the trip for hours.",
+     "answer": "talked",
+     "vi": "Chúng tôi nói chuyện về chuyến đi hàng giờ liền.",
+     "why": "Trò chuyện về một chủ đề → talk about.",
+     "options": [
+      "talked",
+      "said",
+      "told",
+      "spoke"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "borrow-lend",
+   "words": [
+    "borrow",
+    "lend"
+   ],
+   "explain": "borrow: mượn (bạn nhận đồ từ người khác – borrow from). lend: cho mượn (bạn đưa đồ cho người khác – lend to).",
+   "exercises": [
+    {
+     "sentence": "Can I ___ your pen?",
+     "answer": "borrow",
+     "vi": "Tôi mượn bút của bạn được không?",
+     "why": "Người nói nhận cây bút → borrow.",
+     "options": [
+      "borrow",
+      "lend"
+     ]
+    },
+    {
+     "sentence": "Could you ___ me some money?",
+     "answer": "lend",
+     "vi": "Bạn cho tôi vay ít tiền được không?",
+     "why": "Người nghe đưa tiền cho người nói → lend me.",
+     "options": [
+      "borrow",
+      "lend"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bored-boring",
+   "words": [
+    "bored",
+    "boring"
+   ],
+   "explain": "-ed: cảm xúc của người (I'm bored = tôi thấy chán). -ing: tính chất của thứ gây cảm xúc (The film is boring = bộ phim chán). Nói 'I'm boring' nghĩa là 'tôi là người nhàm chán'!",
+   "exercises": [
+    {
+     "sentence": "The meeting was really ___.",
+     "answer": "boring",
+     "vi": "Cuộc họp thật sự nhàm chán.",
+     "why": "Cuộc họp gây ra sự chán → -ing.",
+     "options": [
+      "bored",
+      "boring"
+     ]
+    },
+    {
+     "sentence": "I'm ___. There's nothing to do.",
+     "answer": "bored",
+     "vi": "Tôi chán quá. Chẳng có gì làm.",
+     "why": "Cảm xúc của người nói → -ed.",
+     "options": [
+      "bored",
+      "boring"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fun-funny",
+   "words": [
+    "fun",
+    "funny"
+   ],
+   "explain": "fun: vui, thú vị (hoạt động làm ta thích). funny: buồn cười, hài hước (làm ta cười).",
+   "exercises": [
+    {
+     "sentence": "The party was a lot of ___.",
+     "answer": "fun",
+     "vi": "Bữa tiệc rất vui.",
+     "why": "Trải nghiệm vui vẻ → fun.",
+     "options": [
+      "fun",
+      "funny"
+     ]
+    },
+    {
+     "sentence": "He told a ___ joke.",
+     "answer": "funny",
+     "vi": "Anh ấy kể một câu chuyện cười hài hước.",
+     "why": "Làm người ta cười → funny.",
+     "options": [
+      "fun",
+      "funny"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "look-see-watch",
+   "words": [
+    "look",
+    "see",
+    "watch"
+   ],
+   "explain": "see: nhìn thấy (không chủ ý). look at: chủ động nhìn. watch: theo dõi thứ đang diễn ra một thời gian.",
+   "exercises": [
+    {
+     "sentence": "___ at this photo!",
+     "answer": "Look",
+     "vi": "Nhìn tấm ảnh này này!",
+     "why": "Chủ động nhìn vào một vật → look at.",
+     "options": [
+      "Look",
+      "See",
+      "Watch"
+     ]
+    },
+    {
+     "sentence": "We ___ a film last night.",
+     "answer": "watched",
+     "vi": "Tối qua chúng tôi xem một bộ phim.",
+     "why": "Theo dõi phim trong một khoảng thời gian → watch.",
+     "options": [
+      "watched",
+      "looked",
+      "saw"
+     ]
+    },
+    {
+     "sentence": "Did you ___ the accident?",
+     "answer": "see",
+     "vi": "Bạn có thấy vụ tai nạn không?",
+     "why": "Nhìn thấy, không chủ ý → see.",
+     "options": [
+      "look",
+      "see",
+      "watch"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "listen-hear",
+   "words": [
+    "listen",
+    "hear"
+   ],
+   "explain": "hear: nghe thấy (âm thanh lọt vào tai). listen (to): chủ động lắng nghe.",
+   "exercises": [
+    {
+     "sentence": "I ___ to music every morning.",
+     "answer": "listen",
+     "vi": "Sáng nào tôi cũng nghe nhạc.",
+     "why": "Chủ động nghe → listen to.",
+     "options": [
+      "listen",
+      "hear"
+     ]
+    },
+    {
+     "sentence": "Did you ___ that noise?",
+     "answer": "hear",
+     "vi": "Bạn có nghe thấy tiếng động đó không?",
+     "why": "Âm thanh tự lọt vào tai → hear.",
+     "options": [
+      "listen",
+      "hear"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rise-raise",
+   "words": [
+    "rise",
+    "raise"
+   ],
+   "explain": "rise: tự tăng/tự nâng lên, không có tân ngữ (prices rise). raise: làm cho tăng/nâng lên, cần tân ngữ (raise prices).",
+   "exercises": [
+    {
+     "sentence": "The sun ___ in the east.",
+     "answer": "rises",
+     "vi": "Mặt trời mọc ở phía đông.",
+     "why": "Mặt trời tự mọc, không có tân ngữ → rise.",
+     "options": [
+      "rises",
+      "raises"
+     ]
+    },
+    {
+     "sentence": "The shop has ___ its prices.",
+     "answer": "raised",
+     "vi": "Cửa hàng đã tăng giá.",
+     "why": "Cửa hàng làm cho giá tăng (có tân ngữ 'its prices') → raise.",
+     "options": [
+      "raised",
+      "risen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "economic-economical",
+   "words": [
+    "economic",
+    "economical"
+   ],
+   "explain": "economic: thuộc về kinh tế (economic growth). economical: tiết kiệm, ít tốn (an economical car).",
+   "exercises": [
+    {
+     "sentence": "The government announced new ___ policies.",
+     "answer": "economic",
+     "vi": "Chính phủ công bố các chính sách kinh tế mới.",
+     "why": "Liên quan đến nền kinh tế → economic.",
+     "options": [
+      "economic",
+      "economical"
+     ]
+    },
+    {
+     "sentence": "Buying in bulk is more ___.",
+     "answer": "economical",
+     "vi": "Mua số lượng lớn tiết kiệm hơn.",
+     "why": "Tiết kiệm tiền → economical.",
+     "options": [
+      "economic",
+      "economical"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "job-work",
+   "words": [
+    "job",
+    "work"
+   ],
+   "explain": "job đếm được (a job). work không đếm được (a lot of work, không nói 'a work' với nghĩa công việc).",
+   "exercises": [
+    {
+     "sentence": "She's looking for a new ___.",
+     "answer": "job",
+     "vi": "Cô ấy đang tìm việc mới.",
+     "why": "Có 'a' đứng trước → danh từ đếm được job.",
+     "options": [
+      "job",
+      "work"
+     ]
+    },
+    {
+     "sentence": "I have too much ___ today.",
+     "answer": "work",
+     "vi": "Hôm nay tôi có quá nhiều việc.",
+     "why": "'too much' đi với danh từ không đếm được → work.",
+     "options": [
+      "job",
+      "work"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "advice-advise",
+   "words": [
+    "advice",
+    "advise"
+   ],
+   "explain": "advice /ədˈvaɪs/ là danh từ không đếm được (some advice, a piece of advice). advise /ədˈvaɪz/ là động từ.",
+   "exercises": [
+    {
+     "sentence": "Can you give me some ___?",
+     "answer": "advice",
+     "vi": "Bạn cho tôi vài lời khuyên được không?",
+     "why": "Sau 'some' cần danh từ → advice.",
+     "options": [
+      "advice",
+      "advise"
+     ]
+    },
+    {
+     "sentence": "The doctor ___ me to rest.",
+     "answer": "advised",
+     "vi": "Bác sĩ khuyên tôi nghỉ ngơi.",
+     "why": "Cần động từ → advise.",
+     "options": [
+      "advised",
+      "advice"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lose-loose",
+   "words": [
+    "lose",
+    "loose"
+   ],
+   "explain": "lose /luːz/: mất, thua (động từ). loose /luːs/: lỏng, rộng (tính từ).",
+   "exercises": [
+    {
+     "sentence": "Don't ___ your keys.",
+     "answer": "lose",
+     "vi": "Đừng làm mất chìa khoá.",
+     "why": "Cần động từ 'làm mất' → lose.",
+     "options": [
+      "lose",
+      "loose"
+     ]
+    },
+    {
+     "sentence": "These trousers are too ___.",
+     "answer": "loose",
+     "vi": "Cái quần này rộng quá.",
+     "why": "Miêu tả độ rộng → tính từ loose.",
+     "options": [
+      "lose",
+      "loose"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "affect-effect",
+   "words": [
+    "affect",
+    "effect"
+   ],
+   "explain": "affect: động từ – ảnh hưởng đến. effect: danh từ – sự ảnh hưởng, tác dụng (have an effect on).",
+   "exercises": [
+    {
+     "sentence": "Lack of sleep can ___ your memory.",
+     "answer": "affect",
+     "vi": "Thiếu ngủ có thể ảnh hưởng đến trí nhớ.",
+     "why": "Sau 'can' cần động từ → affect.",
+     "options": [
+      "affect",
+      "effect"
+     ]
+    },
+    {
+     "sentence": "The medicine had no ___.",
+     "answer": "effect",
+     "vi": "Thuốc không có tác dụng.",
+     "why": "Sau 'no' cần danh từ → effect.",
+     "options": [
+      "affect",
+      "effect"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "since-for",
+   "words": [
+    "since",
+    "for"
+   ],
+   "explain": "for + khoảng thời gian (for two years). since + mốc thời gian (since 2020, since Monday).",
+   "exercises": [
+    {
+     "sentence": "I have lived here ___ 2019.",
+     "answer": "since",
+     "vi": "Tôi sống ở đây từ năm 2019.",
+     "why": "2019 là mốc thời gian → since.",
+     "options": [
+      "since",
+      "for"
+     ]
+    },
+    {
+     "sentence": "She has worked here ___ five years.",
+     "answer": "for",
+     "vi": "Cô ấy làm ở đây được năm năm.",
+     "why": "Five years là khoảng thời gian → for.",
+     "options": [
+      "since",
+      "for"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "each-every",
+   "words": [
+    "each",
+    "every"
+   ],
+   "explain": "each: từng cái riêng lẻ (thường nhóm nhỏ, có thể dùng each of). every: mọi, nhấn vào cả nhóm (không dùng every of).",
+   "exercises": [
+    {
+     "sentence": "___ of the students has a laptop.",
+     "answer": "Each",
+     "vi": "Mỗi học sinh đều có một máy tính.",
+     "why": "'___ of' chỉ dùng được với each.",
+     "options": [
+      "Each",
+      "Every"
+     ]
+    },
+    {
+     "sentence": "I go swimming ___ day.",
+     "answer": "every",
+     "vi": "Ngày nào tôi cũng đi bơi.",
+     "why": "Mọi ngày, nói về thói quen → every day.",
+     "options": [
+      "each",
+      "every"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trip-travel-journey",
+   "words": [
+    "trip",
+    "travel",
+    "journey"
+   ],
+   "explain": "trip: chuyến đi (đi và về, đếm được). journey: hành trình từ nơi này đến nơi khác. travel: việc đi lại nói chung (thường là động từ hoặc danh từ không đếm được).",
+   "exercises": [
+    {
+     "sentence": "We had a great ___ to Da Lat.",
+     "answer": "trip",
+     "vi": "Chúng tôi có một chuyến đi Đà Lạt tuyệt vời.",
+     "why": "Chuyến đi có điểm đến, đếm được → a trip.",
+     "options": [
+      "trip",
+      "travel",
+      "journey"
+     ]
+    },
+    {
+     "sentence": "I love to ___.",
+     "answer": "travel",
+     "vi": "Tôi thích đi du lịch.",
+     "why": "Sau 'to' cần động từ → travel.",
+     "options": [
+      "trip",
+      "travel",
+      "journey"
+     ]
+    },
+    {
+     "sentence": "The ___ from Hanoi to Saigon takes 30 hours by train.",
+     "answer": "journey",
+     "vi": "Hành trình từ Hà Nội vào Sài Gòn mất 30 tiếng bằng tàu.",
+     "why": "Quãng đường di chuyển từ A đến B → journey.",
+     "options": [
+      "trip",
+      "travel",
+      "journey"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "remember-remind",
+   "words": [
+    "remember",
+    "remind"
+   ],
+   "explain": "remember: tự nhớ. remind somebody (to do / of something): nhắc ai đó.",
+   "exercises": [
+    {
+     "sentence": "Please ___ me to call my mother.",
+     "answer": "remind",
+     "vi": "Nhắc tôi gọi điện cho mẹ nhé.",
+     "why": "Nhắc người khác → remind somebody to do.",
+     "options": [
+      "remember",
+      "remind"
+     ]
+    },
+    {
+     "sentence": "I can't ___ his name.",
+     "answer": "remember",
+     "vi": "Tôi không nhớ tên anh ấy.",
+     "why": "Tự nhớ → remember.",
+     "options": [
+      "remember",
+      "remind"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "historic-historical",
+   "words": [
+    "historic",
+    "historical"
+   ],
+   "explain": "historic: có ý nghĩa lịch sử quan trọng (a historic moment). historical: thuộc về lịch sử, liên quan đến quá khứ (a historical novel).",
+   "exercises": [
+    {
+     "sentence": "The first moon landing was a ___ event.",
+     "answer": "historic",
+     "vi": "Lần đầu đặt chân lên Mặt Trăng là sự kiện lịch sử.",
+     "why": "Quan trọng, đáng ghi vào lịch sử → historic.",
+     "options": [
+      "historic",
+      "historical"
+     ]
+    },
+    {
+     "sentence": "She enjoys reading ___ novels.",
+     "answer": "historical",
+     "vi": "Cô ấy thích đọc tiểu thuyết lịch sử.",
+     "why": "Có bối cảnh trong quá khứ → historical.",
+     "options": [
+      "historic",
+      "historical"
+     ]
+    }
+   ]
+  }
+ ]
+}

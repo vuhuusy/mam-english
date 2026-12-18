@@ -158,6 +158,62 @@ class VocabRepository(private val context: Context, private val io: CoroutineDis
         return sameTopic to wider
     }
 
+    /**
+     * Search by English text (prefix first, then substring) or Vietnamese meaning. Exact matches
+     * come first, then by course order (level, frequency).
+     */
+    suspend fun search(query: String, limit: Int = 40): List<VocabItem> {
+        val q = query.trim().lowercase()
+        if (q.isEmpty()) return emptyList()
+        val database = open()
+        return withContext(io) {
+            database.rawQuery(
+                """SELECT id, type, text, ipa, pos, level, topic, domain, meaning_vi, meaning_en, example_en, example_vi FROM item
+                   WHERE lower(text) LIKE ? ESCAPE '\' OR lower(meaning_vi) LIKE ? ESCAPE '\'
+                   ORDER BY (lower(text) = ?) DESC, (lower(text) LIKE ? ESCAPE '\') DESC, (lower(text) LIKE ? ESCAPE '\') DESC, ord
+                   LIMIT $limit""",
+                arrayOf("%${q.escapeLike()}%", "%${q.escapeLike()}%", q, "${q.escapeLike()}%", "%${q.escapeLike()}%"),
+            ).use { c -> buildList { while (c.moveToNext()) add(c.toItem()) } }
+        }
+    }
+
+    /** The graded item whose text is exactly [text] (words preferred over phrases). */
+    suspend fun byText(text: String): VocabItem? {
+        val database = open()
+        return withContext(io) {
+            database.rawQuery(
+                "SELECT id, type, text, ipa, pos, level, topic, domain, meaning_vi, meaning_en, example_en, example_vi FROM item " +
+                    "WHERE lower(text) = ? ORDER BY (type = 'word') DESC LIMIT 1",
+                arrayOf(text.trim().lowercase()),
+            ).use { c -> if (c.moveToFirst()) c.toItem() else null }
+        }
+    }
+
+    /** Phrasal verbs, idioms and phrases that contain [word] as a whole word. */
+    suspend fun expressionsWith(word: String, limit: Int = 12): List<VocabItem> {
+        val w = word.trim().lowercase()
+        if (w.isEmpty() || ' ' in w) return emptyList()
+        val database = open()
+        return withContext(io) {
+            database.rawQuery(
+                """SELECT id, type, text, ipa, pos, level, topic, domain, meaning_vi, meaning_en, example_en, example_vi FROM item
+                   WHERE type IN ('phrasal', 'idiom', 'phrase') AND (' ' || lower(text) || ' ') LIKE ? ESCAPE '\'
+                   ORDER BY (type = 'phrasal') DESC, ord LIMIT $limit""",
+                arrayOf("% ${w.escapeLike()} %"),
+            ).use { c -> buildList { while (c.moveToNext()) add(c.toItem()) } }
+        }
+    }
+
+    /** Same topic and level, for "related words". */
+    suspend fun relatedIds(id: String, n: Int = 8): List<String> {
+        val row = index().let { byId[id] } ?: return emptyList()
+        return index.filter { it.id != id && it.type == row.type && it.topic == row.topic && it.level == row.level }.take(n).map { it.id }
+    }
+
+    suspend fun row(id: String): VocabIndexRow? = index().let { byId[id] }
+
+    private fun String.escapeLike() = replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
     private fun Cursor.toItem() = VocabItem(
         id = getString(0), type = getString(1), text = getString(2), ipa = getString(3), pos = getString(4),
         level = getString(5), topic = getString(6), domain = getString(7), meaningVi = getString(8),
