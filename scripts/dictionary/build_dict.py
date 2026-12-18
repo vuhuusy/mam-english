@@ -278,87 +278,128 @@ def load_wordlist(path: Path | None, name: str) -> set[str]:
 
 # --------------------------------------------------------------------------- Hồ Ngọc Đức
 
+class _Node:
+    __slots__ = ("text", "ital", "children")
+
+    def __init__(self):
+        self.text = ""
+        self.ital = ""
+        self.children: list["_Node"] = []
+
+
 class HndParser(HTMLParser):
-    """Parses the EVDictionary HTML rendering of HND entries:
-    <h2>POS</h2><ul><li>meaning<ul><li>phrase:<i> translation</i></li></ul></li></ul>"""
+    """Builds a tree from the EVDictionary HTML rendering of HND entries.
+
+    Shapes found in the data:
+      <h2>POS</h2><ul><li>meaning<ul><li>phrase:<i> translation</i></li></ul></li></ul>
+      <h2>thành ngữ</h2><ul><li>to give up<ul><li>bỏ, từ bỏ<ul><li>to give up a habit:<i> bỏ ...</i></li></ul></li></ul></li></ul>
+      plain text lines separated by <br/> (no list markup)
+    """
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.blocks: list[dict] = []
-        self.depth = 0
+        self.sections: list[tuple[str | None, list[_Node]]] = []
+        self.stack: list[_Node] = []      # open <li> nodes
+        self.ul_depth = 0
         self.in_h2 = self.in_i = False
-        self.buf = ""
-        self.ibuf = ""
-        self.cur_meaning: dict | None = None
-        self.loose: list[str] = []
+        self.h2 = ""
+        self.loose = ""
+        self.loose_lines: list[str] = []
 
-    def _block(self) -> dict:
-        if not self.blocks:
-            self.blocks.append({"m": []})
-        return self.blocks[-1]
+    def _roots(self) -> list[_Node]:
+        if not self.sections:
+            self.sections.append((None, []))
+        return self.sections[-1][1]
 
     def handle_starttag(self, tag, attrs):
         if tag == "h2":
-            self.in_h2, self.buf = True, ""
+            self.in_h2, self.h2 = True, ""
         elif tag == "ul":
-            self._flush_meaning_text()
-            self.depth += 1
+            self.ul_depth += 1
         elif tag == "li":
-            self.buf = ""
-            self.ibuf = ""
-            if self.depth == 1:
-                self.cur_meaning = {"t": ""}
-                self._block()["m"].append(self.cur_meaning)
+            node = _Node()
+            if self.stack:
+                self.stack[-1].children.append(node)
+            else:
+                self._roots().append(node)
+            self.stack.append(node)
         elif tag == "i":
-            self.in_i, self.ibuf = True, ""
-        elif tag == "br":
-            self._loose_line()
-
-    def _flush_meaning_text(self):
-        if self.depth == 1 and self.cur_meaning is not None and not self.cur_meaning["t"]:
-            self.cur_meaning["t"] = self.buf.strip()
+            self.in_i = True
+        elif tag == "br" and not self.stack:
+            self._flush_loose()
 
     def handle_endtag(self, tag):
         if tag == "h2":
             self.in_h2 = False
-            self.blocks.append({"p": self.buf.strip(" ,"), "m": []})
-            self.buf = ""
+            self.sections.append((self.h2.strip(" ,"), []))
+        elif tag == "li" and self.stack:
+            self.stack.pop()
+        elif tag == "ul":
+            self.ul_depth -= 1
         elif tag == "i":
             self.in_i = False
-        elif tag == "li":
-            if self.depth == 1 and self.cur_meaning is not None:
-                if not self.cur_meaning["t"]:
-                    self.cur_meaning["t"] = self.buf.strip()
-            elif self.depth >= 2 and self.cur_meaning is not None:
-                phrase = self.buf.strip().rstrip(":").strip()
-                if phrase or self.ibuf.strip():
-                    self.cur_meaning.setdefault("x", []).append([phrase, self.ibuf.strip()])
-            self.buf = ""
-        elif tag == "ul":
-            self.depth -= 1
 
     def handle_data(self, data):
-        if self.in_i:
-            self.ibuf += data
+        if self.in_h2:
+            self.h2 += data
+        elif self.stack:
+            node = self.stack[-1]
+            if self.in_i:
+                node.ital += data
+            else:
+                node.text += data
         else:
-            self.buf += data
+            self.loose += data
 
-    def _loose_line(self):
-        line = self.buf.strip(" *")
+    def _flush_loose(self):
+        line = self.loose.strip(" *\n")
         if line:
-            self.loose.append(line)
-        self.buf = ""
+            self.loose_lines.append(line)
+        self.loose = ""
+
+    # ---- tree -> JSON -------------------------------------------------------
+
+    @staticmethod
+    def _example(n: _Node) -> list[str]:
+        return [n.text.strip().rstrip(":").strip(), n.ital.strip()]
+
+    @classmethod
+    def _meaning(cls, n: _Node) -> dict:
+        m = {"t": (n.text + n.ital).strip()}
+        xs = [cls._example(c) for c in n.children if c.text.strip() or c.ital.strip()]
+        if xs:
+            m["x"] = xs
+        return m
+
+    @staticmethod
+    def _is_example(n: _Node) -> bool:
+        return bool(n.ital.strip()) and not n.children
 
     def result(self) -> list[dict]:
-        if self.depth == 0 and self.buf.strip():
-            self._loose_line()
+        self._flush_loose()
         blocks = []
-        for b in self.blocks:
-            ms = [m for m in b["m"] if m.get("t") or m.get("x")]
-            if ms:
-                blocks.append({k: v for k, v in (("p", b.get("p")), ("m", ms)) if v})
-        if self.loose:
-            blocks.append({"m": [{"t": l} for l in self.loose]})
+        for pos, roots in self.sections:
+            meanings, phrases = [], []
+            for n in roots:
+                # A phrase heading ("to give up") holds meaning nodes, which themselves hold examples
+                # or at least are plain-text (non-italic) items.
+                if n.children and not n.ital.strip() and any(not self._is_example(c) for c in n.children):
+                    ms = [self._meaning(c) for c in n.children if (c.text + c.ital).strip()]
+                    if ms:
+                        phrases.append({"e": n.text.strip(), "m": ms})
+                elif (n.text + n.ital).strip() or n.children:
+                    meanings.append(self._meaning(n))
+            block = {}
+            if pos:
+                block["p"] = pos
+            if meanings:
+                block["m"] = meanings
+            if phrases:
+                block["ph"] = phrases
+            if meanings or phrases:
+                blocks.append(block)
+        if self.loose_lines:
+            blocks.append({"m": [{"t": l} for l in self.loose_lines]})
         return blocks
 
 
@@ -370,20 +411,41 @@ def parse_hnd_html(markup: str) -> list[dict]:
     return p.result()
 
 
+_PLACEHOLDERS = re.compile(r"\b(somebody|someone|something|sb|sth|smb|smth|one's|oneself)\b")
+
+
+def phrase_key(phrase: str) -> str:
+    """'to give up something' -> 'give up'; used to index HND idioms/phrasal verbs as headwords."""
+    p = phrase.lower().strip().strip("!.,;:")
+    p = re.sub(r"\s*\(.*?\)\s*", " ", p)
+    p = re.sub(r"^to\s+", "", p)
+    p = _PLACEHOLDERS.sub(" ", p)
+    return norm(p)
+
+
 def load_hnd(path: Path | None) -> dict[str, list[dict]]:
     if not path or not path.exists():
         log("hnd: skipped (no file)")
         return {}
     con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
     out: dict[str, list[dict]] = {}
+    phrases = 0
     for word, markup in con.execute("SELECT word, html FROM av"):
         if not word or not markup:
             continue
         blocks = parse_hnd_html(markup)
-        if blocks:
-            out.setdefault(norm(word), []).extend(blocks)
+        if not blocks:
+            continue
+        out.setdefault(norm(word), []).extend(blocks)
+        # Each idiom / phrasal verb also becomes a lookup key of its own.
+        for b in blocks:
+            for ph in b.get("ph", []):
+                key = phrase_key(ph["e"])
+                if " " in key and key != norm(word):
+                    out.setdefault(key, []).append({"p": "cụm từ", "e": ph["e"], "m": ph["m"]})
+                    phrases += 1
     con.close()
-    log(f"hnd: {len(out):,} headwords")
+    log(f"hnd: {len(out):,} headwords ({phrases:,} idioms/phrasal verbs indexed)")
     return out
 
 
@@ -494,6 +556,8 @@ def vi_index_text(data: dict) -> str:
         for m in b.get("m") or []:
             if m.get("t"):
                 parts.append(m["t"])
+        for ph in b.get("ph") or []:
+            parts.extend(m["t"] for m in ph.get("m") or [] if m.get("t"))
     for t in data.get("vi") or []:
         parts.extend(t.get("t") or [])
     return " | ".join(parts).lower()

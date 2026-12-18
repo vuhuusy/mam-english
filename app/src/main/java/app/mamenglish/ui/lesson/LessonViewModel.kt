@@ -14,6 +14,9 @@ import app.mamenglish.data.content.ContentRepository
 import app.mamenglish.data.content.Lesson
 import app.mamenglish.data.content.Word
 import app.mamenglish.data.study.StudyRepository
+import app.mamenglish.data.vocab.LexiconRepository
+import app.mamenglish.data.vocab.VocabGroup
+import app.mamenglish.data.vocab.VocabRepository
 import app.mamenglish.domain.practice.Exercise
 import app.mamenglish.domain.practice.ExercisePlanner
 import app.mamenglish.domain.practice.ExerciseType
@@ -31,7 +34,7 @@ import java.util.Collections
 import java.util.IdentityHashMap
 import kotlin.random.Random
 
-enum class LessonPhase { Loading, Intro, Learn, Practice, Saving, Summary, Error }
+enum class LessonPhase { Loading, Intro, Learn, Practice, Saving, Summary, Error, NothingNew }
 
 data class LessonUiState(
     val phase: LessonPhase = LessonPhase.Loading,
@@ -54,11 +57,14 @@ data class LessonUiState(
 class LessonViewModel(
     savedState: SavedStateHandle,
     private val content: ContentRepository,
+    private val lexicon: LexiconRepository,
+    private val vocab: VocabRepository,
     private val study: StudyRepository,
     private val random: Random = Random.Default,
 ) : ViewModel() {
 
     private val lessonId = savedState.toRoute<LessonRoute>().lessonId
+    private val isVocabSession = lessonId.startsWith(VOCAB_PREFIX)
     private val _state = MutableStateFlow(LessonUiState())
     val state: StateFlow<LessonUiState> = _state.asStateFlow()
 
@@ -72,22 +78,59 @@ class LessonViewModel(
 
     init {
         viewModelScope.launch {
-            val found = content.lesson(lessonId)
-            if (found == null) {
-                _state.update { it.copy(phase = LessonPhase.Error) }
-                return@launch
-            }
-            val (unit, lesson) = found
-            allIds = content.curriculum().words.map { it.id }
-            val words = content.words(lesson.wordIds)
-            _state.update {
-                it.copy(
-                    phase = if (lesson.pattern != null) LessonPhase.Intro else LessonPhase.Learn,
-                    unitTitle = unit.title,
-                    lesson = lesson,
-                    words = words,
-                )
-            }
+            if (isVocabSession) loadVocabSession() else loadCourseLesson()
+        }
+    }
+
+    private suspend fun loadCourseLesson() {
+        val found = content.lesson(lessonId)
+        if (found == null) {
+            _state.update { it.copy(phase = LessonPhase.Error) }
+            return
+        }
+        val (unit, lesson) = found
+        allIds = content.curriculum().words.map { it.id }
+        val words = content.words(lesson.wordIds)
+        _state.update {
+            it.copy(
+                phase = if (lesson.pattern != null) LessonPhase.Intro else LessonPhase.Learn,
+                unitTitle = unit.title,
+                lesson = lesson,
+                words = words,
+            )
+        }
+    }
+
+    /** "vocab:<level>:<group>:<key>": the next [VOCAB_SESSION_SIZE] items of a category not yet in the deck. */
+    private suspend fun loadVocabSession() {
+        val parts = lessonId.removePrefix(VOCAB_PREFIX).split(":")
+        if (parts.size != 3) {
+            _state.update { it.copy(phase = LessonPhase.Error) }
+            return
+        }
+        val (level, groupKey, key) = parts
+        val group = VocabGroup.of(groupKey)
+        val categoryIds = vocab.ids(level, group, key)
+        val known = study.existingCardIds(categoryIds)
+        val ids = categoryIds.filter { it !in known }.take(VOCAB_SESSION_SIZE)
+        val category = vocab.category(group, key)
+        val title = Bilingual(
+            vi = "${category?.name?.vi ?: key} · ${level.ifEmpty { "A1–C2" }}",
+            en = "${category?.name?.en ?: key} · ${level.ifEmpty { "A1–C2" }}",
+        )
+        if (ids.isEmpty()) {
+            _state.update { it.copy(phase = LessonPhase.NothingNew, lesson = Lesson(lessonId, title, emptyList())) }
+            return
+        }
+        // Distractors from the whole category keep options plausible even for a short session.
+        allIds = categoryIds.shuffled(random).take(40)
+        _state.update {
+            it.copy(
+                phase = LessonPhase.Learn,
+                unitTitle = Bilingual("Từ vựng ${level.ifEmpty { "" }}".trim(), "Vocabulary ${level.ifEmpty { "" }}".trim()),
+                lesson = Lesson(lessonId, title, ids),
+                words = lexicon.words(ids),
+            )
         }
     }
 
@@ -112,7 +155,13 @@ class LessonViewModel(
         firstTryCorrect = 0
         // Three passes, recognition -> production -> listening. Each pass is shuffled so that
         // order cues can't substitute for memory.
-        listOf(ExerciseType.MeaningChoice, ExerciseType.WordChoice, ExerciseType.ListeningChoice).forEach { type ->
+        // Course lessons get three passes; vocabulary sessions (10 items, often long expressions) two.
+        val passes = if (isVocabSession) {
+            listOf(ExerciseType.MeaningChoice, ExerciseType.WordChoice)
+        } else {
+            listOf(ExerciseType.MeaningChoice, ExerciseType.WordChoice, ExerciseType.ListeningChoice)
+        }
+        passes.forEach { type ->
             ids.shuffled(random).forEach { id ->
                 queue.addLast(ExercisePlanner.build(type, id, sameTopicIds = ids, allIds = allIds, random = random))
             }
@@ -129,8 +178,8 @@ class LessonViewModel(
             return
         }
         viewModelScope.launch {
-            val target = content.word(next.targetId) ?: return@launch showNext()
-            val options = content.words(next.optionIds)
+            val target = lexicon.word(next.targetId) ?: return@launch showNext()
+            val options = lexicon.words(next.optionIds)
             _state.update {
                 it.copy(exercise = ExerciseState(next, target, options, System.currentTimeMillis()))
             }
@@ -175,16 +224,21 @@ class LessonViewModel(
                 }
                 study.recordReview(w.id, rating, ExerciseType.MeaningChoice, elapsedMs = 0)
             }
-            study.completeLesson(lessonId, score)
+            if (!isVocabSession) study.completeLesson(lessonId, score)
             _state.update { it.copy(phase = LessonPhase.Summary) }
         }
     }
 
     companion object {
+        const val VOCAB_PREFIX = "vocab:"
+        const val VOCAB_SESSION_SIZE = 10
+
+        fun vocabSessionId(level: String, group: VocabGroup, key: String) = "$VOCAB_PREFIX$level:${group.key}:$key"
+
         val Factory: ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 val c = container
-                LessonViewModel(createSavedStateHandle(), c.content, c.study)
+                LessonViewModel(createSavedStateHandle(), c.content, c.lexicon, c.vocab, c.study)
             }
         }
     }

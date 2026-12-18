@@ -56,6 +56,8 @@ data class Word(
     val meaning: Bilingual,
     val example: Example,
     val topic: String,
+    /** word | phrase | phrasal | idiom | proverb | sentence. Course lessons only contain words. */
+    val kind: String = "word",
 )
 
 @Serializable

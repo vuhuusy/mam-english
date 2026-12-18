@@ -7,6 +7,7 @@ import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.Route
 import androidx.compose.material.icons.rounded.Style
+import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -33,16 +34,22 @@ import app.mamenglish.ui.lesson.LessonScreen
 import app.mamenglish.ui.path.PathScreen
 import app.mamenglish.ui.review.ReviewScreen
 import app.mamenglish.ui.settings.SettingsScreen
+import app.mamenglish.ui.vocab.VocabListScreen
+import app.mamenglish.ui.vocab.VocabScreen
 import kotlinx.serialization.Serializable
 import kotlin.reflect.KClass
 
 @Serializable object PathRoute
 @Serializable object ReviewRoute
+@Serializable object VocabRoute
 @Serializable object IpaRoute
 @Serializable object DictionaryRoute
 @Serializable object SettingsRoute
 @Serializable object MinimalPairsRoute
 @Serializable data class LessonRoute(val lessonId: String)
+
+/** One vocabulary category at a level, e.g. ("B2", "domain", "business"). */
+@Serializable data class VocabListRoute(val level: String, val group: String, val key: String)
 
 /** Offline dictionary entry, by headword id (from search) or by word (synonym / lemma links). */
 @Serializable data class DictEntryRoute(val id: Long = -1, val word: String = "")
@@ -51,6 +58,7 @@ private data class TopLevel(val route: Any, val routeClass: KClass<*>, val icon:
 
 private val topLevels = listOf(
     TopLevel(PathRoute, PathRoute::class, Icons.Rounded.Route, R.string.tab_learn),
+    TopLevel(VocabRoute, VocabRoute::class, Icons.Rounded.Translate, R.string.tab_vocab),
     TopLevel(ReviewRoute, ReviewRoute::class, Icons.Rounded.Style, R.string.tab_review),
     TopLevel(IpaRoute, IpaRoute::class, Icons.Rounded.GraphicEq, R.string.tab_ipa),
     TopLevel(DictionaryRoute, DictionaryRoute::class, Icons.AutoMirrored.Rounded.MenuBook, R.string.tab_dictionary),
@@ -99,6 +107,12 @@ fun MamNavHost() {
                 )
             }
             composable<ReviewRoute> { ReviewScreen() }
+            composable<VocabRoute> {
+                VocabScreen(onOpenCategory = { level, group, key -> nav.navigate(VocabListRoute(level, group.key, key)) })
+            }
+            composable<VocabListRoute> {
+                VocabListScreen(onBack = nav::navigateUp, onStudy = { nav.navigate(LessonRoute(it)) })
+            }
             composable<IpaRoute> { IpaScreen(onOpenMinimalPairs = { nav.navigate(MinimalPairsRoute) }) }
             composable<DictionaryRoute> { DictionaryScreen(onOpenEntry = { nav.navigate(DictEntryRoute(id = it)) }) }
             composable<SettingsRoute> { SettingsScreen(onBack = nav::navigateUp) }

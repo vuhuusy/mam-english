@@ -71,15 +71,23 @@ fun WordCard(word: Word, modifier: Modifier = Modifier, showOtherLanguage: Boole
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
     ) {
         Column(Modifier.padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(word.text, style = WordStyle, color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center)
-            Text(word.ipa, style = IpaStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            // Sentences and proverbs are long: scale the headline down so they stay readable.
+            Text(
+                word.text,
+                style = if (word.text.length > 18) MaterialTheme.typography.headlineSmall else WordStyle,
+                color = MaterialTheme.colorScheme.primary,
+                textAlign = TextAlign.Center,
+            )
+            if (word.ipa.isNotBlank()) {
+                Text(word.ipa, style = IpaStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
             Spacer(Modifier.height(4.dp))
-            Pill(word.partOfSpeech)
+            if (word.partOfSpeech.isNotBlank()) Pill(word.partOfSpeech)
             Spacer(Modifier.height(12.dp))
             SpeakButtons(word.text)
             Spacer(Modifier.height(16.dp))
             Text(word.meaning.pick(lang), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
-            if (showOtherLanguage) {
+            if (showOtherLanguage && word.meaning.pick(other) != word.meaning.pick(lang)) {
                 Text(
                     word.meaning.pick(other),
                     style = MaterialTheme.typography.bodyMedium,
@@ -87,8 +95,10 @@ fun WordCard(word: Word, modifier: Modifier = Modifier, showOtherLanguage: Boole
                     textAlign = TextAlign.Center,
                 )
             }
-            Spacer(Modifier.height(16.dp))
-            ExampleBlock(en = word.example.en, vi = word.example.vi)
+            if (word.example.en.isNotBlank()) {
+                Spacer(Modifier.height(16.dp))
+                ExampleBlock(en = word.example.en, vi = word.example.vi)
+            }
         }
     }
 }
@@ -99,7 +109,9 @@ fun ExampleBlock(en: String, vi: String, modifier: Modifier = Modifier) {
         Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(en, style = MaterialTheme.typography.bodyLarge)
-                Text(vi, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (vi.isNotBlank()) {
+                    Text(vi, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
             }
             SpeakButtons(en, showSlow = true)
         }

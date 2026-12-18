@@ -40,7 +40,17 @@ data class WiktSense(val g: String, val t: List<String> = emptyList(), val x: Li
 data class ViTranslation(val s: String = "", val t: List<String> = emptyList())
 
 @Serializable
-data class HndBlock(val p: String? = null, val m: List<HndMeaning> = emptyList())
+data class HndBlock(
+    val p: String? = null,
+    /** Original phrase when this block was indexed from another headword's idiom list. */
+    val e: String? = null,
+    val m: List<HndMeaning> = emptyList(),
+    /** Idioms / phrasal verbs listed under this headword ("to give up" -> meanings). Pack v2+. */
+    val ph: List<HndPhrase> = emptyList(),
+)
+
+@Serializable
+data class HndPhrase(val e: String, val m: List<HndMeaning> = emptyList())
 
 /** [x] holds (English phrase, Vietnamese translation) pairs. */
 @Serializable

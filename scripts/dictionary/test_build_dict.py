@@ -89,7 +89,8 @@ def main():
             c.execute("INSERT INTO av(word, html) VALUES (?,?)", ("run",
                 "<h1>run</h1><h3><i>/rʌn/</i></h3><h2>danh từ</h2><ul><li>sự chạy<ul style=\"list-style-type:circle\">"
                 "<li>at a run:<i> đang chạy</i></li></ul></li><li>cuộc hành trình ngắn</li></ul>"
-                "<h2>nội động từ</h2><ul><li>chạy</li></ul>"))
+                "<h2>nội động từ</h2><ul><li>chạy</li></ul>"
+                "<h2>thành ngữ</h2><ul><li>to run out of<ul><li>hết, cạn<ul><li>we ran out of milk:<i> chúng tôi hết sữa</i></li></ul></li></ul></li></ul>"))
             c.execute("INSERT INTO av(word, html) VALUES (?,?)", ("take off",
                 "<h1>take off</h1><h3><i>//</i></h3>* nội động từ, bỏ(mũ), cởi(quần áo)<br/>"))
             c.commit()
@@ -113,6 +114,10 @@ def main():
         assert verb["s"][0]["x"] == ["She runs every morning."], verb  # quotation dropped
         assert data["vi"] == [{"s": "to move swiftly", "t": ["chạy"]}], data["vi"]
         assert data["hnd"][0]["p"] == "danh từ" and data["hnd"][0]["m"][0]["x"][0] == ["at a run", "đang chạy"], data["hnd"]
+        if a.hnd is None:
+            ph = next(b for b in data["hnd"] if b.get("p") == "thành ngữ")["ph"][0]
+            assert ph["e"] == "to run out of" and ph["m"][0]["t"] == "hết, cạn", ph
+            assert ph["m"][0]["x"] == [["we ran out of milk", "chúng tôi hết sữa"]], ph
         assert data["wn"][0]["syn"] == ["sprint"], data["wn"]
         assert row[5] and row[6], row
 

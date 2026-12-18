@@ -128,6 +128,24 @@
     <string name="settings_dictionary_missing">Not installed. Open the Dictionary tab to download or import the pack.</string>
     <string name="settings_dictionary_delete">Delete dictionary pack</string>
     <string name="settings_dictionary_delete_body">Frees storage. You can reinstall it any time.</string>
+    <string name="tab_vocab">Vocabulary</string>
+    <string name="vocab_title">Vocabulary by level</string>
+    <string name="vocab_by_topic">Topics</string>
+    <string name="vocab_by_domain">Fields</string>
+    <string name="vocab_by_type">Types</string>
+    <string name="level_a1">A1 – Beginner: very basic everyday words and phrases.</string>
+    <string name="level_a2">A2 – Elementary: familiar topics like shopping, family, work.</string>
+    <string name="level_b1">B1 – Intermediate: travel, narrating, giving opinions (IELTS ~4.0–5.0).</string>
+    <string name="level_b2">B2 – Upper-intermediate: abstract and academic topics (IELTS ~5.5–6.5).</string>
+    <string name="level_c1">C1 – Advanced: flexible, precise expression (IELTS ~7.0–8.0).</string>
+    <string name="level_c2">C2 – Proficient: near-native nuance (IELTS 8.5+).</string>
+    <string name="vocab_level_progress">%1$d/%2$d learned</string>
+    <string name="vocab_list_subtitle">%1$s · %2$d/%3$d learned</string>
+    <string name="vocab_study_next">Learn %1$d new</string>
+    <string name="vocab_learned">Learned</string>
+    <string name="vocab_all_learned">You have learned everything here. Items come back in Review when they are due.</string>
+    <string name="vocab_sources">%1$d items. Levels: CEFR-J Wordlist (Tono Lab, TUFS) and Octanove C1/C2 (CC BY-SA 4.0). Meanings and examples: Hồ Ngọc Đức FVDP, Wiktionary, Tatoeba. Categories: Open English WordNet.</string>
+    <string name="entry_phrases">Phrases &amp; idioms</string>
     <string name="settings_methods">Learning methods used</string>
     <string-array name="methods_vi">
         <item>Lặp lại ngắt quãng (FSRS): mỗi từ được hẹn ôn đúng lúc bạn sắp quên, nên ôn ít mà nhớ lâu.</item>

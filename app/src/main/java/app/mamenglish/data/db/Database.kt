@@ -63,6 +63,12 @@ abstract class StudyDao {
     @Query("SELECT COUNT(*) FROM card WHERE phase = 2")
     abstract fun observeLearnedCount(): Flow<Int>
 
+    @Query("SELECT wordId FROM card")
+    abstract fun observeCardIds(): Flow<List<String>>
+
+    @Query("SELECT wordId FROM card WHERE wordId IN (:ids)")
+    abstract suspend fun existingIds(ids: List<String>): List<String>
+
     @Query("SELECT COUNT(*) FROM card")
     abstract fun observeCardCount(): Flow<Int>
 

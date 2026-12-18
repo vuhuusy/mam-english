@@ -34,7 +34,7 @@ android {
         // when the hosting is public; for a private repo the app offers "import downloaded file" instead.
         buildConfigField(
             "String", "DICT_PACK_URL",
-            "\"${secret("DICT_PACK_URL") ?: "https://github.com/vuhuusy/mam-english/releases/download/dict-v1/mam-dict-v1.sqlite.gz"}\"",
+            "\"${secret("DICT_PACK_URL") ?: "https://github.com/vuhuusy/mam-english/releases/download/dict-v2/mam-dict-v2.sqlite.gz"}\"",
         )
         buildConfigField(
             "String", "DICT_RELEASES_PAGE",

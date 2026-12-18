@@ -95,6 +95,14 @@ fun LessonScreen(onClose: () -> Unit, vm: LessonViewModel = viewModel(factory = 
                         }
                     }
                     LessonPhase.Summary -> Summary(state, onClose)
+                    LessonPhase.NothingNew -> Column(
+                        Modifier.align(Alignment.Center).padding(24.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text(stringResource(R.string.vocab_all_learned), textAlign = TextAlign.Center, style = MaterialTheme.typography.titleMedium)
+                        Spacer(Modifier.height(16.dp))
+                        Button(onClick = onClose) { Text(stringResource(R.string.action_done)) }
+                    }
                 }
             }
         }
@@ -142,7 +150,7 @@ private fun LearnStep(state: LessonUiState, onNext: () -> Unit, onPrev: () -> Un
             Column {
                 WordCard(w)
                 Spacer(Modifier.height(16.dp))
-                ShadowingButton(w.example.en)
+                ShadowingButton(w.example.en.ifBlank { w.text })
             }
         }
         Spacer(Modifier.height(20.dp))

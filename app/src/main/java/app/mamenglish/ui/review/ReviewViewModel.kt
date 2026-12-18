@@ -6,9 +6,9 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import app.mamenglish.container
-import app.mamenglish.data.content.ContentRepository
 import app.mamenglish.data.settings.SettingsRepository
 import app.mamenglish.data.study.StudyRepository
+import app.mamenglish.data.vocab.LexiconRepository
 import app.mamenglish.domain.practice.Exercise
 import app.mamenglish.domain.practice.ExercisePlanner
 import app.mamenglish.domain.practice.ExerciseType
@@ -43,7 +43,7 @@ data class ReviewUiState(
  * immediately, so quitting mid-session loses nothing.
  */
 class ReviewViewModel(
-    private val content: ContentRepository,
+    private val lexicon: LexiconRepository,
     private val study: StudyRepository,
     private val settings: SettingsRepository,
     private val random: Random = Random.Default,
@@ -53,8 +53,8 @@ class ReviewViewModel(
     val state: StateFlow<ReviewUiState> = _state.asStateFlow()
 
     private val queue = ArrayDeque<Exercise>()
-    private var allIds: List<String> = emptyList()
-    private var idsByTopic: Map<String, List<String>> = emptyMap()
+    /** Distractor pools per due word: (same topic, wider). Precomputed so retries can be built synchronously. */
+    private var pools: Map<String, Pair<List<String>, List<String>>> = emptyMap()
     private val requeued = HashSet<String>()
 
     init {
@@ -64,30 +64,33 @@ class ReviewViewModel(
     fun start() {
         viewModelScope.launch {
             _state.value = ReviewUiState()
-            val curriculum = content.curriculum()
-            allIds = curriculum.words.map { it.id }
-            idsByTopic = curriculum.words.groupBy({ it.topic }, { it.id })
-            val topicOf = curriculum.words.associate { it.id to it.topic }
-
             val limit = settings.settings.first().dailyReviewLimit
-            val due = study.dueCards(limit).filter { it.wordId in topicOf }
+            val dueCards = study.dueCards(limit)
+            val words = lexicon.words(dueCards.map { it.wordId }).associateBy { it.id }
+            val due = dueCards.filter { it.wordId in words }
             if (due.isEmpty()) {
                 _state.value = ReviewUiState(phase = ReviewPhase.Empty, nextDue = nextDue())
                 return@launch
             }
+            pools = words.values.associate { it.id to lexicon.distractorPools(it, random) }
             queue.clear()
             requeued.clear()
-            Interleaver.interleave(due) { topicOf.getValue(it.wordId) }.forEach { card ->
-                val type = ExercisePlanner.typeFor(if (card.reps == 0) null else card.stability, random)
-                queue.addLast(build(type, card.wordId, topicOf.getValue(card.wordId)))
+            Interleaver.interleave(due) { words.getValue(it.wordId).topic }.forEach { card ->
+                val word = words.getValue(card.wordId)
+                var type = ExercisePlanner.typeFor(if (card.reps == 0) null else card.stability, random)
+                // Typing a whole idiom, proverb or sentence is spelling practice, not recall: cap at choosing.
+                if (type == ExerciseType.Typing && word.kind != "word") type = ExerciseType.WordChoice
+                queue.addLast(build(type, card.wordId))
             }
             _state.value = ReviewUiState(phase = ReviewPhase.Active, total = queue.size)
             showNext()
         }
     }
 
-    private fun build(type: ExerciseType, wordId: String, topic: String) =
-        ExercisePlanner.build(type, wordId, idsByTopic[topic].orEmpty(), allIds, random)
+    private fun build(type: ExerciseType, wordId: String): Exercise {
+        val (sameTopic, wider) = pools[wordId] ?: (emptyList<String>() to emptyList())
+        return ExercisePlanner.build(type, wordId, sameTopic, wider, random)
+    }
 
     private fun showNext() {
         val next = queue.removeFirstOrNull()
@@ -98,9 +101,9 @@ class ReviewViewModel(
             return
         }
         viewModelScope.launch {
-            val target = content.word(next.targetId) ?: return@launch showNext()
+            val target = lexicon.word(next.targetId) ?: return@launch showNext()
             _state.update {
-                it.copy(exercise = ExerciseState(next, target, content.words(next.optionIds), System.currentTimeMillis()))
+                it.copy(exercise = ExerciseState(next, target, lexicon.words(next.optionIds), System.currentTimeMillis()))
             }
         }
     }
@@ -119,7 +122,7 @@ class ReviewViewModel(
         if (!result.correct && !isRequeue) {
             // One in-session retry in an easier format; FSRS has already scheduled the relearning step.
             requeued += ex.target.id
-            queue.addLast(build(ExerciseType.MeaningChoice, ex.target.id, ex.target.topic))
+            queue.addLast(build(ExerciseType.MeaningChoice, ex.target.id))
         }
         _state.update {
             it.copy(
@@ -145,7 +148,7 @@ class ReviewViewModel(
 
     companion object {
         val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer { container.let { ReviewViewModel(it.content, it.study, it.settings) } }
+            initializer { container.let { ReviewViewModel(it.lexicon, it.study, it.settings) } }
         }
     }
 }

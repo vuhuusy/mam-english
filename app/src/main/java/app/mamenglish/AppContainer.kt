@@ -10,6 +10,8 @@ import app.mamenglish.data.dictionary.pack.DictionaryPackManager
 import app.mamenglish.data.dictionary.pack.OfflineDictionary
 import app.mamenglish.data.settings.SettingsRepository
 import app.mamenglish.data.study.StudyRepository
+import app.mamenglish.data.vocab.LexiconRepository
+import app.mamenglish.data.vocab.VocabRepository
 import app.mamenglish.platform.Speaker
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -40,6 +42,8 @@ class AppContainer(context: Context) {
     val settings = SettingsRepository(app.settingsStore)
     val content = ContentRepository(app.assets, io)
     val study = StudyRepository(database.studyDao(), settings, clock)
+    val vocab = VocabRepository(app, io)
+    val lexicon = LexiconRepository(content, vocab)
     val speaker = Speaker(app)
 
     private val http: OkHttpClient by lazy {

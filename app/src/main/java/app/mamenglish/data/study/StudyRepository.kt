@@ -74,6 +74,10 @@ class StudyRepository(
         dao.saveLessonProgress(LessonProgressEntity(lessonId, now().toEpochMilli(), best))
     }
 
+    fun observeCardIds(): Flow<List<String>> = dao.observeCardIds()
+    suspend fun existingCardIds(ids: List<String>): Set<String> =
+        ids.chunked(900).flatMap { dao.existingIds(it) }.toSet()
+
     fun observeLessonProgress(): Flow<List<LessonProgressEntity>> = dao.observeLessonProgress()
     fun observeDueCount(at: Instant): Flow<Int> = dao.observeDueCount(at.toEpochMilli())
     fun observeNextDue(at: Instant): Flow<Long?> = dao.observeNextDue(at.toEpochMilli())

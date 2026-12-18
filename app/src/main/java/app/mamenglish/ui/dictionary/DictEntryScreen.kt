@@ -254,7 +254,7 @@ private fun LazyListScope.vietnameseSection(entry: DictEntry, expanded: MutableL
         val shown = if (all) block.m else block.m.take(COLLAPSED_SENSES)
         item(key = key) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                block.p?.let { PosLabel(it) }
+                block.p?.let { PosLabel(if (block.e != null) "${it} · ${block.e}" else it) }
                 shown.forEachIndexed { i, m ->
                     Text("${i + 1}. ${m.t}", style = MaterialTheme.typography.bodyLarge)
                     m.x.take(if (all) 6 else 2).forEach { pair ->
@@ -273,6 +273,27 @@ private fun LazyListScope.vietnameseSection(entry: DictEntry, expanded: MutableL
                     }
                 }
                 if (!all && block.m.size > COLLAPSED_SENSES) ShowMore(key, block.m.size - COLLAPSED_SENSES, expanded)
+            }
+        }
+    }
+    val phrases = hnd.flatMap { it.ph }
+    if (phrases.isNotEmpty()) {
+        val key = "hndph"
+        val all = key in expanded
+        item(key = key) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(stringResourceText(R.string.entry_phrases), style = MaterialTheme.typography.labelLarge)
+                (if (all) phrases else phrases.take(COLLAPSED_SENSES)).forEach { ph ->
+                    Text(
+                        buildAnnotatedString {
+                            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(ph.e) }
+                            append(": ")
+                            append(ph.m.joinToString("; ") { it.t })
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+                if (!all && phrases.size > COLLAPSED_SENSES) ShowMore(key, phrases.size - COLLAPSED_SENSES, expanded)
             }
         }
     }
