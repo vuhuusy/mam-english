@@ -146,6 +146,9 @@
     <string name="vocab_all_learned">You have learned everything here. Items come back in Review when they are due.</string>
     <string name="vocab_sources">%1$d items. Levels: CEFR-J Wordlist (Tono Lab, TUFS) and Octanove C1/C2 (CC BY-SA 4.0). Meanings and examples: Hồ Ngọc Đức FVDP, Wiktionary, Tatoeba. Categories: Open English WordNet.</string>
     <string name="entry_phrases">Phrases &amp; idioms</string>
+    <string name="settings_license">License &amp; source code</string>
+    <string name="settings_license_body">Mầm English is free software under the GNU GPL version 3 or later. You may use, modify and share it; redistributions must keep the same license and provide the source. It comes with NO WARRANTY.</string>
+    <string name="settings_license_source">View source code and data sources</string>
     <string name="settings_methods">Learning methods used</string>
     <string-array name="methods_vi">
         <item>Lặp lại ngắt quãng (FSRS): mỗi từ được hẹn ôn đúng lúc bạn sắp quên, nên ôn ít mà nhớ lâu.</item>

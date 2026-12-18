@@ -1,6 +1,8 @@
 package app.mamenglish.ui.settings
 
+import android.net.Uri
 import android.text.format.Formatter
+import app.mamenglish.ui.dictionary.openUrl
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.TextButton
@@ -149,6 +151,7 @@ fun SettingsScreen(onBack: () -> Unit, vm: SettingsViewModel = viewModel(factory
             }
             DictionaryPackSection(vm)
             MethodsCard()
+            LicenseCard()
             Text(
                 "Mầm English ${BuildConfig.VERSION_NAME}",
                 style = MaterialTheme.typography.labelSmall,
@@ -232,6 +235,20 @@ private fun SettingSlider(value: Float, range: ClosedFloatingPointRange<Float>, 
         steps = steps,
     )
 }
+
+@Composable
+private fun LicenseCard() {
+    val context = LocalContext.current
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(stringResource(R.string.settings_license), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.settings_license_body), style = MaterialTheme.typography.bodySmall)
+        TextButton(onClick = { openUrl(context, Uri.parse(SOURCE_URL)) }) {
+            Text(stringResource(R.string.settings_license_source))
+        }
+    }
+}
+
+private const val SOURCE_URL = "https://github.com/vuhuusy/mam-english/blob/main/NOTICE.md"
 
 @Composable
 private fun MethodsCard() {

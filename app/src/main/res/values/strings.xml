@@ -146,6 +146,9 @@
     <string name="vocab_all_learned">Bạn đã học hết mục này. Các mục sẽ xuất hiện trong phần Ôn tập khi đến hạn.</string>
     <string name="vocab_sources">%1$d mục. Cấp độ: CEFR-J Wordlist (Tono Lab, TUFS) và Octanove C1/C2 (CC BY-SA 4.0). Nghĩa và ví dụ: Hồ Ngọc Đức FVDP, Wiktionary, Tatoeba. Phân loại: Open English WordNet.</string>
     <string name="entry_phrases">Cụm từ &amp; thành ngữ</string>
+    <string name="settings_license">Giấy phép &amp; mã nguồn</string>
+    <string name="settings_license_body">Mầm English là phần mềm tự do theo giấy phép GNU GPL phiên bản 3 hoặc mới hơn. Bạn được dùng, sửa và chia sẻ lại; khi chia sẻ phải giữ cùng giấy phép và cung cấp mã nguồn. Phần mềm được cung cấp KHÔNG kèm bất kỳ bảo đảm nào.</string>
+    <string name="settings_license_source">Xem mã nguồn và nguồn dữ liệu</string>
     <string name="settings_methods">Phương pháp học trong app</string>
     <string-array name="methods_vi">
         <item>Lặp lại ngắt quãng (FSRS): mỗi từ được hẹn ôn đúng lúc bạn sắp quên, nên ôn ít mà nhớ lâu.</item>

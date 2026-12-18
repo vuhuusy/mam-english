@@ -97,3 +97,9 @@ Script này kiểm tra: id không trùng, mỗi từ dùng đúng một lần, c
 - Tối ưu tham số FSRS theo lịch sử của từng người (cần khoảng 1.000 lượt ôn trở lên).
 - Ghi âm và chấm phát âm từng âm vị (cần một mô hình riêng; RecognizerIntent không làm được việc này).
 - Thông báo nhắc ôn hằng ngày (WorkManager).
+
+## Giấy phép
+
+Mầm English được phát hành theo **GPL-3.0-or-later** (xem [LICENSE](LICENSE)). Lý do: app phân phối dữ liệu từ từ điển Hồ Ngọc Đức (GPL-2.0-or-later) cùng dữ liệu CC BY-SA 4.0 (Wiktionary, Octanove). CC BY-SA 4.0 chỉ tương thích một chiều với GPLv3, nên GPLv3 là giấy phép chung ghép được cả hai. Nguồn dữ liệu và ghi công đầy đủ nằm trong [NOTICE.md](NOTICE.md).
+
+Khi phân phối lại APK hoặc gói từ điển, bạn phải kèm giấy phép và cung cấp mã nguồn tương ứng (repo này).

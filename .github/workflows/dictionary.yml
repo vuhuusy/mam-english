@@ -140,7 +140,8 @@ jobs:
           body: |
             Offline dictionary pack for Mầm English (schema v1). In the app: Từ điển → Chọn file đã tải, then pick the .sqlite.gz.
             Sources: Wiktionary/kaikki (CC BY-SA 4.0), Open English WordNet (CC BY 4.0), NGSL/NAWL (CC BY-SA 4.0),
-            Tatoeba (CC BY 2.0 FR), wordfreq (CC BY-SA 4.0), Hồ Ngọc Đức FVDP (GPL-2.0, personal use).
+            Tatoeba (CC BY 2.0 FR), wordfreq (CC BY-SA 4.0), Hồ Ngọc Đức FVDP (GPL-2.0-or-later).
+            The combined pack is distributed under GPL-3.0-or-later; see NOTICE.md in the repository.
           files: |
             build/dict-out/${{ env.PACK }}.gz
             build/dict-out/manifest.json

@@ -149,6 +149,9 @@ S = {
  "vocab_all_learned": ("Bạn đã học hết mục này. Các mục sẽ xuất hiện trong phần Ôn tập khi đến hạn.", "You have learned everything here. Items come back in Review when they are due."),
  "vocab_sources": ("%1$d mục. Cấp độ: CEFR-J Wordlist (Tono Lab, TUFS) và Octanove C1/C2 (CC BY-SA 4.0). Nghĩa và ví dụ: Hồ Ngọc Đức FVDP, Wiktionary, Tatoeba. Phân loại: Open English WordNet.", "%1$d items. Levels: CEFR-J Wordlist (Tono Lab, TUFS) and Octanove C1/C2 (CC BY-SA 4.0). Meanings and examples: Hồ Ngọc Đức FVDP, Wiktionary, Tatoeba. Categories: Open English WordNet."),
  "entry_phrases": ("Cụm từ & thành ngữ", "Phrases & idioms"),
+ "settings_license": ("Giấy phép & mã nguồn", "License & source code"),
+ "settings_license_body": ("Mầm English là phần mềm tự do theo giấy phép GNU GPL phiên bản 3 hoặc mới hơn. Bạn được dùng, sửa và chia sẻ lại; khi chia sẻ phải giữ cùng giấy phép và cung cấp mã nguồn. Phần mềm được cung cấp KHÔNG kèm bất kỳ bảo đảm nào.", "Mầm English is free software under the GNU GPL version 3 or later. You may use, modify and share it; redistributions must keep the same license and provide the source. It comes with NO WARRANTY."),
+ "settings_license_source": ("Xem mã nguồn và nguồn dữ liệu", "View source code and data sources"),
  "settings_methods": ("Phương pháp học trong app", "Learning methods used"),
 }
 
