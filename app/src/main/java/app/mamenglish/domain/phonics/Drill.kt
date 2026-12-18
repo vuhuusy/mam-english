@@ -80,6 +80,16 @@ class DrillGenerator(
                 q.answerWord?.let { usedWords += it.word }
             }
         }
+        // Sounds without a minimal-pair contrast (e.g. /h/, /ɔː/) are practised as target-sound items.
+        val uncovered = focus.filter { f -> pool.none { it.a == f || it.b == f } }
+        if (uncovered.isNotEmpty()) {
+            val extra = ArrayList<DrillQuestion>()
+            repeat(size / 2) { i -> targetSound(uncovered[i % uncovered.size], usedWords, null)?.let { q -> extra += q; usedWords += q.answerId } }
+            if (extra.isNotEmpty()) {
+                out.subList(0, minOf(extra.size, out.size)).clear()
+                out.addAll(extra)
+            }
+        }
         // Within the same type, easier contrasts first.
         val levels = contrasts.associate { it.id to it.level }
         return out.sortedWith(compareBy({ it.type.ordinal }, { levels[it.contrastId] ?: 2 }))
@@ -141,10 +151,10 @@ class DrillGenerator(
     }
 
     /** "Which word contains /θ/?" — one word with the sound, three without (checked on the IPA). */
-    private fun targetSound(target: String, used: Set<String>, c: DrillContrast): DrillQuestion? {
+    private fun targetSound(target: String, used: Set<String>, c: DrillContrast?): DrillQuestion? {
         val withTarget = examples[target].orEmpty().filter { target in IpaText.tokens(it.ipa, symbols) && it.word !in used }
         val answer = withTarget.randomOrNull(random) ?: return null
-        val candidates = (confusable[target].orEmpty() + listOf(c.a, c.b) - target).distinct()
+        val candidates = (confusable[target].orEmpty() + listOfNotNull(c?.a, c?.b) - target).ifEmpty { examples.keys.filter { it != target } }.distinct()
             .flatMap { examples[it].orEmpty() }
             .filter { target !in IpaText.tokens(it.ipa, symbols) && it.word != answer.word }
             .distinctBy { it.word }
@@ -152,6 +162,6 @@ class DrillGenerator(
             .take(3)
         if (candidates.size < 2) return null
         val options = (candidates + answer).shuffled(random).map { DrillOption(it.word, it.word, audio = it.word) }
-        return DrillQuestion(DrillType.TargetSound, null, target, options, answer.word, target, c.id, null, answer)
+        return DrillQuestion(DrillType.TargetSound, null, target, options, answer.word, target, c?.id, null, answer)
     }
 }
