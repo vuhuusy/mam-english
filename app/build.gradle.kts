@@ -30,6 +30,16 @@ android {
 
         buildConfigField("String", "CAMBRIDGE_API_KEY", "\"${secret("CAMBRIDGE_API_KEY").orEmpty()}\"")
         buildConfigField("String", "CAMBRIDGE_DICT_CODE", "\"${secret("CAMBRIDGE_DICT_CODE") ?: "british"}\"")
+        // Offline dictionary pack (built by .github/workflows/dictionary.yml). Direct download only works
+        // when the hosting is public; for a private repo the app offers "import downloaded file" instead.
+        buildConfigField(
+            "String", "DICT_PACK_URL",
+            "\"${secret("DICT_PACK_URL") ?: "https://github.com/vuhuusy/mam-english/releases/download/dict-v1/mam-dict-v1.sqlite.gz"}\"",
+        )
+        buildConfigField(
+            "String", "DICT_RELEASES_PAGE",
+            "\"${secret("DICT_RELEASES_PAGE") ?: "https://github.com/vuhuusy/mam-english/releases"}\"",
+        )
     }
 
     signingConfigs {

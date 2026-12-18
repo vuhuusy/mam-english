@@ -1,5 +1,14 @@
 package app.mamenglish.ui.settings
 
+import android.text.format.Formatter
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.mamenglish.data.dictionary.pack.DictionaryPackManager
+import kotlinx.coroutines.flow.StateFlow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -49,7 +58,14 @@ import app.mamenglish.ui.components.LocalSettings
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
-class SettingsViewModel(private val repo: SettingsRepository) : ViewModel() {
+class SettingsViewModel(
+    private val repo: SettingsRepository,
+    private val packs: DictionaryPackManager,
+) : ViewModel() {
+    val pack: StateFlow<DictionaryPackManager.State> = packs.state
+
+    fun deletePack() = packs.delete()
+
     private fun save(block: suspend (SettingsRepository) -> Unit) {
         viewModelScope.launch { block(repo) }
     }
@@ -64,7 +80,7 @@ class SettingsViewModel(private val repo: SettingsRepository) : ViewModel() {
 
     companion object {
         val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer { SettingsViewModel(container.settings) }
+            initializer { container.let { SettingsViewModel(it.settings, it.dictionaryPack) } }
         }
     }
 }
@@ -131,6 +147,7 @@ fun SettingsScreen(onBack: () -> Unit, vm: SettingsViewModel = viewModel(factory
                     trailingContent = { Switch(checked = s.dynamicColor, onCheckedChange = vm::setDynamic) },
                 )
             }
+            DictionaryPackSection(vm)
             MethodsCard()
             Text(
                 "Mầm English ${BuildConfig.VERSION_NAME}",
@@ -138,6 +155,45 @@ fun SettingsScreen(onBack: () -> Unit, vm: SettingsViewModel = viewModel(factory
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+    }
+}
+
+@Composable
+private fun DictionaryPackSection(vm: SettingsViewModel) {
+    val state by vm.pack.collectAsStateWithLifecycle()
+    var confirm by remember { mutableStateOf(false) }
+    Section(stringResource(R.string.settings_dictionary), null) {
+        when (val s = state) {
+            is DictionaryPackManager.State.Ready -> {
+                val info = s.info
+                Text(
+                    stringResource(
+                        R.string.settings_dictionary_ready,
+                        info.headwords,
+                        info.sentences,
+                        Formatter.formatShortFileSize(LocalContext.current, info.sizeBytes),
+                        info.version,
+                    ),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                Text(stringResource(R.string.settings_dictionary_sources), style = MaterialTheme.typography.labelLarge)
+                info.sources.forEach { Text("• $it", style = MaterialTheme.typography.bodySmall) }
+                OutlinedButton(onClick = { confirm = true }) { Text(stringResource(R.string.settings_dictionary_delete)) }
+            }
+            is DictionaryPackManager.State.Working -> Text(stringResource(R.string.pack_installing))
+            else -> Text(stringResource(R.string.settings_dictionary_missing), style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+    if (confirm) {
+        AlertDialog(
+            onDismissRequest = { confirm = false },
+            title = { Text(stringResource(R.string.settings_dictionary_delete)) },
+            text = { Text(stringResource(R.string.settings_dictionary_delete_body)) },
+            confirmButton = {
+                TextButton(onClick = { confirm = false; vm.deletePack() }) { Text(stringResource(R.string.action_delete)) }
+            },
+            dismissButton = { TextButton(onClick = { confirm = false }) { Text(stringResource(R.string.action_cancel)) } },
+        )
     }
 }
 

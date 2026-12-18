@@ -10,7 +10,7 @@ App Android (Kotlin + Jetpack Compose) học tiếng Anh cho người mất gố
 | Thẻ từ | IPA (giọng Mỹ), từ loại, nghĩa VI/EN, câu ví dụ song ngữ, nghe thường và nghe chậm (TTS), nút “Nói theo” (shadowing). |
 | Ôn tập | FSRS-6 lên lịch, xen kẽ chủ đề, dạng bài khó dần theo độ ổn định trí nhớ, tự chấm điểm. |
 | Phát âm | Bảng 42 âm IPA (giọng Mỹ, theo ký hiệu của Cambridge) với mẹo so sánh với âm tiếng Việt, cùng bài luyện nghe phân biệt cặp âm dễ nhầm (ship/sheep, think/sink…). |
-| Từ điển | Tìm trong từ của khoá học; mở Cambridge Anh–Việt hoặc Anh–Anh bằng Custom Tab; xem trong app nếu có API key. |
+| Từ điển | Từ điển offline Anh–Anh và Anh–Việt (gói SQLite tải hoặc nhập một lần): phiên âm Anh/Mỹ, nghĩa theo từ loại, từ đồng nghĩa và trái nghĩa, nhãn NGSL/NAWL, câu ví dụ song ngữ, tra ngược từ tiếng Việt. Vẫn mở được Cambridge bằng Custom Tab. |
 
 ## Phương pháp học và cách app áp dụng
 
@@ -45,11 +45,6 @@ Cambridge không có API công khai miễn phí: key được cấp theo yêu c�
 
 ## Build APK
 
-### Khởi tạo repo (một lần)
-```bash
-bash scripts/init-repo.sh   # chmod +x gradlew, chép ci/android.yml vào .github/workflows/, git init + commit đầu tiên
-```
-
 ### GitHub Actions (khuyến nghị)
 Push lên GitHub. Workflow `.github/workflows/android.yml` chạy kiểm tra nội dung, unit test, rồi `assembleDebug` và `assembleRelease`, và upload APK làm artifact. Khi push tag `v*`, APK release được gắn vào GitHub Release.
 
@@ -66,6 +61,27 @@ Cần JDK 17 và Android SDK (API 35). Tạo `local.properties` với `sdk.dir=/
 ./gradlew testDebugUnitTest assembleDebug
 adb install app/build/outputs/apk/debug/app-debug.apk
 ```
+
+## Từ điển offline
+
+Workflow `Dictionary pack` (chạy tay trong tab Actions, nhập `version`) tải các nguồn dưới đây, build `mam-dict-v<version>.sqlite.gz` bằng `scripts/dictionary/build_dict.py`, rồi đăng lên Release `dict-v<version>`.
+
+| Nguồn | Nội dung | Giấy phép |
+|---|---|---|
+| Wiktionary (kaikki.org/wiktextract) | định nghĩa Anh–Anh, IPA Anh/Mỹ, ví dụ, bản dịch tiếng Việt | CC BY-SA 4.0 / GFDL |
+| Open English WordNet 2025 | đồng nghĩa, trái nghĩa | CC BY 4.0 |
+| NGSL 1.2 / NAWL 1.2 | nhãn từ thông dụng / từ học thuật | CC BY-SA 4.0 |
+| Tatoeba | câu ví dụ Anh–Việt | CC BY 2.0 FR |
+| wordfreq | xếp hạng tần suất để sắp kết quả | CC BY-SA 4.0 |
+| Hồ Ngọc Đức (FVDP) | nghĩa Anh–Việt chi tiết | GPL-2.0 (chỉ dùng cá nhân) |
+
+Trong app có hai cách cài gói:
+- **Tải về:** tải thẳng từ `DICT_PACK_URL`. Cách này chỉ chạy khi nơi chứa file là public.
+- **Chọn file đã tải:** dùng khi repo là private. Tải file `.sqlite.gz` từ trang Releases bằng trình duyệt đã đăng nhập GitHub, rồi chọn file đó trong app.
+
+App tự giải nén, kiểm tra `schema_version`, rồi thay file cũ bằng thao tác đổi tên nguyên tử (atomic rename).
+
+Test nhanh pipeline bằng dữ liệu mẫu: `python3 scripts/dictionary/test_build_dict.py`.
 
 ## Sửa nội dung
 

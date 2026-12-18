@@ -6,10 +6,14 @@ import androidx.room.Room
 import app.mamenglish.data.content.ContentRepository
 import app.mamenglish.data.db.AppDatabase
 import app.mamenglish.data.dictionary.CambridgeApiClient
+import app.mamenglish.data.dictionary.pack.DictionaryPackManager
+import app.mamenglish.data.dictionary.pack.OfflineDictionary
 import app.mamenglish.data.settings.SettingsRepository
 import app.mamenglish.data.study.StudyRepository
 import app.mamenglish.platform.Speaker
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import okhttp3.OkHttpClient
 import java.time.Clock
 import java.util.concurrent.TimeUnit
@@ -27,6 +31,9 @@ class AppContainer(context: Context) {
 
     val clock: Clock = Clock.systemDefaultZone()
 
+    /** Outlives screens: used for work like pack installs that must not die with a ViewModel. */
+    val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
     private val database: AppDatabase =
         Room.databaseBuilder(app, AppDatabase::class.java, "mam-english.db").build()
 
@@ -38,9 +45,12 @@ class AppContainer(context: Context) {
     private val http: OkHttpClient by lazy {
         OkHttpClient.Builder()
             .connectTimeout(10, TimeUnit.SECONDS)
-            .readTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(60, TimeUnit.SECONDS)
             .build()
     }
+
+    val dictionaryPack = DictionaryPackManager(app.filesDir, app.contentResolver, { http }, io, appScope)
+    val offlineDictionary = OfflineDictionary(dictionaryPack, io)
 
     val cambridgeApi: CambridgeApiClient by lazy {
         CambridgeApiClient(http, BuildConfig.CAMBRIDGE_API_KEY, BuildConfig.CAMBRIDGE_DICT_CODE, io)

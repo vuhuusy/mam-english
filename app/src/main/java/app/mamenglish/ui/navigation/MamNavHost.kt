@@ -25,6 +25,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import app.mamenglish.R
+import app.mamenglish.ui.dictionary.DictEntryScreen
 import app.mamenglish.ui.dictionary.DictionaryScreen
 import app.mamenglish.ui.ipa.IpaScreen
 import app.mamenglish.ui.ipa.MinimalPairsScreen
@@ -42,6 +43,9 @@ import kotlin.reflect.KClass
 @Serializable object SettingsRoute
 @Serializable object MinimalPairsRoute
 @Serializable data class LessonRoute(val lessonId: String)
+
+/** Offline dictionary entry, by headword id (from search) or by word (synonym / lemma links). */
+@Serializable data class DictEntryRoute(val id: Long = -1, val word: String = "")
 
 private data class TopLevel(val route: Any, val routeClass: KClass<*>, val icon: ImageVector, val label: Int)
 
@@ -96,10 +100,13 @@ fun MamNavHost() {
             }
             composable<ReviewRoute> { ReviewScreen() }
             composable<IpaRoute> { IpaScreen(onOpenMinimalPairs = { nav.navigate(MinimalPairsRoute) }) }
-            composable<DictionaryRoute> { DictionaryScreen() }
+            composable<DictionaryRoute> { DictionaryScreen(onOpenEntry = { nav.navigate(DictEntryRoute(id = it)) }) }
             composable<SettingsRoute> { SettingsScreen(onBack = nav::navigateUp) }
             composable<MinimalPairsRoute> { MinimalPairsScreen(onBack = nav::navigateUp) }
             composable<LessonRoute> { LessonScreen(onClose = nav::navigateUp) }
+            composable<DictEntryRoute> {
+                DictEntryScreen(onBack = nav::navigateUp, onOpenWord = { w -> nav.navigate(DictEntryRoute(word = w)) })
+            }
         }
     }
 }

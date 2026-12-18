@@ -1,0 +1,146 @@
+name: Dictionary pack
+
+# Builds the offline dictionary SQLite pack from open sources and publishes it as a GitHub Release
+# (tag dict-v<version>). Heavy (~3 GB Wiktionary download), so it only runs on demand.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Pack version (integer). Published as release tag dict-v<version>."
+        required: true
+        default: "1"
+
+concurrency:
+  group: dictionary-pack
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: write
+    env:
+      SRC: build/dict-src
+      OUT: build/dict-out
+      TAG: dict-v${{ inputs.version }}
+      PACK: mam-dict-v${{ inputs.version }}.sqlite
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python deps
+        run: pip install orjson wordfreq
+
+      - name: Pipeline self-test (fixtures)
+        run: python scripts/dictionary/test_build_dict.py
+
+      - name: Cache key (monthly)
+        id: month
+        run: echo "key=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore cached Wiktionary dump
+        uses: actions/cache@v4
+        with:
+          path: build/dict-src/raw-wiktextract-data.jsonl.gz
+          # One ~3 GB dump per month; kaikki refreshes the data continuously.
+          key: wiktextract-${{ steps.month.outputs.key }}
+
+      - name: Download sources
+        run: |
+          set -u
+          mkdir -p "$SRC" "$OUT"
+          cd "$SRC"
+          fetch() {  # fetch <url> <file> [required]
+            if [ -s "$2" ]; then echo "cached: $2"; return 0; fi
+            if curl -fL --retry 4 --retry-delay 10 -o "$2.part" "$1"; then
+              mv "$2.part" "$2"; ls -la "$2"
+            else
+              rm -f "$2.part"; echo "::warning::download failed: $1"
+              [ "${3:-}" = required ] && exit 1 || true
+            fi
+          }
+          fetch https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz raw-wiktextract-data.jsonl.gz required
+          fetch https://en-word.net/downloads/english-wordnet-2025.xml.gz english-wordnet-2025.xml.gz
+          fetch https://www.newgeneralservicelist.com/s/NGSL_12_stats.csv NGSL_12_stats.csv
+          fetch https://www.newgeneralservicelist.com/s/NAWL_12_stats.csv NAWL_12_stats.csv
+          fetch https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences.tsv.bz2 eng_sentences.tsv.bz2
+          fetch https://downloads.tatoeba.org/exports/per_language/vie/vie_sentences.tsv.bz2 vie_sentences.tsv.bz2
+          fetch https://downloads.tatoeba.org/exports/per_language/eng/eng-vie_links.tsv.bz2 eng-vie_links.tsv.bz2
+          if [ ! -s eng-vie_links.tsv.bz2 ]; then
+            fetch https://downloads.tatoeba.org/exports/links.tar.bz2 links.tar.bz2
+          fi
+          # Hồ Ngọc Đức Anh-Việt (GPL-2.0), pinned to a known-good commit of a public SQLite conversion.
+          fetch https://raw.githubusercontent.com/meokisama/EVDictionaryGUI/39fccbed7148e93b501eddedda944a2b23ee7914/EVDatabase.db hnd-EVDatabase.db
+          # Squarespace serves an HTML page instead of a 404 for missing files; drop those.
+          for f in NGSL_12_stats.csv NAWL_12_stats.csv; do
+            if [ -s "$f" ] && head -c 200 "$f" | grep -qi '<html'; then echo "::warning::$f is HTML, ignoring"; rm -f "$f"; fi
+          done
+          df -h .
+
+      - name: Build pack
+        run: |
+          LINKS="$SRC/eng-vie_links.tsv.bz2"; [ -s "$LINKS" ] || LINKS="$SRC/links.tar.bz2"
+          python scripts/dictionary/build_dict.py \
+            --wiktionary "$SRC/raw-wiktextract-data.jsonl.gz" \
+            --wordnet "$SRC/english-wordnet-2025.xml.gz" \
+            --ngsl "$SRC/NGSL_12_stats.csv" --nawl "$SRC/NAWL_12_stats.csv" \
+            --tatoeba-eng "$SRC/eng_sentences.tsv.bz2" --tatoeba-vie "$SRC/vie_sentences.tsv.bz2" \
+            --tatoeba-links "$LINKS" \
+            --hnd "$SRC/hnd-EVDatabase.db" \
+            --version "${{ inputs.version }}" \
+            --work build/dict-work \
+            --out "$OUT/$PACK"
+          rm -rf build/dict-work
+
+      - name: Smoke-test pack and write manifest
+        run: |
+          python - <<'EOF'
+          import hashlib, json, os, sqlite3
+          out, pack = os.environ["OUT"], os.environ["PACK"]
+          path = f"{out}/{pack}"
+          con = sqlite3.connect(path)
+          meta = dict(con.execute("SELECT key, value FROM meta"))
+          for w in ["run", "environment", "analysis", "however"]:
+              row = con.execute("SELECT word, ipa_us, level, preview_vi, preview_en FROM headword WHERE lc=?", (w,)).fetchone()
+              print(w, "->", row)
+              assert row, f"missing headword {w}"
+          print("vi search 'môi trường':", con.execute(
+              "SELECT h.word FROM vi_fts JOIN headword h ON h.id=vi_fts.docid WHERE vi_fts MATCH '\"môi trường\"' LIMIT 5").fetchall())
+          print("sentences 'environment':", con.execute(
+              "SELECT s.en, s.vi FROM sentence_fts JOIN sentence s ON s.id=sentence_fts.docid WHERE sentence_fts MATCH 'environment' LIMIT 2").fetchall())
+          con.close()
+          json.dump({"meta": meta, "sqlite_bytes": os.path.getsize(path)}, open(f"{out}/stats.json", "w"), ensure_ascii=False, indent=1)
+          print(json.dumps(meta, ensure_ascii=False, indent=1))
+          EOF
+          cd "$OUT"
+          gzip -6 -k "$PACK"
+          SHA=$(sha256sum "$PACK.gz" | cut -d' ' -f1)
+          python - <<EOF
+          import json, os
+          s = json.load(open("stats.json"))
+          m = {"version": int("${{ inputs.version }}"), "schema_version": int(s["meta"]["schema_version"]),
+               "file": "$PACK.gz", "sha256": "$SHA", "bytes": os.path.getsize("$PACK.gz"),
+               "sqlite_bytes": s["sqlite_bytes"], "built_at": s["meta"]["built_at"],
+               "counts": {k[6:]: int(v) for k, v in s["meta"].items() if k.startswith("count_")}}
+          json.dump(m, open("manifest.json", "w"), indent=1)
+          print(json.dumps(m, indent=1))
+          EOF
+          ls -la
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.TAG }}
+          target_commitish: ${{ github.sha }}
+          name: "Dictionary pack v${{ inputs.version }}"
+          body: |
+            Offline dictionary pack for Mầm English (schema v1). In the app: Từ điển → Chọn file đã tải, then pick the .sqlite.gz.
+            Sources: Wiktionary/kaikki (CC BY-SA 4.0), Open English WordNet (CC BY 4.0), NGSL/NAWL (CC BY-SA 4.0),
+            Tatoeba (CC BY 2.0 FR), wordfreq (CC BY-SA 4.0), Hồ Ngọc Đức FVDP (GPL-2.0, personal use).
+          files: |
+            build/dict-out/${{ env.PACK }}.gz
+            build/dict-out/manifest.json
