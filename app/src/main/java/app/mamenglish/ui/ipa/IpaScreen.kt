@@ -84,6 +84,7 @@ fun IpaScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableIntStateOf(0) }
     val speak = rememberSpeakUs()
+    val ukAccent = LocalSettings.current.accent == Accent.UK
 
     Scaffold(
         topBar = {
@@ -139,7 +140,7 @@ fun IpaScreen(
                         }
                     }
                 }
-                if (LocalSettings.current.accent == Accent.UK) {
+                if (ukAccent) {
                     item(span = { GridItemSpan(maxLineSpan) }, key = "accent") {
                         Text(
                             stringResource(R.string.ipa_accent_note),
