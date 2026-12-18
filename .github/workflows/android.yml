@@ -23,9 +23,9 @@ jobs:
       # Secrets can't be referenced in `if:` directly, so expose this one via job env.
       MAM_KEYSTORE_BASE64: ${{ secrets.MAM_KEYSTORE_BASE64 }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
