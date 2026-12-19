@@ -1,0 +1,39 @@
+{
+ "schema": 1,
+ "version": 1,
+ "voice": "af_heart",
+ "accent": "us",
+ "codec": "opus/webm",
+ "count": 400,
+ "audio_seconds": 693,
+ "built_at": 1797695340,
+ "bytes": 2473984,
+ "audio_bytes": 2107982,
+ "sha256": "8b31a7f3b76c99f255a03e71cd39d752042179229d531cfdae91844598b24342",
+ "texts": 400,
+ "retried": 10,
+ "dropped": [],
+ "weak": [
+  [
+   "A lurid tale",
+   0.7
+  ],
+  [
+   "A lean year",
+   0.76
+  ],
+  [
+   "A sombre sky",
+   0.78
+  ],
+  [
+   "A fox fur",
+   0.82
+  ],
+  [
+   "A tin of sardine",
+   0.84
+  ]
+ ],
+ "synth_seconds": 550
+}

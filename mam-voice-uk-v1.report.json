@@ -1,0 +1,37 @@
+{
+ "schema": 1,
+ "version": 1,
+ "voice": "bf_emma",
+ "accent": "uk",
+ "codec": "opus/webm",
+ "count": 399,
+ "audio_seconds": 741,
+ "built_at": 1797695340,
+ "bytes": 2592768,
+ "audio_bytes": 2249641,
+ "sha256": "a0297ef87403abd363b013a77af7f2054f501997afda4575d52c9b05494e6212",
+ "texts": 400,
+ "retried": 9,
+ "dropped": [
+  "Although"
+ ],
+ "weak": [
+  [
+   "A meager meal",
+   0.5
+  ],
+  [
+   "A lean year",
+   0.6
+  ],
+  [
+   "A lurid tale",
+   0.69
+  ],
+  [
+   "A humble attiude",
+   0.71
+  ]
+ ],
+ "synth_seconds": 605
+}
