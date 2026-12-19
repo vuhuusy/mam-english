@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -83,9 +84,9 @@ import kotlin.reflect.KClass
 /** Offline dictionary entry, by headword id (from search) or by word (synonym / lemma links). */
 @Serializable data class DictEntryRoute(val id: Long = -1, val word: String = "")
 
-private data class TopLevel(val route: Any, val routeClass: KClass<*>, val icon: ImageVector, val label: Int)
+internal data class TopLevel(val route: Any, val routeClass: KClass<*>, val icon: ImageVector, val label: Int)
 
-private val topLevels = listOf(
+internal val topLevels = listOf(
     TopLevel(PathRoute, PathRoute::class, Icons.Rounded.Route, R.string.tab_learn),
     TopLevel(VocabRoute, VocabRoute::class, Icons.Rounded.Translate, R.string.tab_vocab),
     TopLevel(ReviewRoute, ReviewRoute::class, Icons.Rounded.Style, R.string.tab_review),
@@ -123,23 +124,16 @@ fun MamNavHost(deepLink: Pair<String, String?>? = null, onDeepLinkHandled: () ->
     Scaffold(
         bottomBar = {
             if (showBottomBar) {
-                NavigationBar {
-                    topLevels.forEach { t ->
-                        val selected = destination?.hierarchy?.any { it.hasRoute(t.routeClass) } == true
-                        NavigationBarItem(
-                            selected = selected,
-                            onClick = {
-                                nav.navigate(t.route) {
-                                    popUpTo(nav.graph.findStartDestination().id) { saveState = true }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
-                            icon = { Icon(t.icon, contentDescription = null) },
-                            label = { Text(stringResource(t.label)) },
-                        )
-                    }
-                }
+                MamBottomBar(
+                    isSelected = { t -> destination?.hierarchy?.any { it.hasRoute(t.routeClass) } == true },
+                    onSelect = { t ->
+                        nav.navigate(t.route) {
+                            popUpTo(nav.graph.findStartDestination().id) { saveState = true }
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                )
             }
         },
     ) { padding ->
@@ -246,6 +240,22 @@ fun MamNavHost(deepLink: Pair<String, String?>? = null, onDeepLinkHandled: () ->
             composable<DictEntryRoute> {
                 DictEntryScreen(onBack = nav::navigateUp, onOpenWord = { w -> nav.navigate(DictEntryRoute(word = w)) })
             }
+        }
+    }
+}
+
+/** The five top-level tabs. Stateless so it can be screenshot-tested at large font sizes. */
+@Composable
+internal fun MamBottomBar(isSelected: (TopLevel) -> Boolean, onSelect: (TopLevel) -> Unit) {
+    NavigationBar {
+        topLevels.forEach { t ->
+            NavigationBarItem(
+                selected = isSelected(t),
+                onClick = { onSelect(t) },
+                icon = { Icon(t.icon, contentDescription = null) },
+                // Five tabs share ~78dp each: one line only, so large font sizes never break a word.
+                label = { Text(stringResource(t.label), maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis) },
+            )
         }
     }
 }

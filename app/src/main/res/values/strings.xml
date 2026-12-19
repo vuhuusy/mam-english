@@ -5,7 +5,7 @@
     <string name="tab_learn">Learn</string>
     <string name="tab_review">Review</string>
     <string name="tab_ipa">Sounds</string>
-    <string name="tab_dictionary">Dictionary</string>
+    <string name="tab_dictionary">Lookup</string>
     <string name="action_again">Try again</string>
     <string name="action_back">Back</string>
     <string name="action_check">Check</string>
@@ -144,7 +144,7 @@
     <string name="settings_dictionary_missing">Not installed. Open the Dictionary tab to download or import the pack.</string>
     <string name="settings_dictionary_delete">Delete dictionary pack</string>
     <string name="settings_dictionary_delete_body">Frees storage. You can reinstall it any time.</string>
-    <string name="tab_vocab">Vocabulary</string>
+    <string name="tab_vocab">Words</string>
     <string name="vocab_title">Vocabulary by level</string>
     <string name="vocab_by_topic">Topics</string>
     <string name="vocab_by_domain">Fields</string>
