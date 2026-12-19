@@ -17,6 +17,10 @@ import app.mamenglish.ui.onboarding.OnboardingState
 import app.mamenglish.ui.onboarding.OnboardingStep
 import app.mamenglish.ui.theme.MamTheme
 import com.android.resources.NightMode
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.unit.dp
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -47,6 +51,20 @@ class AccountScreenshotTest(private val case: Case) {
 
         private fun onb(state: OnboardingState) = @Composable { OnboardingContent(state, OnboardingActions()) }
 
+        /** The assessment scrolled to [scrollPx] (clamped to the end), to see the parts below the fold. */
+        @Composable
+        private fun report(scrollPx: Int) {
+            val a = app.mamenglish.domain.placement.Assessor.assess(result.level, result.skillLevels, result.vocabSize, result.grammarGaps, 10, 8)
+            androidx.compose.material3.Surface(androidx.compose.ui.Modifier.fillMaxSize()) {
+                app.mamenglish.ui.onboarding.AssessmentReport(
+                    a, LearningGoal.WORK, 10, 8, app.mamenglish.ui.onboarding.TestScore(21, 32),
+                    androidx.compose.ui.Modifier
+                        .verticalScroll(androidx.compose.foundation.rememberScrollState(scrollPx))
+                        .padding(20.dp),
+                )
+            }
+        }
+
         @JvmStatic
         @Parameterized.Parameters(name = "{0}")
         fun cases() = listOf(
@@ -62,8 +80,10 @@ class AccountScreenshotTest(private val case: Case) {
             Case("onb_q_listening_en", DeviceConfig.PIXEL_5, content = onb(OnboardingState(step = OnboardingStep.Test, item = listening, answered = 2))),
             Case("onb_q_reading_vi", vi, content = onb(OnboardingState(step = OnboardingStep.Test, item = reading, answered = 11))),
             Case("onb_q_sentence_vi", vi, content = onb(OnboardingState(step = OnboardingStep.Test, item = sentence, answered = 14))),
-            Case("onb_result_vi", vi.copy(screenHeight = 5200), content = onb(OnboardingState(step = OnboardingStep.Result, result = result, goal = LearningGoal.WORK, minutes = 10))),
-            Case("onb_result_beginner_vi", vi.copy(screenHeight = 3400), content = onb(OnboardingState(step = OnboardingStep.Result, beginner = true, minutes = 5,
+            Case("onb_result_vi", vi, content = onb(OnboardingState(step = OnboardingStep.Result, result = result, goal = LearningGoal.WORK, minutes = 10))),
+            Case("report_vi_part2", vi) { report(1500) },
+            Case("report_vi_part3", vi) { report(100_000) },
+            Case("onb_result_beginner_vi", vi, content = onb(OnboardingState(step = OnboardingStep.Result, beginner = true, minutes = 5,
                 result = PlacementResult(Level.A0, emptyMap(), emptyMap(), 0)))),
             Case("onb_result_vi_dark", vi.copy(nightMode = NightMode.NIGHT), dark = true, content = onb(OnboardingState(step = OnboardingStep.Result, result = result, goal = LearningGoal.WORK))),
             Case("onb_goal_font_150", vi.copy(fontScale = 1.5f), content = onb(OnboardingState(step = OnboardingStep.Goal))),
