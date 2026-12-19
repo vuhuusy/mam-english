@@ -265,7 +265,8 @@ internal fun MamBottomBar(isSelected: (TopLevel) -> Boolean, onSelect: (TopLevel
     val measurer = rememberTextMeasurer()
     val widest = remember(labels, style, density) { labels.maxOf { measurer.measure(it, style, maxLines = 1).size.width } }
     BoxWithConstraints {
-        val perTab = with(density) { (maxWidth / topLevels.size).toPx() - 8.dp.toPx() }
+        // M3 puts 8dp between items; keep a little slack so a label never touches the next one.
+        val perTab = with(density) { ((maxWidth - 8.dp * (topLevels.size - 1)) / topLevels.size).toPx() - 4.dp.toPx() }
         val showAll = widest <= perTab
         NavigationBar {
             topLevels.forEachIndexed { i, t ->
