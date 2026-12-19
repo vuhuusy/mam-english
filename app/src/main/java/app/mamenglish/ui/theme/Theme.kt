@@ -109,7 +109,7 @@ private fun growthColors(scheme: androidx.compose.material3.ColorScheme, dark: B
     budContainer = scheme.secondaryContainer,
     onBudContainer = scheme.onSecondaryContainer,
     stem = if (dynamic) scheme.outlineVariant else if (dark) StemDark else StemLight,
-    dormant = scheme.onSurfaceVariant.copy(alpha = 0.72f),
+    dormant = scheme.onSurfaceVariant.copy(alpha = 0.8f), // ≥4.5:1 on background in both themes
 )
 
 private val LocalGrowthColors = staticCompositionLocalOf { growthColors(LightColors, dark = false, dynamic = false) }

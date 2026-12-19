@@ -513,7 +513,7 @@ fun LessonNode(index: Int, status: LessonStatus, modifier: Modifier = Modifier) 
             modifier
                 .size(18.dp)
                 .background(MaterialTheme.colorScheme.background, CircleShape)
-                .border(2.dp, growth.stem, CircleShape),
+                .border(2.dp, growth.dormant, CircleShape), // ≥3:1 so "not yet open" reads without colour vision
         )
     }
 }
