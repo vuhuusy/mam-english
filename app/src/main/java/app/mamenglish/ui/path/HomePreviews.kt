@@ -16,7 +16,7 @@ import java.time.ZoneOffset
 
 /** Fixed sample data for previews and screenshot tests (ASCII only: UI text comes from resources). */
 internal object HomeSamples {
-    private fun t(en: String) = Bilingual(vi = en, en = en)
+    fun t(en: String) = Bilingual(vi = en, en = en)
 
     private fun unit(id: String, emoji: String, title: String, desc: String, lessons: List<String>) = CourseUnit(
         id = id,
@@ -70,6 +70,30 @@ internal object HomeSamples {
     )
 
     val allDone = reviewDay.copy(dueCount = 0, units = HomeModel.buildPath(course, progress(99)), soundsToPractise = emptyList())
+
+    /** B1 learner with a work goal: course tested out, B1 vocabulary blocks, a level-up banner. */
+    val personalised: PathUiState = run {
+        val index = listOf("B1", "B2", "C1").flatMap { lv ->
+            listOf("work", "communication", "thinking", "time", "society", "people").flatMap { topic ->
+                List(24) { i -> app.mamenglish.data.vocab.VocabIndexRow("v:$lv-$topic-$i", "word", lv, topic, if (topic == "work") "business" else "everyday", i) }
+            }
+        }
+        val names = listOf("work" to "Work & jobs", "communication" to "Communication", "thinking" to "Thinking & ideas",
+            "time" to "Time & events", "society" to "Society", "people" to "People & yourself")
+            .map { (id, n) -> app.mamenglish.data.vocab.VocabCategory(app.mamenglish.data.vocab.VocabGroup.TOPIC, id, t(n), "*", 0) } +
+            app.mamenglish.data.vocab.VocabCategory(app.mamenglish.data.vocab.VocabGroup.DOMAIN, "business", t("Business & economics"), "*", 0)
+        val known = index.filter { it.level == "B1" && it.domain == "business" }.map { it.id }.toSet() +
+            index.filter { it.level == "B1" && it.topic == "communication" }.take(9).map { it.id }
+        val plan = app.mamenglish.domain.path.PathPlanner.plan(course, app.mamenglish.data.account.Level.B1,
+            app.mamenglish.data.account.LearningGoal.WORK, index, names, known)
+        reviewDay.copy(
+            units = HomeModel.buildPath(plan, emptyMap()),
+            dueCount = 0,
+            todayCount = 14,
+            dailyTarget = 40,
+            levelChange = app.mamenglish.data.account.LevelChange(app.mamenglish.data.account.Level.A2, app.mamenglish.data.account.Level.B1, 0),
+        )
+    }
 
     val loading = PathUiState(loading = true, greeting = Greeting.Morning)
     val error = PathUiState(loading = false, error = true, greeting = Greeting.Morning, week = week(setOf(1)))

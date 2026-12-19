@@ -42,6 +42,8 @@ class HomeScreenshotTest(private val case: Case) {
             Case("review_vi_light", HomeSamples.reviewDay, viPhone),
             Case("review_vi_dark", HomeSamples.reviewDay, viPhone.copy(nightMode = NightMode.NIGHT), dark = true),
             Case("review_en_light", HomeSamples.reviewDay),
+            Case("personalised_vi", HomeSamples.personalised, viPhone),
+            Case("personalised_en_dark", HomeSamples.personalised, DeviceConfig.PIXEL_5.copy(nightMode = NightMode.NIGHT), dark = true),
             Case("lesson_vi", HomeSamples.lessonDay, viPhone),
             Case("first_run_vi", HomeSamples.firstRun, viPhone),
             Case("all_done_vi", HomeSamples.allDone, viPhone),
