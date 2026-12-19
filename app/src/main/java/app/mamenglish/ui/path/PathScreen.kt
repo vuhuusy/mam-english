@@ -41,6 +41,8 @@ data class HomeActions(
     val onOpenSettings: () -> Unit = {},
     val onRetry: () -> Unit = {},
     val onDismissLevelChange: () -> Unit = {},
+    val onDownloadVoice: () -> Unit = {},
+    val onDismissVoice: () -> Unit = {},
 )
 
 @Composable
@@ -57,9 +59,16 @@ fun PathScreen(
     val scope = rememberCoroutineScope()
     val lockedMsg = stringResource(R.string.path_locked_message)
 
+    val settings = app.mamenglish.ui.components.LocalSettings.current
+    val container = (androidx.compose.ui.platform.LocalContext.current.applicationContext as app.mamenglish.MamApp).container
+    val voiceState by container.voicePacks.state(settings.accent).collectAsStateWithLifecycle()
+    val voicePrompt = !settings.voicePromptDismissed &&
+        (voiceState is app.mamenglish.data.voice.VoicePacks.State.NotInstalled || voiceState is app.mamenglish.data.voice.VoicePacks.State.Failed)
+
     Scaffold(snackbarHost = { SnackbarHost(snackbar) }) { padding ->
         HomeContent(
             state = state,
+            voicePrompt = voicePrompt,
             actions = HomeActions(
                 onOpenLesson = onOpenLesson,
                 onLockedLesson = { scope.launch { snackbar.showSnackbar(lockedMsg) } },
@@ -69,6 +78,8 @@ fun PathScreen(
                 onOpenSettings = onOpenSettings,
                 onRetry = vm::retry,
                 onDismissLevelChange = vm::dismissLevelChange,
+                onDownloadVoice = { container.voicePacks.download(settings.accent) },
+                onDismissVoice = { scope.launch { container.settings.dismissVoicePrompt() } },
             ),
             modifier = Modifier.padding(padding),
         )
@@ -82,7 +93,7 @@ fun PathScreen(
 private const val BASICS = "__basics"
 
 @Composable
-fun HomeContent(state: PathUiState, actions: HomeActions, modifier: Modifier = Modifier) {
+fun HomeContent(state: PathUiState, actions: HomeActions, modifier: Modifier = Modifier, voicePrompt: Boolean = false) {
     // Which units are open. Null until the user touches one, so the default follows progress.
     var expandedSaved by rememberSaveable { mutableStateOf<ArrayList<String>?>(null) }
     var seenActive by rememberSaveable { mutableStateOf<String?>(null) }
@@ -138,6 +149,11 @@ fun HomeContent(state: PathUiState, actions: HomeActions, modifier: Modifier = M
                                 modifier = Modifier.padding(top = Space.md),
                                 listeningFocus = state.listeningFocus,
                             )
+                        }
+                    }
+                    if (voicePrompt) {
+                        item(key = "voice") {
+                            VoicePromptCard(actions.onDownloadVoice, actions.onDismissVoice, Modifier.padding(top = Space.md))
                         }
                     }
                     item(key = "path-title") {

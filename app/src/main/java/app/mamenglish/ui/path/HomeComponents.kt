@@ -25,6 +25,7 @@ import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.LocalFireDepartment
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Psychology
+import androidx.compose.material.icons.rounded.RecordVoiceOver
 import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Button
@@ -144,6 +145,32 @@ private fun DailyGoal(done: Int, target: Int) {
         )
         Spacer(Modifier.width(Space.xs))
         Text(label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** Offers the natural voice pack once; downloading starts in the background (progress in Settings). */
+@Composable
+fun VoicePromptCard(onDownload: () -> Unit, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
+    Surface(modifier = modifier.fillMaxWidth(), shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainer) {
+        Column(Modifier.padding(Space.lg)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(40.dp).clip(CircleShape).background(MamTheme.growth.budContainer), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Rounded.RecordVoiceOver, contentDescription = null, tint = MamTheme.growth.onBudContainer)
+                }
+                Spacer(Modifier.width(Space.md))
+                Text(stringResource(R.string.home_voice_title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+            }
+            Spacer(Modifier.height(Space.sm))
+            Text(
+                stringResource(R.string.home_voice_body, app.mamenglish.data.voice.VoicePacks.APPROX_MB),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_later)) }
+                TextButton(onClick = onDownload) { Text(stringResource(R.string.voice_pack_download)) }
+            }
+        }
     }
 }
 

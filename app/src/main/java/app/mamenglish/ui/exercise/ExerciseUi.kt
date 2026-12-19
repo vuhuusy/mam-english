@@ -109,7 +109,7 @@ fun ExerciseView(
         val answer = state.answer ?: return@LaunchedEffect
         sound?.play(if (answer.correct) SoundManager.Effect.Correct else SoundManager.Effect.Wrong)
         if (type != ExerciseType.MeaningChoice) {
-            if (effects) delay(450) // let the chime finish before the word is spoken
+            if (effects) delay(CHIME_MS) // let the chime finish: overlapping it with the word sounds like noise
             speak(state.target.text, false)
         }
     }
@@ -208,6 +208,9 @@ private fun ReplayButton(slow: Boolean = false, onClick: () -> Unit) {
         Text(stringResource(if (slow) R.string.ex_listen_slow else R.string.ex_listen_again))
     }
 }
+
+/** Length of the answer chimes (correct ~0.45 s plus tail, wrong ~0.55 s). */
+private const val CHIME_MS = 700L
 
 @Composable
 private fun TypingInput(state: ExerciseState, onType: (String) -> Unit) {

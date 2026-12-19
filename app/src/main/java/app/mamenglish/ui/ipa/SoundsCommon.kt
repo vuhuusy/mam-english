@@ -1,5 +1,6 @@
 package app.mamenglish.ui.ipa
 
+import app.mamenglish.platform.SLOW_FACTOR
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -38,7 +39,7 @@ import kotlinx.coroutines.launch
 fun rememberSpeakUs(): (text: String, slow: Boolean) -> Unit {
     val speaker = LocalSpeaker.current
     val s = LocalSettings.current
-    return { text, slow -> speaker?.speak(text, Accent.US, if (slow) s.speechRate * 0.6f else s.speechRate) }
+    return { text, slow -> speaker?.speak(text, Accent.US, if (slow) s.speechRate * SLOW_FACTOR else s.speechRate) }
 }
 
 /** Plays [text] [times] times with a pause, for listen-and-repeat. */

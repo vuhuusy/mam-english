@@ -1,5 +1,6 @@
 package app.mamenglish.ui.components
 
+import app.mamenglish.platform.SLOW_FACTOR
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -55,7 +56,7 @@ fun uiLang(): ExplainLang =
 fun rememberSpeak(): (text: String, slow: Boolean) -> Unit {
     val speaker = LocalSpeaker.current
     val s = LocalSettings.current
-    return { text, slow -> speaker?.speak(text, s.accent, if (slow) s.speechRate * 0.6f else s.speechRate) }
+    return { text, slow -> speaker?.speak(text, s.accent, if (slow) s.speechRate * SLOW_FACTOR else s.speechRate) }
 }
 
 @Composable

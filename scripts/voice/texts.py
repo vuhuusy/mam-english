@@ -35,8 +35,12 @@ def _walk(o, out: set):
                 _walk(v, out)
 
 
+# Spoken by the app but not part of any content file (e.g. the voice preview in Settings).
+EXTRA = ["Hello! It's a beautiful day to learn something new."]
+
+
 def collect() -> list[str]:
-    out: set[str] = set()
+    out: set[str] = {key(t) for t in EXTRA}
     for f in ["content/curriculum.json", "content/ipa.json", "placement/bank.json", "vocab/extras.json"]:
         _walk(json.loads((ASSETS / f).read_text()), out)
     db = sqlite3.connect(ASSETS / "vocab/vocab.db")

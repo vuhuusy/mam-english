@@ -19,7 +19,7 @@ enum class ThemeMode { SYSTEM, LIGHT, DARK }
 data class UserSettings(
     val explainLang: ExplainLang = ExplainLang.VI,
     val accent: Accent = Accent.US,
-    val speechRate: Float = 0.9f,
+    val speechRate: Float = 1.0f,
     /** Cards per review session (0 = all due cards). */
     val reviewSessionSize: Int = 20,
     /** New vocabulary items introduced per study session. */
@@ -28,6 +28,8 @@ data class UserSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val dynamicColor: Boolean = false,
     val soundEffects: Boolean = true,
+    /** The Home card offering the natural voice pack was dismissed. */
+    val voicePromptDismissed: Boolean = false,
 )
 
 class SettingsRepository(private val store: DataStore<Preferences>) {
@@ -44,6 +46,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
             themeMode = p[THEME]?.let { runCatching { ThemeMode.valueOf(it) }.getOrNull() } ?: d.themeMode,
             dynamicColor = p[DYNAMIC] ?: d.dynamicColor,
             soundEffects = p[SFX] ?: d.soundEffects,
+            voicePromptDismissed = p[VOICE_PROMPT] ?: false,
         )
     }.distinctUntilChanged()
 
@@ -56,6 +59,7 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
     suspend fun setThemeMode(v: ThemeMode) = store.edit { it[THEME] = v.name }
     suspend fun setDynamicColor(v: Boolean) = store.edit { it[DYNAMIC] = v }
     suspend fun setSoundEffects(v: Boolean) = store.edit { it[SFX] = v }
+    suspend fun dismissVoicePrompt() = store.edit { it[VOICE_PROMPT] = true }
 
     private companion object {
         val LANG = stringPreferencesKey("explain_lang")
@@ -67,5 +71,6 @@ class SettingsRepository(private val store: DataStore<Preferences>) {
         val THEME = stringPreferencesKey("theme_mode")
         val DYNAMIC = booleanPreferencesKey("dynamic_color")
         val SFX = booleanPreferencesKey("sound_effects")
+        val VOICE_PROMPT = booleanPreferencesKey("voice_prompt_dismissed")
     }
 }

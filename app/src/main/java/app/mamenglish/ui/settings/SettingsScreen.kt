@@ -112,6 +112,7 @@ private tailrec fun Context.findActivity(): Activity? = when (this) {
 @Composable
 fun SettingsScreen(onBack: () -> Unit, onOpenAssessment: () -> Unit = {}, vm: SettingsViewModel = viewModel(factory = SettingsViewModel.Factory)) {
     val s = LocalSettings.current
+    val speaker = app.mamenglish.ui.components.LocalSpeaker.current
     Scaffold(
         topBar = {
             TopAppBar(
@@ -159,6 +160,10 @@ fun SettingsScreen(onBack: () -> Unit, onOpenAssessment: () -> Unit = {}, vm: Se
                     selected = s.accent,
                     onSelect = vm::setAccent,
                 )
+            }
+            Section(stringResource(R.string.voice_pack_title), null) {
+                val preview = stringResource(R.string.voice_preview_text)
+                VoiceSettings(selected = s.accent, onPreview = { accent -> speaker?.speak(preview, accent, s.speechRate) })
             }
             Section(stringResource(R.string.settings_speech_rate, s.speechRate), null) {
                 SettingSlider(s.speechRate, 0.5f..1.2f, steps = 6, onCommit = vm::setRate)

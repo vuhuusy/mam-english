@@ -7,6 +7,7 @@ import app.mamenglish.data.account.AuthRepository
 import app.mamenglish.data.account.ProfileRepository
 import app.mamenglish.data.account.SessionManager
 import app.mamenglish.data.sync.CloudSync
+import app.mamenglish.data.voice.VoicePacks
 import app.mamenglish.data.placement.PlacementBank
 import app.mamenglish.data.sync.NoSync
 import app.mamenglish.data.sync.SyncSink
@@ -73,7 +74,8 @@ class AppContainer(context: Context) {
     /** Optional LLM features; none configured yet (see AiAssistant). */
     val ai: AiAssistant = NoAiAssistant
     val lexicon = LexiconRepository(content, vocab)
-    val speaker = Speaker(app)
+    val voicePacks = VoicePacks(app.filesDir, { http }, io, appScope)
+    val speaker = Speaker(app, voicePacks, appScope)
     val sound = SoundManager(app, settings, appScope)
 
     private val http: OkHttpClient by lazy {

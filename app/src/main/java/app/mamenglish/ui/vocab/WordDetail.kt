@@ -1,5 +1,6 @@
 package app.mamenglish.ui.vocab
 
+import app.mamenglish.platform.SLOW_FACTOR
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -392,8 +393,8 @@ private fun Header(d: WordDetail, state: WordDetailState, onOpenDictionary: (Str
             Pill(item.level)
             frequencyLabel(item, d)?.let { Pill(stringResource(it)) }
         }
-        PronunciationRow("US", us) { slow -> speaker?.speak(item.text, Accent.US, if (slow) rate * 0.6f else rate) }
-        if (uk != null && uk != us) PronunciationRow("UK", uk) { slow -> speaker?.speak(item.text, Accent.UK, if (slow) rate * 0.6f else rate) }
+        PronunciationRow("US", us) { slow -> speaker?.speak(item.text, Accent.US, if (slow) rate * SLOW_FACTOR else rate) }
+        if (uk != null && uk != us) PronunciationRow("UK", uk) { slow -> speaker?.speak(item.text, Accent.UK, if (slow) rate * SLOW_FACTOR else rate) }
         // Learning status comes from FSRS reviews only.
         val card = state.card
         val status = when {
