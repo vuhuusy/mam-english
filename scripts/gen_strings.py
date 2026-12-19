@@ -104,7 +104,7 @@ S = {
  "plevel_a0_body": ("Lộ trình bắt đầu từ chào hỏi và những từ đầu tiên, rồi mở rộng dần.", "Your path starts with greetings and first words, then grows from there."),
  "plevel_a1_body": ("Bạn đã biết những điều cơ bản. Lộ trình bỏ qua phần chào hỏi và tập trung vào chủ đề hằng ngày.", "You know the basics. Your path skips greetings and focuses on everyday topics."),
  "plevel_a2_body": ("Khoá cơ bản được đánh dấu là đã biết. Lộ trình bắt đầu với từ vựng A2 theo mục tiêu của bạn.", "The beginner course is marked as known. Your path starts with A2 vocabulary for your goal."),
- "level_b1plus_body": ("Khoá cơ bản được đánh dấu là đã biết. Lộ trình bắt đầu ở trình độ của bạn, với chủ đề theo mục tiêu.", "The beginner course is marked as known. Your path starts at your level, with topics for your goal."),
+ "plevel_b1plus_body": ("Khoá cơ bản được đánh dấu là đã biết. Lộ trình bắt đầu ở trình độ của bạn, với chủ đề theo mục tiêu.", "The beginner course is marked as known. Your path starts at your level, with topics for your goal."),
  "account_title": ("Tài khoản", "Account"),
  "account_synced": ("Tiến độ được đồng bộ với tài khoản này", "Progress syncs with this account"),
  "account_sign_out": ("Đăng xuất", "Sign out"),

@@ -86,7 +86,7 @@
     <string name="plevel_a0_body">Lộ trình bắt đầu từ chào hỏi và những từ đầu tiên, rồi mở rộng dần.</string>
     <string name="plevel_a1_body">Bạn đã biết những điều cơ bản. Lộ trình bỏ qua phần chào hỏi và tập trung vào chủ đề hằng ngày.</string>
     <string name="plevel_a2_body">Khoá cơ bản được đánh dấu là đã biết. Lộ trình bắt đầu với từ vựng A2 theo mục tiêu của bạn.</string>
-    <string name="level_b1plus_body">Khoá cơ bản được đánh dấu là đã biết. Lộ trình bắt đầu ở trình độ của bạn, với chủ đề theo mục tiêu.</string>
+    <string name="plevel_b1plus_body">Khoá cơ bản được đánh dấu là đã biết. Lộ trình bắt đầu ở trình độ của bạn, với chủ đề theo mục tiêu.</string>
     <string name="account_title">Tài khoản</string>
     <string name="account_synced">Tiến độ được đồng bộ với tài khoản này</string>
     <string name="account_sign_out">Đăng xuất</string>

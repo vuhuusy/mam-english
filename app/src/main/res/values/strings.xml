@@ -86,7 +86,7 @@
     <string name="plevel_a0_body">Your path starts with greetings and first words, then grows from there.</string>
     <string name="plevel_a1_body">You know the basics. Your path skips greetings and focuses on everyday topics.</string>
     <string name="plevel_a2_body">The beginner course is marked as known. Your path starts with A2 vocabulary for your goal.</string>
-    <string name="level_b1plus_body">The beginner course is marked as known. Your path starts at your level, with topics for your goal.</string>
+    <string name="plevel_b1plus_body">The beginner course is marked as known. Your path starts at your level, with topics for your goal.</string>
     <string name="account_title">Account</string>
     <string name="account_synced">Progress syncs with this account</string>
     <string name="account_sign_out">Sign out</string>
