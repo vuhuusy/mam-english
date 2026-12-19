@@ -1,0 +1,89 @@
+name: Voice pack
+
+# Builds the natural-voice audio packs (Kokoro, Apache-2.0) for everything the app speaks, checks
+# each clip with Whisper, and publishes one SQLite pack per accent as release voice-v<version>.
+# A test run (limit > 0) renders only a few clips per shard and pushes them to the
+# `voice-pack-test` branch instead of releasing.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Pack version (integer). Published as release tag voice-v<version>."
+        required: true
+        default: "1"
+      limit:
+        description: "Clips per shard for a test run (0 = full build and release)."
+        required: true
+        default: "0"
+
+concurrency:
+  group: voice-pack
+  cancel-in-progress: false
+
+jobs:
+  synth:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        voice: [af_heart, bf_emma]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q espeak-ng ffmpeg
+          pip install -q "kokoro>=0.9.4" soundfile faster-whisper
+          # Pulled in transitively, unused by Kokoro, and breaks with current torch at import time.
+          pip uninstall -y -q spacy-curated-transformers curated-transformers || true
+          python -m spacy download en_core_web_sm -q || true
+      - name: Synthesise shard
+        run: |
+          lang=$([ "${{ matrix.voice }}" = "bf_emma" ] && echo b || echo a)
+          python3 scripts/voice/synth_shard.py --voice ${{ matrix.voice }} --lang $lang \
+            --shard ${{ matrix.shard }} --shards 10 --limit ${{ inputs.limit }} --out build/voice
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.voice }}-${{ matrix.shard }}
+          path: build/voice/
+          retention-days: 3
+
+  pack:
+    needs: synth
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      TAG: voice-v${{ inputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          path: build/shards
+      - name: Merge packs
+        run: |
+          python3 scripts/voice/merge_pack.py --voice af_heart --accent us --version ${{ inputs.version }} --in build/shards --out build/pack
+          python3 scripts/voice/merge_pack.py --voice bf_emma --accent uk --version ${{ inputs.version }} --in build/shards --out build/pack
+          ls -la build/pack
+      - name: Publish release
+        if: inputs.limit == '0'
+        run: |
+          notes="Natural-voice audio packs for Mầm English (Kokoro-82M, Apache-2.0; voices af_heart and bf_emma). Opus in WebM inside SQLite; see the .report.json files for Whisper QA."
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Voice pack v${{ inputs.version }}" --notes "$notes"
+          gh release upload "$TAG" build/pack/* --clobber
+      - name: Push test pack to a branch
+        if: inputs.limit != '0'
+        run: |
+          set -euo pipefail
+          cd build/pack
+          git init -q -b voice-pack-test
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Voice pack test"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" voice-pack-test
