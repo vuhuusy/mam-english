@@ -50,7 +50,9 @@ class PathPlannerTest {
         val ui = HomeModel.buildPath(plan, emptyMap())
         val block = ui.flatMap { it.lessons }.first { it.lesson.id == "vocab:A2:domain:business" }
         assertEquals(LessonStatus.Done, block.status)
-        assertEquals("vocab:A2:topic:work", HomeModel.currentLesson(ui)?.lesson?.id)
+        // In this fixture the work topic holds the same words as the business domain, so it is done too;
+        // next in the work goal's order with enough words is "thinking".
+        assertEquals("vocab:A2:topic:thinking", HomeModel.currentLesson(ui)?.lesson?.id)
     }
 
     @Test
