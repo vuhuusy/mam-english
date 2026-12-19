@@ -185,6 +185,8 @@
     <string name="home_tile_sounds_title">Luyện âm</string>
     <string name="home_tile_sounds_body">%1$s cần ôn</string>
     <string name="home_tile_weak_title">Từ hay quên</string>
+    <string name="home_tile_listening_title">Luyện nghe</string>
+    <string name="home_tile_listening_body">Một lượt mỗi ngày</string>
     <string name="home_path_title">Lộ trình</string>
     <string name="home_status_done">Đã xong</string>
     <string name="home_status_current">Bài hiện tại</string>

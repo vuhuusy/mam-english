@@ -203,6 +203,8 @@ S = {
  "home_tile_sounds_title": ("Luyện âm", "Sounds"),
  "home_tile_sounds_body": ("%1$s cần ôn", "%1$s to practise"),
  "home_tile_weak_title": ("Từ hay quên", "Tricky words"),
+ "home_tile_listening_title": ("Luyện nghe", "Listening"),
+ "home_tile_listening_body": ("Một lượt mỗi ngày", "One drill a day"),
  "home_path_title": ("Lộ trình", "Your path"),
  "home_status_done": ("Đã xong", "Done"),
  "home_status_current": ("Bài hiện tại", "Current lesson"),

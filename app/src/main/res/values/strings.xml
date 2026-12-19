@@ -185,6 +185,8 @@
     <string name="home_tile_sounds_title">Sounds</string>
     <string name="home_tile_sounds_body">%1$s to practise</string>
     <string name="home_tile_weak_title">Tricky words</string>
+    <string name="home_tile_listening_title">Listening</string>
+    <string name="home_tile_listening_body">One drill a day</string>
     <string name="home_path_title">Your path</string>
     <string name="home_status_done">Done</string>
     <string name="home_status_current">Current lesson</string>
