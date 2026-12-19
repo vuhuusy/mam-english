@@ -295,7 +295,7 @@ S = {
  "voice_system_missing": ("Máy chưa có giọng tiếng Anh offline. Cài một giọng để đọc được các từ ngoài gói.", "No offline English voice on this device. Install one to hear words outside the pack."),
  "voice_system_open": ("Mở cài đặt giọng nói của máy", "Open device voice settings"),
  "home_voice_title": ("Giọng đọc tự nhiên", "Natural voice"),
- "home_voice_body": ("Tải gói giọng đọc (~%1$d MB) để nghe mọi từ và câu bằng giọng người tự nhiên, cả khi không có mạng.", "Download the voice pack (~%1$d MB) to hear every word and sentence in a natural voice, even offline."),
+ "home_voice_body": ("Tải gói giọng đọc (~%1$d MB) để nghe mọi từ và câu bằng giọng AI tự nhiên, cả khi không có mạng.", "Download the voice pack (~%1$d MB) to hear every word and sentence in a natural AI voice, even offline."),
  "dict_hint_pack": ("Tra từ tiếng Anh", "Look up an English word"),
  "dict_pack_no_result": ("Không tìm thấy \"%1$s\" trong từ điển offline.", "\"%1$s\" was not found in the offline dictionary."),
  "dict_intro_pack": ("Gõ một từ hoặc cụm từ tiếng Anh để xem nghĩa Anh–Việt, Anh–Anh, phiên âm và câu ví dụ.", "Type an English word or phrase to see English and Vietnamese meanings, pronunciation and examples."),
