@@ -1,0 +1,485 @@
+{
+ "version": 1,
+ "items": [
+  {
+   "id": "g-A1-1",
+   "level": "A1",
+   "prompt": "She ___ a teacher.",
+   "options": [
+    "is",
+    "are",
+    "am",
+    "be"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-A1-2",
+   "level": "A1",
+   "prompt": "I ___ coffee every morning.",
+   "options": [
+    "drink",
+    "drinks",
+    "drinking",
+    "am drink"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-A1-3",
+   "level": "A1",
+   "prompt": "There ___ two cats in the garden.",
+   "options": [
+    "are",
+    "is",
+    "be",
+    "am"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-A1-4",
+   "level": "A1",
+   "prompt": "___ you like pizza?",
+   "options": [
+    "Do",
+    "Does",
+    "Are",
+    "Is"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-A1-5",
+   "level": "A1",
+   "prompt": "My brother ___ in Hanoi.",
+   "options": [
+    "lives",
+    "live",
+    "living",
+    "is live"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-A1-6",
+   "level": "A1",
+   "prompt": "This is ___ book.",
+   "options": [
+    "my",
+    "me",
+    "I",
+    "mine"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-A1-7",
+   "level": "A1",
+   "prompt": "We ___ watching TV now.",
+   "options": [
+    "are",
+    "is",
+    "am",
+    "be"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-A1-8",
+   "level": "A1",
+   "prompt": "He doesn't ___ meat.",
+   "options": [
+    "eat",
+    "eats",
+    "eating",
+    "ate"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-A2-1",
+   "level": "A2",
+   "prompt": "Yesterday I ___ to the market.",
+   "options": [
+    "went",
+    "go",
+    "goes",
+    "have gone"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-A2-2",
+   "level": "A2",
+   "prompt": "She is ___ than her sister.",
+   "options": [
+    "taller",
+    "more tall",
+    "tallest",
+    "the tallest"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-A2-3",
+   "level": "A2",
+   "prompt": "I have lived here ___ 2019.",
+   "options": [
+    "since",
+    "for",
+    "from",
+    "during"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-A2-4",
+   "level": "A2",
+   "prompt": "We ___ dinner when the phone rang.",
+   "options": [
+    "were having",
+    "had have",
+    "have",
+    "are having"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-A2-5",
+   "level": "A2",
+   "prompt": "You ___ wear a helmet. It's the law.",
+   "options": [
+    "must",
+    "can",
+    "might",
+    "would"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-A2-6",
+   "level": "A2",
+   "prompt": "I'm going ___ visit my grandparents next week.",
+   "options": [
+    "to",
+    "for",
+    "at",
+    "will"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-A2-7",
+   "level": "A2",
+   "prompt": "How ___ water do you drink a day?",
+   "options": [
+    "much",
+    "many",
+    "long",
+    "often"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-A2-8",
+   "level": "A2",
+   "prompt": "Have you ever ___ sushi?",
+   "options": [
+    "eaten",
+    "ate",
+    "eat",
+    "eating"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-B1-1",
+   "level": "B1",
+   "prompt": "If it rains tomorrow, we ___ at home.",
+   "options": [
+    "will stay",
+    "would stay",
+    "stayed",
+    "stay will"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-B1-2",
+   "level": "B1",
+   "prompt": "The bridge ___ in 1990.",
+   "options": [
+    "was built",
+    "built",
+    "has built",
+    "is building"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-B1-3",
+   "level": "B1",
+   "prompt": "She asked me where I ___.",
+   "options": [
+    "lived",
+    "do live",
+    "live",
+    "did live"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-B1-4",
+   "level": "B1",
+   "prompt": "I'm not used to ___ up so early.",
+   "options": [
+    "getting",
+    "get",
+    "got",
+    "have got"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-B1-5",
+   "level": "B1",
+   "prompt": "This is the man ___ car was stolen.",
+   "options": [
+    "whose",
+    "who",
+    "which",
+    "who's"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-B1-6",
+   "level": "B1",
+   "prompt": "By the time we arrived, the film ___.",
+   "options": [
+    "had already started",
+    "already starts",
+    "has already started",
+    "was already start"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-B1-7",
+   "level": "B1",
+   "prompt": "You'd better ___ a jacket; it's cold.",
+   "options": [
+    "take",
+    "to take",
+    "taking",
+    "took"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-B1-8",
+   "level": "B1",
+   "prompt": "I wish I ___ more time to travel.",
+   "options": [
+    "had",
+    "have",
+    "will have",
+    "would had"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-B2-1",
+   "level": "B2",
+   "prompt": "If I had known about the traffic, I ___ earlier.",
+   "options": [
+    "would have left",
+    "would leave",
+    "had left",
+    "will have left"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-B2-2",
+   "level": "B2",
+   "prompt": "Hardly ___ the door when the phone rang.",
+   "options": [
+    "had I closed",
+    "I had closed",
+    "did I closed",
+    "I closed"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-B2-3",
+   "level": "B2",
+   "prompt": "She denied ___ the money.",
+   "options": [
+    "taking",
+    "to take",
+    "take",
+    "to have take"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-B2-4",
+   "level": "B2",
+   "prompt": "The report needs ___ before Friday.",
+   "options": [
+    "to be finished",
+    "finishing to",
+    "be finished",
+    "to finish being"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-B2-5",
+   "level": "B2",
+   "prompt": "It's high time we ___ a decision.",
+   "options": [
+    "made",
+    "make",
+    "will make",
+    "have made"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-B2-6",
+   "level": "B2",
+   "prompt": "Not only ___ late, but he also forgot the tickets.",
+   "options": [
+    "was he",
+    "he was",
+    "he is",
+    "did he be"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-B2-7",
+   "level": "B2",
+   "prompt": "I'd rather you ___ smoke in here.",
+   "options": [
+    "didn't",
+    "don't",
+    "won't",
+    "not"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-B2-8",
+   "level": "B2",
+   "prompt": "The more you practise, ___ you become.",
+   "options": [
+    "the better",
+    "the best",
+    "better",
+    "more better"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-C1-1",
+   "level": "C1",
+   "prompt": "___ the weather been better, we would have gone hiking.",
+   "options": [
+    "Had",
+    "If",
+    "Should",
+    "Were"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-C1-2",
+   "level": "C1",
+   "prompt": "Little ___ that his life was about to change.",
+   "options": [
+    "did he know",
+    "he knew",
+    "he did know",
+    "knew he"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-C1-3",
+   "level": "C1",
+   "prompt": "The proposal was rejected, ___ came as no surprise.",
+   "options": [
+    "which",
+    "that",
+    "what",
+    "it"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-C1-4",
+   "level": "C1",
+   "prompt": "She is said ___ a fortune on the project.",
+   "options": [
+    "to have spent",
+    "to spend",
+    "having spent",
+    "that she spent"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-C1-5",
+   "level": "C1",
+   "prompt": "Were the government ___ taxes, there would be protests.",
+   "options": [
+    "to raise",
+    "raising",
+    "raised",
+    "raise"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-C1-6",
+   "level": "C1",
+   "prompt": "Under no circumstances ___ to leave the building.",
+   "options": [
+    "are you allowed",
+    "you are allowed",
+    "allowed you are",
+    "you allowed"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-C1-7",
+   "level": "C1",
+   "prompt": "It was not until the 1990s ___ the internet became widely used.",
+   "options": [
+    "that",
+    "when",
+    "which",
+    "then"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g-C1-8",
+   "level": "C1",
+   "prompt": "Such ___ the demand that tickets sold out in minutes.",
+   "options": [
+    "was",
+    "were",
+    "had",
+    "did"
+   ],
+   "answer": 0
+  }
+ ]
+}

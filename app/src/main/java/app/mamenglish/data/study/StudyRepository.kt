@@ -5,6 +5,8 @@ import app.mamenglish.data.db.LessonProgressEntity
 import app.mamenglish.data.db.ReviewLogEntity
 import app.mamenglish.data.db.StudyDao
 import app.mamenglish.data.settings.SettingsRepository
+import app.mamenglish.data.sync.NoSync
+import app.mamenglish.data.sync.SyncSink
 import app.mamenglish.domain.practice.ExerciseType
 import app.mamenglish.domain.srs.CardPhase
 import app.mamenglish.domain.srs.FsrsConfig
@@ -21,6 +23,7 @@ class StudyRepository(
     private val dao: StudyDao,
     private val settings: SettingsRepository,
     private val clock: Clock,
+    private val sync: () -> SyncSink = { NoSync },
 ) {
     fun now(): Instant = clock.instant()
 
@@ -56,16 +59,16 @@ class StudyRepository(
             reps = (existing?.reps ?: 0) + 1,
             lapses = (existing?.lapses ?: 0) + if (wasReview && rating == Rating.Again) 1 else 0,
         )
-        dao.saveReview(
-            entity,
-            ReviewLogEntity(
-                wordId = wordId,
-                rating = rating.value,
-                exerciseType = type.name,
-                elapsedMs = elapsedMs,
-                reviewedAt = now.toEpochMilli(),
-            ),
+        val log = ReviewLogEntity(
+            wordId = wordId,
+            rating = rating.value,
+            exerciseType = type.name,
+            elapsedMs = elapsedMs,
+            reviewedAt = now.toEpochMilli(),
         )
+        dao.saveReview(entity, log)
+        sync().cardsChanged(listOf(entity))
+        sync().logsAdded(listOf(log))
         return entity
     }
 
@@ -93,18 +96,21 @@ class StudyRepository(
             lapses = (existing?.lapses ?: 0) + if (wasReview && rating == Rating.Again) 1 else 0,
         )
         val per = if (attempts.isEmpty()) 0 else elapsedMs / attempts.size
-        dao.savePractice(entity, attempts.map { (type, r) ->
+        val logs = attempts.map { (type, r) ->
             ReviewLogEntity(wordId = wordId, rating = r.value, exerciseType = type, elapsedMs = per, reviewedAt = now.toEpochMilli())
-        })
+        }
+        dao.savePractice(entity, logs)
+        sync().cardsChanged(listOf(entity))
+        sync().logsAdded(logs)
         return entity
     }
 
     /** "Mark as learning": puts the word in the deck, due now, without counting a review. */
     suspend fun addToDeck(wordId: String) {
         val card = FsrsScheduler().newCard(now())
-        dao.insertCardIfAbsent(
-            CardEntity(wordId, card.phase.value, card.step, null, null, card.due.toEpochMilli(), null, 0, 0),
-        )
+        val entity = CardEntity(wordId, card.phase.value, card.step, null, null, card.due.toEpochMilli(), null, 0, 0)
+        dao.insertCardIfAbsent(entity)
+        dao.card(wordId)?.takeIf { it == entity }?.let { sync().cardsChanged(listOf(it)) }
     }
 
     fun observeCards(): Flow<List<CardEntity>> = dao.observeCards()
@@ -113,10 +119,13 @@ class StudyRepository(
 
     suspend fun completeLesson(lessonId: String, scorePercent: Int) {
         val best = maxOf(scorePercent, dao.lessonProgress(lessonId)?.bestScorePercent ?: 0)
-        dao.saveLessonProgress(LessonProgressEntity(lessonId, now().toEpochMilli(), best))
+        val row = LessonProgressEntity(lessonId, now().toEpochMilli(), best)
+        dao.saveLessonProgress(row)
+        sync().lessonChanged(row)
     }
 
     fun observeCardIds(): Flow<List<String>> = dao.observeCardIds()
+    suspend fun logsSince(since: Instant): List<ReviewLogEntity> = dao.logsSince(since.toEpochMilli())
     suspend fun existingCardIds(ids: List<String>): Set<String> =
         ids.chunked(900).flatMap { dao.existingIds(it) }.toSet()
 

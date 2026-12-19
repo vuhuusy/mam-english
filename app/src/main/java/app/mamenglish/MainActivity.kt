@@ -10,7 +10,11 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.mamenglish.data.account.Session
 import app.mamenglish.data.settings.UserSettings
+import app.mamenglish.ui.account.RestoreScreen
+import app.mamenglish.ui.account.SignInScreen
+import app.mamenglish.ui.onboarding.OnboardingScreen
 import app.mamenglish.ui.components.LocalSettings
 import app.mamenglish.ui.components.LocalSound
 import app.mamenglish.ui.components.LocalSpeaker
@@ -29,10 +33,11 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen()
+        val container = (application as MamApp).container
+        // Hold the splash until we know whether to show sign-in, a restore, or the app.
+        installSplashScreen().setKeepOnScreenCondition { container.session.session.value is Session.Starting }
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val container = (application as MamApp).container
         AppLocale.sync(this)
         if (savedInstanceState == null) handle(intent)
         setContent {
@@ -43,8 +48,31 @@ class MainActivity : ComponentActivity() {
                     LocalSpeaker provides container.speaker,
                     LocalSound provides container.sound,
                 ) {
-                    val link by deepLink.collectAsStateWithLifecycle()
-                    MamNavHost(deepLink = link, onDeepLinkHandled = { deepLink.value = null })
+                    val session by container.session.session.collectAsStateWithLifecycle()
+                    val profile by container.profile.profile.collectAsStateWithLifecycle(initialValue = null)
+                    when (val s = session) {
+                        Session.Starting -> Unit
+                        is Session.NeedsSignIn -> SignInScreen(
+                            configured = s.configured,
+                            allowGuest = BuildConfig.DEBUG,
+                            onSignIn = container.session::signIn,
+                            onGuest = container.session::continueAsGuest,
+                        )
+                        Session.Restoring -> RestoreScreen(failed = false, onRetry = {}, onContinueOffline = {})
+                        is Session.RestoreFailed -> RestoreScreen(
+                            failed = true,
+                            onRetry = container.session::retryRestore,
+                            onContinueOffline = container.session::continueOffline,
+                        )
+                        is Session.Ready -> when {
+                            profile == null -> Unit
+                            profile?.onboarded != true -> OnboardingScreen()
+                            else -> {
+                                val link by deepLink.collectAsStateWithLifecycle()
+                                MamNavHost(deepLink = link, onDeepLinkHandled = { deepLink.value = null })
+                            }
+                        }
+                    }
                 }
             }
         }

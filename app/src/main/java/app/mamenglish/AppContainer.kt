@@ -3,6 +3,13 @@ package app.mamenglish
 import android.content.Context
 import androidx.datastore.preferences.preferencesDataStore
 import app.mamenglish.data.dictionary.SearchHistory
+import app.mamenglish.data.account.AuthRepository
+import app.mamenglish.data.account.ProfileRepository
+import app.mamenglish.data.account.SessionManager
+import app.mamenglish.data.sync.CloudSync
+import app.mamenglish.data.placement.PlacementBank
+import app.mamenglish.data.sync.NoSync
+import app.mamenglish.data.sync.SyncSink
 import androidx.room.Room
 import app.mamenglish.data.ai.AiAssistant
 import app.mamenglish.data.ai.NoAiAssistant
@@ -29,6 +36,7 @@ import java.util.concurrent.TimeUnit
 
 private val Context.settingsStore by preferencesDataStore(name = "settings")
 private val Context.dictHistoryStore by preferencesDataStore(name = "dict_history")
+private val Context.profileStore by preferencesDataStore(name = "learner_profile")
 
 /**
  * Manual DI. The graph is small (one DB, one DataStore, a few repositories), so a hand-written
@@ -49,13 +57,18 @@ class AppContainer(context: Context) {
             .addMigrations(MIGRATION_1_2)
             .build()
 
+    /** Mirrors progress to the cloud once someone is signed in (see [session]). */
+    private val syncSink: () -> SyncSink = { cloudSync }
+
     val settings = SettingsRepository(app.settingsStore)
     val content = ContentRepository(app.assets, io)
-    val study = StudyRepository(database.studyDao(), settings, clock)
-    val phonics = PhonicsRepository(database.phonicsDao(), content, settings, clock)
+    val study = StudyRepository(database.studyDao(), settings, clock, syncSink)
+    val phonics = PhonicsRepository(database.phonicsDao(), content, settings, clock, syncSink)
     val vocab = VocabRepository(app, io)
     val vocabExtras = VocabExtrasRepository(app.assets, io)
-    val vocabPrefs = VocabPrefs(app.settingsStore)
+    val vocabPrefs = VocabPrefs(app.settingsStore, syncSink)
+    val profile = ProfileRepository(app.profileStore, syncSink)
+    val placementBank = PlacementBank(app.assets, vocab, io)
 
     /** Optional LLM features; none configured yet (see AiAssistant). */
     val ai: AiAssistant = NoAiAssistant
@@ -73,4 +86,23 @@ class AppContainer(context: Context) {
     val dictionaryPack = DictionaryPackManager(app.filesDir, app.contentResolver, { http }, io, appScope)
     val offlineDictionary = OfflineDictionary(dictionaryPack, io)
     val dictionaryHistory = SearchHistory(app.dictHistoryStore)
+
+    val auth = AuthRepository(app)
+    private val cloudSync: SyncSink by lazy {
+        if (auth.configured) cloud else NoSync
+    }
+    private val cloud by lazy { CloudSync(database.studyDao(), database.phonicsDao(), profile, vocabPrefs, appScope) }
+
+    val session: SessionManager by lazy {
+        SessionManager(
+            auth = auth,
+            profile = profile,
+            cloud = cloud,
+            clearDatabase = { database.clearAllTables() },
+            vocabPrefs = vocabPrefs,
+            history = dictionaryHistory,
+            scope = appScope,
+            allowGuest = BuildConfig.DEBUG && !auth.configured,
+        )
+    }
 }

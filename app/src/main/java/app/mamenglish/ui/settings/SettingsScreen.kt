@@ -14,6 +14,7 @@ import app.mamenglish.ui.review.ReviewViewModel
 import android.text.format.Formatter
 import app.mamenglish.ui.dictionary.openUrl
 import androidx.compose.material3.AlertDialog
+import app.mamenglish.ui.account.AccountSettings
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.mutableStateOf
@@ -129,6 +130,7 @@ fun SettingsScreen(onBack: () -> Unit, vm: SettingsViewModel = viewModel(factory
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
+            AccountSettings()
             // Interface language (Android resources) is separate from the explanation language below,
             // which only chooses Vietnamese or English for meanings and tips in learning content.
             val activity = LocalContext.current.findActivity()

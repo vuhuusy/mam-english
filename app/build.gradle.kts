@@ -13,6 +13,12 @@ plugins {
 val screenshots = project.hasProperty("screenshots")
 if (screenshots) apply(plugin = "app.cash.paparazzi")
 
+// Firebase (Google sign-in + cloud sync) is configured by app/google-services.json, which CI writes
+// from the GOOGLE_SERVICES_JSON secret. Without it the app builds, and the sign-in screen says that
+// sign-in is not configured instead of crashing.
+val firebaseConfigured = file("google-services.json").exists()
+if (firebaseConfigured) apply(plugin = "com.google.gms.google-services")
+
 // Secrets come from environment variables (CI) or local.properties (dev machine). Never commit them.
 val localProps = Properties().apply {
     val f = rootProject.file("local.properties")
@@ -125,6 +131,14 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.glance.appwidget)
     implementation(libs.glance.material3)
+
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+    implementation(libs.kotlinx.coroutines.play.services)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services)
+    implementation(libs.googleid)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

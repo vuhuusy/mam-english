@@ -42,6 +42,7 @@ data class HomeActions(
     val onOpenSettings: () -> Unit = {},
     val onToggleMusic: () -> Unit = {},
     val onRetry: () -> Unit = {},
+    val onDismissLevelChange: () -> Unit = {},
 )
 
 @Composable
@@ -72,6 +73,7 @@ fun PathScreen(
                 onOpenSettings = onOpenSettings,
                 onToggleMusic = { vm.setMusic(!music) },
                 onRetry = vm::retry,
+                onDismissLevelChange = vm::dismissLevelChange,
             ),
             modifier = Modifier.padding(padding),
         )
@@ -106,13 +108,18 @@ fun HomeContent(state: PathUiState, musicOn: Boolean, actions: HomeActions, modi
         ) {
             item(key = "header") {
                 HomeHeader(state.greeting, state.streak, state.week, musicOn, actions.onToggleMusic, actions.onOpenSettings,
-                    showStreak = !state.loading && !state.error)
+                    showStreak = !state.loading && !state.error, todayCount = state.todayCount, dailyTarget = state.dailyTarget)
             }
             when {
                 state.loading -> item(key = "skeleton") { HomeSkeleton(Modifier.padding(top = Space.xl)) }
                 state.error -> item(key = "error") { HomeError(actions.onRetry) }
                 else -> {
                     val plan = state.plan
+                    state.levelChange?.let { change ->
+                        item(key = "level-change") {
+                            LevelChangeBanner(change, actions.onDismissLevelChange, Modifier.padding(top = Space.lg))
+                        }
+                    }
                     item(key = "today") {
                         TodayCard(
                             plan = plan,

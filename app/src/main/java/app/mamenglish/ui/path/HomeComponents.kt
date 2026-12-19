@@ -27,6 +27,7 @@ import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.MusicOff
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Psychology
+import androidx.compose.material.icons.rounded.Replay
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
@@ -84,6 +85,8 @@ fun HomeHeader(
     onToggleMusic: () -> Unit,
     onOpenSettings: () -> Unit,
     showStreak: Boolean = true,
+    todayCount: Int = 0,
+    dailyTarget: Int = 0,
 ) {
     Column(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -121,11 +124,56 @@ fun HomeHeader(
                 if (streak > 0) pluralStringResource(R.plurals.home_streak, streak, streak) else stringResource(R.string.home_streak_none),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f, fill = false),
             )
+            if (dailyTarget > 0) {
+                Spacer(Modifier.width(Space.md))
+                DailyGoal(todayCount, dailyTarget)
+            }
         }
         if (showStreak && week.isNotEmpty()) {
             Spacer(Modifier.height(Space.md))
             StreakWeek(week)
+        }
+    }
+}
+
+/** "12/40 today" with a small ring; the ring fills as practice adds up, and turns leaf-green when met. */
+@Composable
+private fun DailyGoal(done: Int, target: Int) {
+    val growth = MamTheme.growth
+    val met = done >= target
+    val label = stringResource(R.string.home_daily_goal, done, target)
+    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.semantics(mergeDescendants = true) {}) {
+        androidx.compose.material3.CircularProgressIndicator(
+            progress = { (done.toFloat() / target).coerceIn(0f, 1f) },
+            modifier = Modifier.size(16.dp),
+            color = if (met) growth.leaf else growth.bud,
+            trackColor = growth.stem,
+            strokeWidth = 2.5.dp,
+        )
+        Spacer(Modifier.width(Space.xs))
+        Text(label, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** Explains an automatic level change once; dismissing it clears it from the profile. */
+@Composable
+fun LevelChangeBanner(change: app.mamenglish.data.account.LevelChange, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
+    val up = change.to.ordinal > change.from.ordinal
+    Surface(
+        modifier = modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.large,
+        color = if (up) MamTheme.growth.budContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
+        contentColor = if (up) MamTheme.growth.onBudContainer else MaterialTheme.colorScheme.onSurface,
+    ) {
+        Row(Modifier.padding(start = Space.lg, top = Space.sm, bottom = Space.sm, end = Space.xs), verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                stringResource(if (up) R.string.home_level_up else R.string.home_level_down, change.to.cefr),
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.weight(1f),
+            )
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_ok)) }
         }
     }
 }
@@ -208,11 +256,17 @@ fun TodayCard(
                         }
                     }
                 }
+                is TodayPlan.Redo -> {
+                    Text(stringResource(R.string.home_redo_title, plan.lesson.lesson.title.pick(lang)), style = MaterialTheme.typography.headlineSmall)
+                    Spacer(Modifier.height(Space.xs))
+                    Text(stringResource(R.string.home_redo_body, plan.lesson.bestScore ?: 0), style = MaterialTheme.typography.bodyMedium)
+                    Spacer(Modifier.height(Space.lg))
+                    PrimaryButton(stringResource(R.string.home_redo_action), { onOpenLesson(plan.lesson.lesson.id) }, Icons.Rounded.Replay)
+                }
                 is TodayPlan.Learn -> {
                     Text(plan.lesson.lesson.title.pick(lang), style = MaterialTheme.typography.headlineSmall)
                     Spacer(Modifier.height(Space.xs))
-                    val words = plan.lesson.lesson.wordIds.size
-                    Text(pluralStringResource(R.plurals.path_lesson_words, words, words), style = MaterialTheme.typography.bodyMedium)
+                    Text(lessonSupporting(plan.lesson), style = MaterialTheme.typography.bodyMedium)
                     Spacer(Modifier.height(Space.lg))
                     PrimaryButton(stringResource(R.string.action_start), { onOpenLesson(plan.lesson.lesson.id) }, Icons.Rounded.PlayArrow)
                 }
@@ -437,12 +491,7 @@ fun LessonStemRow(
             LessonStatus.Locked -> R.string.home_status_locked
         },
     )
-    val words = lesson.lesson.wordIds.size
-    val supporting = if (lesson.bestScore != null) {
-        pluralStringResource(R.plurals.path_lesson_score, words, words, lesson.bestScore)
-    } else {
-        pluralStringResource(R.plurals.path_lesson_words, words, words)
-    }
+    val supporting = lessonSupporting(lesson)
     Row(
         modifier
             .fillMaxWidth()
@@ -483,6 +532,18 @@ fun LessonStemRow(
             )
         }
         Spacer(Modifier.width(Space.sm))
+    }
+}
+
+/** One line under a lesson title: words and best score, block progress, or "known from the test". */
+@Composable
+fun lessonSupporting(lesson: LessonUi): String {
+    val words = lesson.lesson.wordIds.size
+    return when {
+        lesson.target != null -> pluralStringResource(R.plurals.home_block_progress, lesson.target, lesson.known ?: 0, lesson.target)
+        lesson.testedOut -> stringResource(R.string.home_tested_out)
+        lesson.bestScore != null -> pluralStringResource(R.plurals.path_lesson_score, words, words, lesson.bestScore)
+        else -> pluralStringResource(R.plurals.path_lesson_words, words, words)
     }
 }
 

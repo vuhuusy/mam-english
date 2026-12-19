@@ -12,3 +12,4 @@
 *.keystore
 __pycache__/
 *.pyc
+/app/google-services.json

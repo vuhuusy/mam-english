@@ -75,6 +75,12 @@ abstract class PhonicsDao {
     @Insert
     abstract suspend fun insertAttempts(a: List<PhonemeAttemptEntity>)
 
+    @Query("SELECT * FROM phoneme_session")
+    abstract suspend fun allSessions(): List<PhonemeSessionEntity>
+
+    @Insert
+    abstract suspend fun insertSessions(s: List<PhonemeSessionEntity>)
+
     @Transaction
     open suspend fun saveSession(session: PhonemeSessionEntity, attempts: List<PhonemeAttemptEntity>, progress: List<PhonemeProgressEntity>) {
         val id = insertSession(session)

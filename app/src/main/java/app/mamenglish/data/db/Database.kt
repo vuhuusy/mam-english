@@ -121,6 +121,29 @@ abstract class StudyDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     abstract suspend fun saveLessonProgress(p: LessonProgressEntity)
+
+    // --- Cloud sync: bulk reads and merges -------------------------------------------------
+
+    @Query("SELECT * FROM card")
+    abstract suspend fun allCards(): List<CardEntity>
+
+    @Upsert
+    abstract suspend fun upsertCards(cards: List<CardEntity>)
+
+    @Query("SELECT * FROM review_log")
+    abstract suspend fun allLogs(): List<ReviewLogEntity>
+
+    @Query("SELECT * FROM review_log WHERE reviewedAt >= :since")
+    abstract suspend fun logsSince(since: Long): List<ReviewLogEntity>
+
+    @Insert
+    abstract suspend fun insertLogs(logs: List<ReviewLogEntity>)
+
+    @Query("SELECT * FROM lesson_progress")
+    abstract suspend fun allLessonProgress(): List<LessonProgressEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    abstract suspend fun saveLessonProgress(rows: List<LessonProgressEntity>)
 }
 
 @Database(

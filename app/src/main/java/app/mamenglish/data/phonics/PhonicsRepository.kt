@@ -8,6 +8,8 @@ import app.mamenglish.data.db.PhonemeSessionEntity
 import app.mamenglish.data.db.PhonicsDao
 import app.mamenglish.data.db.TypeAccuracy
 import app.mamenglish.data.settings.SettingsRepository
+import app.mamenglish.data.sync.NoSync
+import app.mamenglish.data.sync.SyncSink
 import app.mamenglish.domain.phonics.DrillContrast
 import app.mamenglish.domain.phonics.DrillGenerator
 import app.mamenglish.domain.phonics.DrillWord
@@ -50,6 +52,7 @@ class PhonicsRepository(
     private val content: ContentRepository,
     private val settings: SettingsRepository,
     private val clock: Clock,
+    private val sync: () -> SyncSink = { NoSync },
 ) {
     fun now(): Instant = clock.instant()
 
@@ -119,12 +122,15 @@ class PhonicsRepository(
             if (record.masteredAt == null && Mastery.meetsMastery(record)) record = record.copy(masteredAt = now)
             record.toEntity(next)
         }
+        val session = PhonemeSessionEntity(startedAt = startedAt.toEpochMilli(), finishedAt = now.toEpochMilli(), mode = mode,
+            total = answers.size, correct = answers.count { it.correct })
         dao.saveSession(
-            PhonemeSessionEntity(startedAt = startedAt.toEpochMilli(), finishedAt = now.toEpochMilli(), mode = mode,
-                total = answers.size, correct = answers.count { it.correct }),
+            session,
             answers.map { PhonemeAttemptEntity(sessionId = 0, symbol = it.symbol, exerciseType = it.exerciseType, correct = it.correct, at = it.at.toEpochMilli()) },
             updated,
         )
+        sync().phonemesChanged(updated)
+        sync().drillSessionAdded(session)
     }
 }
 
