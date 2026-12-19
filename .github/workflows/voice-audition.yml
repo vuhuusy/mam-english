@@ -1,0 +1,33 @@
+name: Voice audition
+
+# Renders sample clips of candidate Kokoro voices and publishes them to the orphan
+# `voice-samples` branch, to choose the voice for the audio pack by ear.
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q espeak-ng ffmpeg
+          pip install -q "kokoro>=0.9.4" soundfile
+      - name: Render
+        run: python3 scripts/voice/audition.py --out build/audition
+      - name: Publish to the voice-samples branch
+        run: |
+          set -euo pipefail
+          cd build/audition
+          git init -q -b voice-samples
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "Voice audition"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" voice-samples
