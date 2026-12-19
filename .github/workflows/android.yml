@@ -55,6 +55,7 @@ jobs:
 
       - name: Validate course content (assets must match scripts/content sources)
         run: |
+          python3 scripts/gen_strings.py --check
           python3 scripts/content/build_content.py
           python3 scripts/vocab/check_vocab.py
           python3 scripts/vocab/build_extras.py

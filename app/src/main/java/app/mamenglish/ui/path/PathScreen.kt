@@ -1,5 +1,6 @@
 package app.mamenglish.ui.path
 
+import app.mamenglish.ui.components.uiLang
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -50,6 +51,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -126,13 +128,13 @@ fun PathScreen(
 /** One clear "what to do next" button: reviews take priority over new material (retention first). */
 @Composable
 private fun PrimaryAction(state: PathUiState, onOpenLesson: (String) -> Unit, onOpenReview: () -> Unit) {
-    val lang = LocalSettings.current.explainLang
+    val lang = uiLang() // course titles are UI labels
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer)) {
         Column(Modifier.padding(20.dp).fillMaxWidth()) {
             val current = state.units.flatMap { it.lessons }.firstOrNull { it.lesson.id == state.currentLessonId }
             when {
                 state.dueCount > 0 -> {
-                    Text(stringResource(R.string.path_review_title, state.dueCount), style = MaterialTheme.typography.titleLarge)
+                    Text(pluralStringResource(R.plurals.path_review_title, state.dueCount, state.dueCount), style = MaterialTheme.typography.titleLarge)
                     Text(stringResource(R.string.path_review_body), style = MaterialTheme.typography.bodyMedium)
                     Spacer(Modifier.height(12.dp))
                     Button(onClick = onOpenReview) { Text(stringResource(R.string.action_review_now)) }
@@ -155,7 +157,7 @@ private fun PrimaryAction(state: PathUiState, onOpenLesson: (String) -> Unit, on
 
 @Composable
 private fun UnitCard(unitUi: UnitUi, onLessonClick: (LessonUi) -> Unit) {
-    val lang = LocalSettings.current.explainLang
+    val lang = uiLang() // course titles are UI labels
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow)) {
         Column(Modifier.padding(vertical = 12.dp)) {
             Row(Modifier.padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -180,8 +182,8 @@ private fun UnitCard(unitUi: UnitUi, onLessonClick: (LessonUi) -> Unit) {
                     headlineContent = { Text(l.lesson.title.pick(lang)) },
                     supportingContent = {
                         Text(
-                            if (l.bestScore != null) stringResource(R.string.path_lesson_score, l.lesson.wordIds.size, l.bestScore)
-                            else stringResource(R.string.path_lesson_words, l.lesson.wordIds.size),
+                            if (l.bestScore != null) pluralStringResource(R.plurals.path_lesson_score, l.lesson.wordIds.size, l.lesson.wordIds.size, l.bestScore)
+                            else pluralStringResource(R.plurals.path_lesson_words, l.lesson.wordIds.size, l.lesson.wordIds.size),
                         )
                     },
                     leadingContent = { LessonNode(i + 1, l.status) },

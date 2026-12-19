@@ -47,6 +47,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -57,6 +58,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.mamenglish.R
+import app.mamenglish.data.content.ExplainLang
+import app.mamenglish.ui.components.uiLang
 import app.mamenglish.data.content.Phoneme
 import app.mamenglish.data.content.PhonemeCategory
 import app.mamenglish.data.settings.Accent
@@ -208,7 +211,7 @@ private fun ProgressCard(state: SoundsState, onOpenPhoneme: (String) -> Unit, on
             when {
                 o.revision.isNotEmpty() -> {
                     val list = o.revision.take(6)
-                    Text(stringResource(R.string.ipa_daily_revision, o.revision.size), style = MaterialTheme.typography.labelLarge)
+                    Text(pluralStringResource(R.plurals.ipa_daily_revision, o.revision.size, o.revision.size), style = MaterialTheme.typography.labelLarge)
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         list.forEach { s -> AssistChip(onClick = { onOpenPhoneme(s) }, label = { Text("/$s/") }) }
                     }
@@ -220,7 +223,7 @@ private fun ProgressCard(state: SoundsState, onOpenPhoneme: (String) -> Unit, on
                     val next = state.chart?.phoneme(o.next)
                     Text(stringResource(R.string.ipa_next_lesson), style = MaterialTheme.typography.labelLarge)
                     OutlinedButton(onClick = { onOpenPhoneme(o.next) }, modifier = Modifier.fillMaxWidth()) {
-                        Text("/${o.next}/  ${next?.lesson?.name.orEmpty()}")
+                        Text("/${o.next}/  ${next?.lesson?.name?.takeIf { uiLang() == ExplainLang.VI }.orEmpty()}")
                     }
                 }
                 else -> Text(stringResource(R.string.ipa_all_mastered), style = MaterialTheme.typography.bodyMedium)

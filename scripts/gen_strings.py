@@ -1,7 +1,22 @@
-"""Generates res/values (Vietnamese, default) and res/values-en strings.xml from one table,
-so both locales always have identical keys. Run from repo root: python3 scripts/gen_strings.py"""
-from xml.sax.saxutils import escape
+"""Generates the app's UI strings for both locales from one table, so keys can never drift apart.
+
+  res/values/strings.xml      English (default / fallback)
+  res/values-vi/strings.xml   Vietnamese
+
+Each entry is (Vietnamese, English). PLURALS hold count-dependent strings: Vietnamese has a single
+form, English needs one/other. The script validates before writing: no duplicate keys, no empty
+text, identical format placeholders in both languages. Run from the repo root:
+    python3 scripts/gen_strings.py            # regenerate
+    python3 scripts/gen_strings.py --check    # CI: fail if the XML is out of date
+UI strings only: learning content (words, IPA, examples, lessons) lives in assets and is not
+translated with the UI.
+"""
+import ast
+import re
+import sys
+from collections import Counter
 from pathlib import Path
+from xml.sax.saxutils import escape
 
 S = {
  "app_name": ("Mầm English", "Mầm English"),
@@ -27,26 +42,21 @@ S = {
  "stat_due": ("Cần ôn", "Due"),
  "stat_learned": ("Đã nhớ", "Learned"),
  "path_locked_message": ("Hãy hoàn thành bài trước để mở khoá bài này.", "Finish the previous lesson to unlock this one."),
- "path_review_title": ("Có %1$d từ cần ôn", "%1$d words to review"),
  "path_review_body": ("Ôn đúng lúc sắp quên giúp nhớ lâu hơn nhiều so với học bài mới.", "Reviewing right before you forget builds memory faster than new lessons."),
  "path_next_lesson": ("Bài tiếp theo", "Next lesson"),
  "path_all_done": ("Bạn đã hoàn thành tất cả bài học. Tiếp tục ôn tập mỗi ngày nhé!", "You finished every lesson. Keep reviewing daily!"),
- "path_lesson_words": ("%1$d từ", "%1$d words"),
- "path_lesson_score": ("%1$d từ · đúng %2$d%%", "%1$d words · %2$d%% correct"),
  "lesson_pattern_title": ("Mẫu câu của bài", "Sentence pattern"),
  "lesson_start_words": ("Học từ mới", "Learn the words"),
  "lesson_word_counter": ("Từ %1$d / %2$d", "Word %1$d of %2$d"),
  "lesson_start_practice": ("Luyện tập", "Practice"),
  "lesson_done_title": ("Hoàn thành bài học!", "Lesson complete!"),
  "lesson_done_score": ("Đúng ngay lần đầu: %1$d%%", "First-try accuracy: %1$d%%"),
- "lesson_done_body": ("%1$d từ đã được thêm vào lịch ôn tập. Ứng dụng sẽ nhắc bạn ôn đúng lúc sắp quên.", "%1$d words were added to your review schedule. You will see them again right before you would forget."),
  "ex_prompt_meaning": ("Từ này nghĩa là gì?", "What does this word mean?"),
  "ex_prompt_listening": ("Nghe và chọn từ đúng", "Listen and choose the word"),
  "ex_prompt_word": ("Chọn từ tiếng Anh", "Choose the English word"),
  "ex_prompt_typing": ("Gõ từ tiếng Anh", "Type the English word"),
  "ex_listen_again": ("Nghe lại", "Listen again"),
  "ex_listen_slow": ("Nghe chậm", "Listen slowly"),
- "ex_type_hint": ("Từ có %1$d ký tự", "%1$d letters"),
  "ex_correct": ("Chính xác!", "Correct!"),
  "ex_near_miss": ("Gần đúng! Chú ý chính tả.", "Almost! Check the spelling."),
  "ex_wrong": ("Chưa đúng", "Not quite"),
@@ -78,8 +88,10 @@ S = {
  "shadow_result": ("Máy nghe được: \"%1$s\" · khớp %2$d%%", "Heard: \"%1$s\" · %2$d%% match"),
  "shadow_unavailable": ("Thiết bị chưa có dịch vụ nhận dạng giọng nói (cần Google app).", "No speech recognition service on this device (install the Google app)."),
  "settings_title": ("Cài đặt", "Settings"),
- "settings_explain_lang": ("Ngôn ngữ giải thích", "Explanation language"),
- "settings_explain_lang_body": ("Nghĩa của từ, mẹo phát âm và mẫu câu sẽ hiển thị bằng ngôn ngữ này.", "Word meanings, pronunciation tips and patterns are shown in this language."),
+ "settings_app_lang": ("Ngôn ngữ ứng dụng", "App language"),
+ "settings_app_lang_body": ("Ngôn ngữ của giao diện: menu, nút bấm, thông báo. Nội dung học tiếng Anh, phiên âm và âm thanh không thay đổi.", "Language of the interface: menus, buttons and messages. English learning content, IPA and audio stay the same."),
+ "settings_explain_lang": ("Ngôn ngữ giải thích nghĩa", "Explanation language"),
+ "settings_explain_lang_body": ("Nghĩa của từ, mẹo phát âm và giải thích mẫu câu trong bài học hiển thị bằng ngôn ngữ này, độc lập với ngôn ngữ ứng dụng.", "Word meanings, pronunciation tips and pattern explanations in lessons use this language, independently of the app language."),
  "settings_accent": ("Giọng đọc", "Accent"),
  "accent_us": ("Anh – Mỹ", "American"),
  "accent_uk": ("Anh – Anh", "British"),
@@ -150,10 +162,8 @@ S = {
  "settings_license_body": ("Mầm English là phần mềm tự do theo giấy phép GNU GPL phiên bản 3 hoặc mới hơn. Bạn được dùng, sửa và chia sẻ lại; khi chia sẻ phải giữ cùng giấy phép và cung cấp mã nguồn. Phần mềm được cung cấp KHÔNG kèm bất kỳ bảo đảm nào.", "Mầm English is free software under the GNU GPL version 3 or later. You may use, modify and share it; redistributions must keep the same license and provide the source. It comes with NO WARRANTY."),
  "settings_license_source": ("Xem mã nguồn và nguồn dữ liệu", "View source code and data sources"),
  "settings_methods": ("Phương pháp học trong app", "Learning methods used"),
- "review_due_count": ("%1$d thẻ đến hạn ôn", "%1$d cards due"),
  "review_session_size": ("Ôn bao nhiêu thẻ lần này?", "How many cards this time?"),
  "review_size_all": ("Tất cả", "All"),
- "review_start": ("Bắt đầu ôn %1$d thẻ", "Review %1$d cards"),
  "review_size_hint": ("Lựa chọn được ghi nhớ cho lần sau. Có thể đổi trong Cài đặt.", "Your choice is remembered. You can change it in Settings."),
  "vocab_per_session": ("Mỗi lần:", "Per session:"),
  "vocab_item_missing": ("Không tìm thấy mục này.", "This item could not be found."),
@@ -165,7 +175,6 @@ S = {
  "widget_word_desc": ("Một từ mới hợp với trình độ của bạn mỗi ngày", "A new word at your level every day"),
  "widget_shortcuts_name": ("Lối tắt Mầm English", "Mầm English shortcuts"),
  "widget_shortcuts_desc": ("Mở nhanh Học, Ôn tập, Từ vựng, Từ điển", "Jump to Learn, Review, Vocabulary, Dictionary"),
- "widget_streak": ("🔥 %1$d ngày", "🔥 %1$d days"),
  "widget_due": ("thẻ cần ôn", "cards due"),
  "widget_none_due": ("Đã ôn xong!", "All caught up!"),
  "widget_learned": ("Đã học %1$d/%2$d", "Learned %1$d/%2$d"),
@@ -182,13 +191,11 @@ S = {
  "ipa_progress_mastered": ("Thành thạo %1$d/%2$d âm", "%1$d/%2$d sounds mastered"),
  "ipa_progress_studied": ("đã luyện %1$d âm", "%1$d practised"),
  "ipa_progress_listening": ("nghe đúng %1$d%%", "%1$d%% listening accuracy"),
- "ipa_daily_revision": ("Hôm nay nên luyện %1$d âm:", "Practise today (%1$d sounds):"),
  "ipa_daily_start": ("Luyện các âm này", "Practise these sounds"),
  "ipa_next_lesson": ("Bài tiếp theo gợi ý:", "Suggested next lesson:"),
  "ipa_all_mastered": ("Bạn đã luyện hết các âm. Tiếp tục ôn để giữ vững nhé!", "You have practised every sound. Keep reviewing!"),
  "ipa_accent_note": ("Phần Phát âm luôn dùng giọng Mỹ để khớp với ký hiệu phiên âm, kể cả khi bạn chọn giọng Anh.", "The Sounds module always uses the US voice to match the transcriptions, even if you chose British."),
  "phoneme_difficulty": ("Độ khó với người Việt: %1$s", "Difficulty for Vietnamese learners: %1$s"),
- "phoneme_accuracy": ("Đúng %1$d%% trong %2$d lần luyện", "%1$d%% correct over %2$d answers"),
  "phoneme_repeat": ("Nghe lặp lại 3 lần", "Repeat 3 times"),
  "phoneme_audio_note": ("Âm thanh do giọng đọc máy (TTS) giọng Mỹ trên điện thoại tạo ra, nghe trong từ ví dụ vì TTS không đọc chính xác âm đứng riêng. App không dùng file ghi âm người bản xứ.", "Audio is your phone's US text-to-speech voice, heard inside example words because TTS cannot voice isolated sounds reliably. The app has no native-speaker recordings."),
  "phoneme_diagram": ("Cách tạo âm", "How it's made"),
@@ -308,7 +315,6 @@ S = {
  "rate_hard": ("Khó", "Hard"),
  "rate_good": ("Nhớ", "Good"),
  "rate_easy": ("Dễ", "Easy"),
- "fill_hint": ("Gợi ý: bắt đầu bằng \"%1$s\", %2$d chữ cái", "Hint: starts with \"%1$s\", %2$d letters"),
  "sentence_prompt": ("Đặt một câu của riêng bạn với từ \"%1$s\"", "Write your own sentence with \"%1$s\""),
  "sentence_ok": ("Câu đạt các kiểm tra cơ bản", "Your sentence passes the basic checks"),
  "sentence_check": ("Kiểm tra lại câu của bạn", "Check your sentence"),
@@ -320,7 +326,6 @@ S = {
  "practice_score": ("Đúng %1$d/%2$d", "%1$d/%2$d correct"),
  "practice_weak": ("Cần ôn thêm: %1$s", "Review again: %1$s"),
  "practice_saved": ("Kết quả đã cập nhật vào lịch ôn tập (một lần ôn cho mỗi từ).", "Results were added to your review schedule (one review per word)."),
- "list_practice_learned": ("Luyện %1$d từ đã học", "Practise %1$d learned words"),
  "coll_saved": ("Từ đã lưu", "Saved words"),
  "coll_saved_body": ("Những từ bạn đã bấm lưu. Lưu không tự đưa từ vào lịch ôn; hãy luyện tập để bắt đầu học.", "Words you saved. Saving doesn't schedule reviews; practise to start learning."),
  "coll_weak": ("Từ hay quên", "Often forgotten"),
@@ -336,7 +341,6 @@ S = {
  "coll_collocations_body": ("Những cụm từ người bản xứ hay dùng. Học theo cụm giúp nói tự nhiên hơn học từ đơn lẻ.", "Word combinations native speakers use. Learning chunks makes you sound more natural."),
  "coll_confusables": ("Từ dễ nhầm", "Easily confused words"),
  "coll_confusables_body": ("Các cặp từ người Việt hay dùng sai, kèm giải thích và bài luyện.", "Word sets Vietnamese learners often mix up, with explanations and practice."),
- "coll_practice": ("Luyện %1$d từ", "Practise %1$d words"),
  "coll_empty": ("Chưa có từ nào ở đây.", "Nothing here yet."),
  "stats_title": ("Thống kê từ vựng", "Vocabulary stats"),
  "stats_funnel": ("Từ gặp → học → nhớ", "Seen → learning → retained"),
@@ -355,6 +359,59 @@ S = {
  "dim_meaning": ("Nhận nghĩa", "Meaning"),
  "dim_word": ("Nhớ từ tiếng Anh", "English word"),
  "dim_listening": ("Nghe", "Listening"),
+ "cls_consonant": ("Phụ âm", "Consonant"),
+ "cls_place": ("vị trí: %1$s", "place: %1$s"),
+ "cls_diphthong": ("Nguyên âm đôi", "Diphthong"),
+ "cls_glide": ("trượt từ /%1$s/ sang /%2$s/", "glides from /%1$s/ to /%2$s/"),
+ "cls_vowel_long": ("Nguyên âm dài (căng)", "Long (tense) vowel"),
+ "cls_vowel_short": ("Nguyên âm ngắn", "Short vowel"),
+ "cls_rounded": ("tròn môi", "rounded lips"),
+ "cls_unrounded": ("không tròn môi", "unrounded lips"),
+ "cls_rhotic": ("có màu r (cong lưỡi)", "r-coloured"),
+ "place_bilabial": ("hai môi", "both lips"),
+ "place_labiodental": ("môi – răng", "lip and teeth"),
+ "place_dental": ("răng (lưỡi giữa hai răng)", "teeth (tongue between the teeth)"),
+ "place_alveolar": ("lợi (chân răng trên)", "alveolar ridge"),
+ "place_postalveolar": ("sau lợi", "behind the alveolar ridge"),
+ "place_palatal": ("vòm cứng", "hard palate"),
+ "place_velar": ("vòm mềm", "soft palate"),
+ "place_labial_velar": ("môi – vòm mềm", "lips and soft palate"),
+ "place_glottal": ("thanh hầu", "glottis"),
+ "manner_plosive": ("âm tắc (bật)", "plosive"),
+ "manner_fricative": ("âm xát", "fricative"),
+ "manner_affricate": ("âm tắc – xát", "affricate"),
+ "manner_nasal": ("âm mũi", "nasal"),
+ "manner_lateral": ("âm bên", "lateral"),
+ "manner_approximant": ("âm tiếp cận (lướt)", "approximant"),
+ "height_close": ("lưỡi cao (khép)", "close (tongue high)"),
+ "height_near_close": ("lưỡi gần cao", "near-close"),
+ "height_close_mid": ("lưỡi nửa cao", "close-mid"),
+ "height_mid": ("lưỡi giữa", "mid"),
+ "height_open_mid": ("lưỡi nửa thấp", "open-mid"),
+ "height_near_open": ("lưỡi gần thấp", "near-open"),
+ "height_open": ("lưỡi thấp (mở)", "open (tongue low)"),
+ "back_front": ("phần trước của lưỡi", "front"),
+ "back_near_front": ("phần gần trước của lưỡi", "near-front"),
+ "back_central": ("phần giữa của lưỡi", "central"),
+ "back_near_back": ("phần gần sau của lưỡi", "near-back"),
+ "back_back": ("phần sau của lưỡi", "back"),
+ "part_lips": ("Môi", "Lips"),
+ "part_teeth": ("Răng", "Teeth"),
+ "part_alveolar": ("Lợi (chân răng trên)", "Alveolar ridge"),
+ "part_hard_palate": ("Vòm cứng", "Hard palate"),
+ "part_velum": ("Vòm mềm", "Soft palate"),
+ "part_tongue_tip": ("Đầu lưỡi", "Tongue tip"),
+ "part_tongue_body": ("Mặt lưỡi", "Tongue body"),
+ "part_tongue_back": ("Cuống lưỡi", "Back of tongue"),
+ "part_nasal": ("Khoang mũi", "Nasal cavity"),
+ "part_larynx": ("Dây thanh", "Vocal folds"),
+ "content_vi_note": ("Nội dung giải thích chi tiết được viết bằng tiếng Việt.", "Detailed explanations in this section are written in Vietnamese."),
+ "cd_listen_accent": ("Nghe giọng %1$s", "Listen (%1$s)"),
+ "cd_listen_slow_accent": ("Nghe chậm giọng %1$s", "Listen slowly (%1$s)"),
+ "due_now": ("ngay bây giờ", "now"),
+ "lesson_vocab_level": ("Từ vựng %1$s", "Vocabulary %1$s"),
+ "lesson_vocab_all": ("Từ vựng", "Vocabulary"),
+ "app_version": ("Mầm English %1$s", "Mầm English %1$s"),
  "settings_sound": ("Âm nhạc & âm thanh", "Music & sounds"),
  "settings_sound_body": ("Nhạc nền tự nhỏ lại khi app đọc từ, tạm dừng khi bạn luyện nói hoặc có cuộc gọi, và nhường chỗ khi bạn mở nhạc ở ứng dụng khác.", "Background music ducks while words are spoken, pauses for speaking practice and calls, and gives way when you play music in another app."),
  "settings_music": ("Nhạc nền", "Background music"),
@@ -368,37 +425,101 @@ S = {
  "music_turn_off": ("Tắt nhạc nền", "Turn music off"),
 }
 
-ARRAYS = {
- "methods_vi": [
-  "Lặp lại ngắt quãng (FSRS): mỗi từ được hẹn ôn đúng lúc bạn sắp quên, nên ôn ít mà nhớ lâu.",
-  "Chủ động nhớ lại: bạn luôn phải tự nhớ ra đáp án thay vì chỉ đọc lại. Bài tập khó dần từ chọn nghĩa, nghe chọn từ đến tự gõ từ.",
-  "Học xen kẽ: buổi ôn trộn nhiều chủ đề và đáp án nhiễu cùng chủ đề, buộc bạn phân biệt các từ gần nghĩa và các âm gần nhau.",
-  "Nghe – nói nhại (shadowing): nghe câu mẫu rồi nói lại, máy chấm độ khớp để luyện nhịp và độ rõ.",
- ],
- "methods_en": [
-  "Spaced repetition (FSRS): each word is scheduled right before you would forget it, so fewer reviews give longer retention.",
-  "Retrieval practice: you always recall the answer instead of rereading it. Exercises progress from recognising meaning, to listening, to typing.",
-  "Interleaving: reviews mix topics and use same-topic distractors, so you learn to tell similar words and sounds apart.",
-  "Shadowing: listen to a model sentence and say it back; speech recognition scores how closely it matches.",
- ],
+PLURALS = {
+ "path_review_title": ('%1$d từ cần ôn', '%1$d word to review', '%1$d words to review'),
+ "path_lesson_words": ('%1$d từ', '%1$d word', '%1$d words'),
+ "path_lesson_score": ('%1$d từ · đúng %2$d%%', '%1$d word · %2$d%% correct', '%1$d words · %2$d%% correct'),
+ "lesson_done_body": ('%1$d từ đã được thêm vào lịch ôn tập. Ứng dụng sẽ nhắc bạn ôn đúng lúc sắp quên.', '%1$d word was added to your review schedule. You will see them again right before you would forget.', '%1$d words were added to your review schedule. You will see them again right before you would forget.'),
+ "ex_type_hint": ('%1$d chữ cái', '%1$d letter', '%1$d letters'),
+ "review_due_count": ('%1$d thẻ đến hạn ôn', '%1$d card due', '%1$d cards due'),
+ "review_start": ('Bắt đầu ôn %1$d thẻ', 'Review %1$d card', 'Review %1$d cards'),
+ "widget_streak": ('🔥 %1$d ngày', '🔥 %1$d day', '🔥 %1$d days'),
+ "ipa_daily_revision": ('Hôm nay nên luyện %1$d âm:', 'Practise today (%1$d sound):', 'Practise today (%1$d sounds):'),
+ "phoneme_accuracy": ('Đúng %1$d%% trong %2$d lần luyện', '%1$d%% correct over %2$d answer', '%1$d%% correct over %2$d answers'),
+ "fill_hint": ('Gợi ý: bắt đầu bằng “%1$s”, %2$d chữ cái', 'Hint: starts with “%1$s”, %2$d letter', 'Hint: starts with “%1$s”, %2$d letters'),
+ "list_practice_learned": ('Luyện %1$d từ đã học', 'Practise %1$d learned word', 'Practise %1$d learned words'),
+ "coll_practice": ('Luyện %1$d từ', 'Practise %1$d word', 'Practise %1$d words'),
+ "due_in_minutes": ("sau %1$d phút", "in %1$d minute", "in %1$d minutes"),
+ "due_in_hours": ("sau %1$d giờ", "in %1$d hour", "in %1$d hours"),
+ "due_in_days": ("sau %1$d ngày", "in %1$d day", "in %1$d days"),
 }
+
+ARRAYS = {
+ "methods": (
+  ['Lặp lại ngắt quãng (FSRS): mỗi từ được hẹn ôn đúng lúc bạn sắp quên, nên ôn ít mà nhớ lâu.', 'Chủ động nhớ lại: bạn luôn phải tự nhớ ra đáp án thay vì chỉ đọc lại. Bài tập khó dần từ chọn nghĩa, nghe chọn từ đến tự gõ từ.', 'Học xen kẽ: buổi ôn trộn nhiều chủ đề và đáp án nhiễu cùng chủ đề, buộc bạn phân biệt các từ gần nghĩa và các âm gần nhau.', 'Nghe – nói nhại (shadowing): nghe câu mẫu rồi nói lại, máy chấm độ khớp để luyện nhịp và độ rõ.'],
+  ['Spaced repetition (FSRS): each word is scheduled right before you would forget it, so fewer reviews give longer retention.', 'Retrieval practice: you always recall the answer instead of rereading it. Exercises progress from recognising meaning, to listening, to typing.', 'Interleaving: reviews mix topics and use same-topic distractors, so you learn to tell similar words and sounds apart.', 'Shadowing: listen to a model sentence and say it back; speech recognition scores how closely it matches.'],
+ ),
+}
+
+PLACEHOLDER = re.compile(r"%(\d+\$)?[sd]")
+
+
+def validate() -> list[str]:
+    errors = []
+    tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name) and isinstance(node.value, ast.Dict):
+            keys = [k.value for k in node.value.keys if isinstance(k, ast.Constant)]
+            errors += [f"{node.targets[0].id}: duplicate key {k}" for k, n in Counter(keys).items() if n > 1]
+    errors += [f"{k} is both a string and a plural" for k in set(S) & set(PLURALS)]
+    for k, (vi, en) in S.items():
+        if not vi.strip() or not en.strip():
+            errors.append(f"{k}: empty translation")
+        if sorted(PLACEHOLDER.findall(vi)) != sorted(PLACEHOLDER.findall(en)):
+            errors.append(f"{k}: placeholders differ: {vi!r} / {en!r}")
+    for k, (vi, one, other) in PLURALS.items():
+        ph = sorted(PLACEHOLDER.findall(other))
+        if sorted(PLACEHOLDER.findall(vi)) != ph or sorted(PLACEHOLDER.findall(one)) != ph:
+            errors.append(f"{k}: plural placeholders differ")
+    for k, (vi, en) in ARRAYS.items():
+        if len(vi) != len(en):
+            errors.append(f"array {k}: {len(vi)} vs {len(en)} items")
+    return errors
+
 
 def esc(s: str) -> str:
     return escape(s).replace("'", "\\'").replace('"', '\\"')
 
-def write(path: Path, idx: int):
+
+def render(lang: str) -> str:
+    vi = lang == "vi"
     out = ['<?xml version="1.0" encoding="utf-8"?>', "<!-- Generated by scripts/gen_strings.py. Edit the script, not this file. -->", "<resources>"]
     for k, v in S.items():
-        out.append(f'    <string name="{k}">{esc(v[idx])}</string>')
-    for name, items in ARRAYS.items():
+        out.append(f'    <string name="{k}">{esc(v[0] if vi else v[1])}</string>')
+    for k, (v_other, en_one, en_other) in PLURALS.items():
+        out.append(f'    <plurals name="{k}">')
+        if vi:
+            out.append(f'        <item quantity="other">{esc(v_other)}</item>')
+        else:
+            out.append(f'        <item quantity="one">{esc(en_one)}</item>')
+            out.append(f'        <item quantity="other">{esc(en_other)}</item>')
+        out.append("    </plurals>")
+    for name, (vi_items, en_items) in ARRAYS.items():
         out.append(f'    <string-array name="{name}">')
-        out += [f"        <item>{esc(i)}</item>" for i in items]
+        out += [f"        <item>{esc(i)}</item>" for i in (vi_items if vi else en_items)]
         out.append("    </string-array>")
     out.append("</resources>")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join(out) + "\n", encoding="utf-8")
+    return "\n".join(out) + "\n"
 
-root = Path("app/src/main/res")
-write(root / "values" / "strings.xml", 0)
-write(root / "values-en" / "strings.xml", 1)
-print(len(S), "strings,", len(ARRAYS), "arrays")
+
+if __name__ == "__main__":
+    problems = validate()
+    if problems:
+        print("String table errors:", *problems, sep="\n  - ")
+        sys.exit(1)
+    root = Path("app/src/main/res")
+    targets = {root / "values" / "strings.xml": render("en"), root / "values-vi" / "strings.xml": render("vi")}
+    if "--check" in sys.argv:
+        stale = [str(p) for p, text in targets.items() if not p.exists() or p.read_text(encoding="utf-8") != text]
+        if stale:
+            print("Out of date (run python3 scripts/gen_strings.py):", *stale)
+            sys.exit(1)
+    else:
+        for p, text in targets.items():
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(text, encoding="utf-8")
+        legacy = root / "values-en" / "strings.xml"
+        if legacy.exists():
+            legacy.unlink()
+            legacy.parent.rmdir()
+    print(len(S), "strings,", len(PLURALS), "plurals,", len(ARRAYS), "arrays (en default, vi)")

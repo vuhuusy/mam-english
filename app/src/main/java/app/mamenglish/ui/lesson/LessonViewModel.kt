@@ -41,6 +41,8 @@ enum class LessonPhase { Loading, Intro, Learn, Practice, Saving, Summary, Error
 data class LessonUiState(
     val phase: LessonPhase = LessonPhase.Loading,
     val unitTitle: Bilingual? = null,
+    /** Vocabulary sessions: CEFR level for the header (text comes from resources), "" = all levels. */
+    val vocabLevel: String? = null,
     val lesson: Lesson? = null,
     val words: List<Word> = emptyList(),
     val learnIndex: Int = 0,
@@ -130,7 +132,8 @@ class LessonViewModel(
         _state.update {
             it.copy(
                 phase = LessonPhase.Learn,
-                unitTitle = Bilingual("Từ vựng ${level.ifEmpty { "" }}".trim(), "Vocabulary ${level.ifEmpty { "" }}".trim()),
+                unitTitle = null,
+                vocabLevel = level,
                 lesson = Lesson(lessonId, title, ids),
                 words = lexicon.words(ids),
             )

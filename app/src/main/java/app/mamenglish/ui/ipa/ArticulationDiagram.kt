@@ -82,6 +82,7 @@ fun DiagramCanvas(
     val labelStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp)
     val labelBg = MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
     val labelColor = MaterialTheme.colorScheme.onSurface
+    val texts = labels.mapValues { (k, l) -> partLabel(k, l.vi) }
     val vw = viewBox[0]
     val vh = viewBox[1]
     Canvas(
@@ -100,7 +101,7 @@ fun DiagramCanvas(
         labels.forEach { (key, l) ->
             val on = key in highlight
             val style = labelStyle.copy(color = if (on) p.highlight else labelColor, fontWeight = if (on) FontWeight.Bold else FontWeight.Normal)
-            drawLabel(measurer, l.vi, Offset(l.x * s, l.y * s), style, labelBg, if (on) p.highlight else p.outline)
+            drawLabel(measurer, texts.getValue(key), Offset(l.x * s, l.y * s), style, labelBg, if (on) p.highlight else p.outline)
         }
     }
 }

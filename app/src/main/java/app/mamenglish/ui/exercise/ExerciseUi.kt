@@ -38,6 +38,7 @@ import app.mamenglish.platform.SoundManager
 import app.mamenglish.ui.components.LocalSound
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -226,7 +227,7 @@ private fun TypingInput(state: ExerciseState, onType: (String) -> Unit) {
         onValueChange = { text = it },
         enabled = !answered,
         singleLine = true,
-        label = { Text(stringResource(R.string.ex_type_hint, state.target.text.length)) },
+        label = { Text(pluralStringResource(R.plurals.ex_type_hint, state.target.text.length, state.target.text.length)) },
         keyboardOptions = KeyboardOptions(
             capitalization = KeyboardCapitalization.None,
             autoCorrectEnabled = false,

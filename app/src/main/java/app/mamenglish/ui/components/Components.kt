@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
@@ -39,6 +40,15 @@ import app.mamenglish.ui.theme.WordStyle
 val LocalSettings = staticCompositionLocalOf { UserSettings() }
 val LocalSpeaker = staticCompositionLocalOf<Speaker?> { null }
 val LocalSound = staticCompositionLocalOf<SoundManager?> { null }
+
+/**
+ * The interface language as a [ExplainLang], for bilingual labels stored in content (course unit and
+ * lesson titles, category names). Explanations of learning content use the separate
+ * explanation-language setting instead.
+ */
+@Composable
+fun uiLang(): ExplainLang =
+    if (LocalConfiguration.current.locales.let { !it.isEmpty && it[0].language == "vi" }) ExplainLang.VI else ExplainLang.EN
 
 /** Returns a speak function bound to the user's accent and rate preferences. */
 @Composable

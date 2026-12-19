@@ -86,40 +86,53 @@ fun categoryLabel(c: PhonemeCategory) = when (c) {
     PhonemeCategory.Consonant -> R.string.ipa_consonants
 }
 
-private val PLACE_VI = mapOf(
-    "bilabial" to "hai môi", "labiodental" to "môi – răng", "dental" to "răng (lưỡi giữa hai răng)",
-    "alveolar" to "lợi (chân răng trên)", "postalveolar" to "sau lợi", "palatal" to "vòm cứng",
-    "velar" to "vòm mềm", "labial-velar" to "môi – vòm mềm", "glottal" to "thanh hầu",
+private val PLACE = mapOf(
+    "bilabial" to R.string.place_bilabial, "labiodental" to R.string.place_labiodental, "dental" to R.string.place_dental,
+    "alveolar" to R.string.place_alveolar, "postalveolar" to R.string.place_postalveolar, "palatal" to R.string.place_palatal,
+    "velar" to R.string.place_velar, "labial-velar" to R.string.place_labial_velar, "glottal" to R.string.place_glottal,
 )
-private val MANNER_VI = mapOf(
-    "plosive" to "âm tắc (bật)", "fricative" to "âm xát", "affricate" to "âm tắc – xát", "nasal" to "âm mũi",
-    "lateral" to "âm bên", "approximant" to "âm tiếp cận (lướt)",
+private val MANNER = mapOf(
+    "plosive" to R.string.manner_plosive, "fricative" to R.string.manner_fricative, "affricate" to R.string.manner_affricate,
+    "nasal" to R.string.manner_nasal, "lateral" to R.string.manner_lateral, "approximant" to R.string.manner_approximant,
 )
-private val HEIGHT_VI = mapOf(
-    "close" to "lưỡi cao (khép)", "near-close" to "lưỡi gần cao", "close-mid" to "lưỡi nửa cao",
-    "mid" to "lưỡi giữa", "open-mid" to "lưỡi nửa thấp", "near-open" to "lưỡi gần thấp", "open" to "lưỡi thấp (mở)",
+private val HEIGHT = mapOf(
+    "close" to R.string.height_close, "near-close" to R.string.height_near_close, "close-mid" to R.string.height_close_mid,
+    "mid" to R.string.height_mid, "open-mid" to R.string.height_open_mid, "near-open" to R.string.height_near_open, "open" to R.string.height_open,
 )
-private val BACK_VI = mapOf(
-    "front" to "trước", "near-front" to "gần trước", "central" to "giữa", "near-back" to "gần sau", "back" to "sau",
+private val BACK = mapOf(
+    "front" to R.string.back_front, "near-front" to R.string.back_near_front, "central" to R.string.back_central,
+    "near-back" to R.string.back_near_back, "back" to R.string.back_back,
 )
 
-/** Vietnamese classification line, e.g. "Phụ âm · răng · âm xát · vô thanh". */
-fun classificationVi(c: PhonemeClass): List<String> = when (c.type) {
+/** Classification chips in the interface language, e.g. "Consonant · place: teeth · fricative · voiceless". */
+@Composable
+fun classification(c: PhonemeClass): List<String> = when (c.type) {
     "consonant" -> listOfNotNull(
-        "Phụ âm",
-        PLACE_VI[c.place]?.let { "vị trí: $it" },
-        MANNER_VI[c.manner],
-        c.voiced?.let { if (it) "hữu thanh" else "vô thanh" },
+        stringResource(R.string.cls_consonant),
+        PLACE[c.place]?.let { stringResource(R.string.cls_place, stringResource(it)) },
+        MANNER[c.manner]?.let { stringResource(it) },
+        c.voiced?.let { stringResource(if (it) R.string.ipa_voiced else R.string.ipa_voiceless) },
     )
-    "diphthong" -> listOf("Nguyên âm đôi", "trượt từ /${c.start}/ sang /${c.end}/")
+    "diphthong" -> listOf(stringResource(R.string.cls_diphthong), stringResource(R.string.cls_glide, c.start.orEmpty(), c.end.orEmpty()))
     else -> listOfNotNull(
-        "Nguyên âm" + if (c.tense) " dài (căng)" else " ngắn",
-        HEIGHT_VI[c.height],
-        BACK_VI[c.backness]?.let { "phần $it của lưỡi" },
-        if (c.rounded == true) "tròn môi" else "không tròn môi",
-        if (c.rhotic) "có màu r (cong lưỡi)" else null,
+        stringResource(if (c.tense) R.string.cls_vowel_long else R.string.cls_vowel_short),
+        HEIGHT[c.height]?.let { stringResource(it) },
+        BACK[c.backness]?.let { stringResource(it) },
+        stringResource(if (c.rounded == true) R.string.cls_rounded else R.string.cls_unrounded),
+        if (c.rhotic) stringResource(R.string.cls_rhotic) else null,
     )
 }
+
+/** Articulator names for diagram labels and chips (diagram data carries positions, not text). */
+@Composable
+fun partLabel(key: String, fallback: String): String = PART_LABELS[key]?.let { stringResource(it) } ?: fallback
+
+private val PART_LABELS = mapOf(
+    "lips" to R.string.part_lips, "teeth" to R.string.part_teeth, "alveolar" to R.string.part_alveolar,
+    "hardPalate" to R.string.part_hard_palate, "velum" to R.string.part_velum, "tongueTip" to R.string.part_tongue_tip,
+    "tongueBody" to R.string.part_tongue_body, "tongueBack" to R.string.part_tongue_back, "nasal" to R.string.part_nasal,
+    "larynx" to R.string.part_larynx,
+)
 
 /** The example word with the letters spelling the target sound highlighted. */
 fun highlightedWord(e: LessonExample, color: Color): AnnotatedString = buildAnnotatedString {

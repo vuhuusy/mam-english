@@ -1,6 +1,5 @@
 package app.mamenglish.ui.review
 
-import android.text.format.DateUtils
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Button
 import androidx.compose.material.icons.rounded.Style
@@ -34,6 +33,7 @@ import app.mamenglish.platform.SoundManager
 import app.mamenglish.ui.components.LocalSound
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -41,6 +41,8 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.mamenglish.R
+import androidx.compose.ui.platform.LocalContext
+import app.mamenglish.ui.components.formatDue
 import app.mamenglish.ui.exercise.ExerciseView
 import java.time.Instant
 
@@ -104,7 +106,7 @@ private fun ReadyToStart(state: ReviewUiState, onChoose: (Int) -> Unit, onStart:
     ) {
         Icon(Icons.Rounded.Style, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(64.dp))
         Spacer(Modifier.height(12.dp))
-        Text(stringResource(R.string.review_due_count, state.dueCount), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+        Text(pluralStringResource(R.plurals.review_due_count, state.dueCount, state.dueCount), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
         Spacer(Modifier.height(20.dp))
         Text(stringResource(R.string.review_session_size), style = MaterialTheme.typography.titleSmall)
         Spacer(Modifier.height(8.dp))
@@ -119,7 +121,7 @@ private fun ReadyToStart(state: ReviewUiState, onChoose: (Int) -> Unit, onStart:
         }
         Spacer(Modifier.height(24.dp))
         Button(onClick = onStart, modifier = Modifier.fillMaxWidth()) {
-            Text(stringResource(R.string.review_start, effective))
+            Text(pluralStringResource(R.plurals.review_start, effective, effective))
         }
         Spacer(Modifier.height(8.dp))
         Text(
@@ -145,9 +147,7 @@ private fun EmptyOrDone(title: String, body: String, nextDue: Instant?) {
         Text(body, style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
         if (nextDue != null) {
             Spacer(Modifier.height(16.dp))
-            val relative = DateUtils.getRelativeTimeSpanString(
-                nextDue.toEpochMilli(), System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS,
-            ).toString()
+            val relative = formatDue(LocalContext.current.resources, nextDue.toEpochMilli(), System.currentTimeMillis())
             Text(
                 stringResource(R.string.review_next_due, relative),
                 style = MaterialTheme.typography.labelLarge,

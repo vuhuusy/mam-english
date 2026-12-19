@@ -1,5 +1,10 @@
 package app.mamenglish.ui.settings
 
+import app.mamenglish.platform.AppLocale
+import app.mamenglish.platform.AppLanguage
+import android.content.ContextWrapper
+import android.content.Context
+import android.app.Activity
 import android.net.Uri
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -56,6 +61,8 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import app.mamenglish.BuildConfig
 import app.mamenglish.R
+import app.mamenglish.widget.updateStudyWidgets
+import app.mamenglish.MamApp
 import app.mamenglish.container
 import app.mamenglish.data.content.ExplainLang
 import app.mamenglish.data.settings.Accent
@@ -98,6 +105,12 @@ class SettingsViewModel(
     }
 }
 
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(onBack: () -> Unit, vm: SettingsViewModel = viewModel(factory = SettingsViewModel.Factory)) {
@@ -116,6 +129,25 @@ fun SettingsScreen(onBack: () -> Unit, vm: SettingsViewModel = viewModel(factory
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
+            // Interface language (Android resources) is separate from the explanation language below,
+            // which only chooses Vietnamese or English for meanings and tips in learning content.
+            val activity = LocalContext.current.findActivity()
+            val appLang = remember(activity) { activity?.let { AppLocale.current(it) } ?: AppLanguage.EN }
+            Section(stringResource(R.string.settings_app_lang), stringResource(R.string.settings_app_lang_body)) {
+                Segmented(
+                    // Language names are shown in their own language so either can always be found.
+                    options = listOf(AppLanguage.VI to "Tiếng Việt", AppLanguage.EN to "English"),
+                    selected = appLang,
+                    onSelect = { lang ->
+                        activity?.let { a ->
+                            // Re-render home-screen widgets in the new language (outlives the activity).
+                            val app = a.applicationContext
+                            AppLocale.set(a, lang) // stores the choice first, then applies/recreates
+                            (a.application as MamApp).container.appScope.launch { updateStudyWidgets(app) }
+                        }
+                    },
+                )
+            }
             Section(stringResource(R.string.settings_explain_lang), stringResource(R.string.settings_explain_lang_body)) {
                 Segmented(
                     options = listOf(ExplainLang.VI to "Tiếng Việt", ExplainLang.EN to "English"),
@@ -166,7 +198,7 @@ fun SettingsScreen(onBack: () -> Unit, vm: SettingsViewModel = viewModel(factory
             MethodsCard()
             LicenseCard()
             Text(
-                "Mầm English ${BuildConfig.VERSION_NAME}",
+                stringResource(R.string.app_version, BuildConfig.VERSION_NAME),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -312,8 +344,7 @@ private const val SOURCE_URL = "https://github.com/vuhuusy/mam-english/blob/main
 
 @Composable
 private fun MethodsCard() {
-    val lang = LocalSettings.current.explainLang
-    val items = if (lang == ExplainLang.VI) R.array.methods_vi else R.array.methods_en
+    val items = R.array.methods
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.tertiaryContainer)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.settings_methods), style = MaterialTheme.typography.titleMedium)

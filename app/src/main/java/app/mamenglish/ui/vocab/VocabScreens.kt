@@ -1,5 +1,6 @@
 package app.mamenglish.ui.vocab
 
+import app.mamenglish.ui.components.uiLang
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -44,6 +45,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -171,7 +173,7 @@ fun VocabScreen(
                             Text(cp.category.emoji, style = MaterialTheme.typography.headlineSmall)
                             Spacer(Modifier.width(14.dp))
                             Column(Modifier.weight(1f)) {
-                                Text(cp.category.name.pick(lang), style = MaterialTheme.typography.titleMedium)
+                                Text(cp.category.name.pick(uiLang()), style = MaterialTheme.typography.titleMedium)
                                 Spacer(Modifier.height(6.dp))
                                 LinearProgressIndicator(
                                     progress = { cp.learned.toFloat() / cp.total.coerceAtLeast(1) },
@@ -223,7 +225,7 @@ fun VocabListScreen(
                 title = {
                     Column {
                         Text(
-                            listOfNotNull(state.category?.emoji, state.category?.name?.pick(lang)).joinToString(" "),
+                            listOfNotNull(state.category?.emoji, state.category?.name?.pick(uiLang())).joinToString(" "),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -277,7 +279,7 @@ fun VocabListScreen(
                     androidx.compose.material3.OutlinedButton(
                         onClick = { onPractice(learnedHere.shuffled().take(10).joinToString(",") { it.id }) },
                         modifier = Modifier.fillMaxWidth(),
-                    ) { Text(stringResource(R.string.list_practice_learned, minOf(10, learnedHere.size))) }
+                    ) { Text(minOf(10, learnedHere.size).let { n -> pluralStringResource(R.plurals.list_practice_learned, n, n) }) }
                 }
             }
             items(state.items, key = { it.id }) { item ->

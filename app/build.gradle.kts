@@ -24,6 +24,9 @@ android {
     defaultConfig {
         applicationId = "app.mamenglish"
         minSdk = 26
+        // Only the app's two UI languages: drops unused library translations so every screen,
+        // including system/library strings, is consistently English or Vietnamese.
+        resourceConfigurations += listOf("en", "vi")
         targetSdk = 35
         versionCode = (secret("MAM_VERSION_CODE") ?: "1").toInt()
         versionName = secret("MAM_VERSION_NAME")?.removePrefix("v")?.takeIf { it.isNotBlank() } ?: "0.1.0"

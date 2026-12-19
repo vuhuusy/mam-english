@@ -49,6 +49,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -56,6 +57,9 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.mamenglish.R
+import app.mamenglish.data.content.ExplainLang
+import app.mamenglish.ui.components.LocalSettings
+import app.mamenglish.ui.components.uiLang
 import app.mamenglish.data.content.DiagramSet
 import app.mamenglish.data.content.IpaChart
 import app.mamenglish.data.content.Phoneme
@@ -80,7 +84,8 @@ fun PhonemeScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(p?.lesson?.name ?: "/${vm.symbol}/", maxLines = 1) },
+                // Lesson names are Vietnamese content; the English UI titles the page with the symbol.
+                title = { Text(p?.lesson?.name?.takeIf { uiLang() == ExplainLang.VI } ?: "/${vm.symbol}/", maxLines = 1) },
                 navigationIcon = {
                     IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.action_back)) }
                 },
@@ -92,6 +97,7 @@ fun PhonemeScreen(
             return@Scaffold
         }
         val lesson = p.lesson
+        val uiLangEn = uiLang() == ExplainLang.EN
         LazyColumn(
             Modifier.fillMaxSize().padding(padding),
             contentPadding = PaddingValues(16.dp),
@@ -99,13 +105,14 @@ fun PhonemeScreen(
         ) {
             item(key = "header") { Header(p, lesson, state.status(p.symbol), state) }
             if (lesson == null) {
-                item { Text(p.tip.vi) }
+                item { Text(p.tip.pick(LocalSettings.current.explainLang)) }
                 return@LazyColumn
             }
             item(key = "diagram") { state.diagrams?.let { DiagramSection(p, lesson, it) } }
             chart.voicingPartner(p.symbol)?.let { partner ->
                 item(key = "voicing") { VoicingCompare(p, chart, state.diagrams, partner, onOpenPhoneme) }
             }
+            if (uiLangEn) item(key = "vinote") { ViContentNote() }
             item(key = "guide") { GuideSection(lesson) }
             item(key = "examples") { ExamplesSection(p, lesson, chart) }
             item(key = "mistakes") { MistakesSection(lesson, onOpenPhoneme) }
@@ -139,7 +146,7 @@ private fun Header(p: Phoneme, lesson: PhonemeLesson?, status: PhonemeStatus, st
                 }
                 state.record(p.symbol)?.takeIf { it.attempts > 0 }?.let { r ->
                     Text(
-                        stringResource(R.string.phoneme_accuracy, (r.accuracy * 100).roundToInt(), r.attempts),
+                        pluralStringResource(R.plurals.phoneme_accuracy, r.attempts, (r.accuracy * 100).roundToInt(), r.attempts),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -148,7 +155,7 @@ private fun Header(p: Phoneme, lesson: PhonemeLesson?, status: PhonemeStatus, st
         }
         lesson?.let { l ->
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                classificationVi(l.cls).forEach { Pill(it) }
+                classification(l.cls).forEach { Pill(it) }
             }
         }
         // Audio: TTS cannot voice an isolated phoneme reliably, so the sound is heard inside a word.
@@ -214,7 +221,7 @@ private fun DiagramSection(p: Phoneme, lesson: PhonemeLesson, set: DiagramSet) {
                     FilterChip(
                         selected = selected == key || (selected == null && key in d.focus),
                         onClick = { selected = if (selected == key) null else key },
-                        label = { Text(set.labels.getValue(key).vi) },
+                        label = { Text(partLabel(key, set.labels.getValue(key).vi)) },
                     )
                 }
             }
@@ -370,6 +377,16 @@ private fun PracticeSection(p: Phoneme, chart: IpaChart, onOpenContrast: (String
             }
         }
     }
+}
+
+/** Shown in the English UI above Vietnamese-only explanatory content. */
+@Composable
+fun ViContentNote() {
+    Text(
+        stringResource(R.string.content_vi_note),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
 @Composable

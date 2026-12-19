@@ -1,7 +1,6 @@
 package app.mamenglish.widget
 
 import android.content.Context
-import android.text.format.DateUtils
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -49,12 +48,30 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import app.mamenglish.R
+import app.mamenglish.ui.components.formatDue
+import app.mamenglish.platform.AppLocale
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.CompositionLocalProvider
 import app.mamenglish.data.content.ExplainLang
 import app.mamenglish.ui.theme.DarkColors
 import app.mamenglish.ui.theme.LightColors
 
 /** Brand colours for widgets (follows light/dark mode; not wallpaper colours, to stay recognisable). */
 private val WidgetColors = ColorProviders(light = LightColors, dark = DarkColors)
+
+/**
+ * Localized resources for widget text. Widgets render in the app process from a non-activity context,
+ * so the in-app language is applied explicitly; the context is rebuilt when widgets are refreshed
+ * (e.g. after a language change).
+ */
+private val LocalStrings = staticCompositionLocalOf<Context> { error("no strings") }
+
+@Composable
+private fun Localized(context: Context, content: @Composable () -> Unit) {
+    val refresh = currentState(REFRESH) ?: 0
+    val res = remember(refresh) { AppLocale.localized(context) }
+    CompositionLocalProvider(LocalStrings provides res) { content() }
+}
 
 @Composable
 private fun WidgetSurface(modifier: GlanceModifier = GlanceModifier, content: @Composable () -> Unit) {
@@ -80,7 +97,7 @@ class ReviewWidget : GlanceAppWidget() {
             val refresh = currentState(REFRESH) ?: 0
             var stats by remember { mutableStateOf(initial) }
             LaunchedEffect(refresh) { if (refresh != 0) stats = WidgetData.stats(context) }
-            ReviewContent(stats)
+            Localized(context) { ReviewContent(stats) }
         }
     }
 
@@ -93,10 +110,11 @@ class ReviewWidget : GlanceAppWidget() {
 @Composable
 private fun ReviewContent(s: WidgetStats) {
     val context = LocalContext.current
+    val res = LocalStrings.current
     val wide = LocalSize.current.width >= ReviewWidget.WIDE.width
     WidgetSurface(GlanceModifier.clickable(open(context, DeepLink.REVIEW))) {
         Text(
-            context.getString(R.string.widget_streak, s.streak),
+            res.resources.getQuantityString(R.plurals.widget_streak, s.streak, s.streak),
             style = TextStyle(color = GlanceTheme.colors.secondary, fontSize = 13.sp, fontWeight = FontWeight.Medium),
         )
         Row(verticalAlignment = Alignment.CenterVertically, modifier = GlanceModifier.fillMaxWidth()) {
@@ -106,13 +124,13 @@ private fun ReviewContent(s: WidgetStats) {
                     style = TextStyle(color = GlanceTheme.colors.primary, fontSize = 36.sp, fontWeight = FontWeight.Bold),
                 )
                 Text(
-                    context.getString(if (s.due > 0) R.string.widget_due else R.string.widget_none_due),
+                    res.getString(if (s.due > 0) R.string.widget_due else R.string.widget_none_due),
                     style = TextStyle(color = GlanceTheme.colors.onSurface, fontSize = 13.sp),
                     maxLines = 2,
                 )
                 if (s.due == 0 && s.nextDue != null) {
                     Text(
-                        DateUtils.getRelativeTimeSpanString(s.nextDue.toEpochMilli(), System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS).toString(),
+                        formatDue(res.resources, s.nextDue.toEpochMilli(), System.currentTimeMillis()),
                         style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 12.sp),
                     )
                 }
@@ -121,12 +139,12 @@ private fun ReviewContent(s: WidgetStats) {
                 Spacer(GlanceModifier.width(8.dp))
                 Column(horizontalAlignment = Alignment.End) {
                     Text(
-                        context.getString(R.string.widget_learned, s.learned, s.cards),
+                        res.getString(R.string.widget_learned, s.learned, s.cards),
                         style = TextStyle(color = GlanceTheme.colors.onSurfaceVariant, fontSize = 12.sp),
                     )
                     Spacer(GlanceModifier.height(6.dp))
                     Button(
-                        text = context.getString(if (s.due > 0) R.string.action_review_now else R.string.widget_learn_new),
+                        text = res.getString(if (s.due > 0) R.string.action_review_now else R.string.widget_learn_new),
                         onClick = open(context, if (s.due > 0) DeepLink.REVIEW else DeepLink.VOCAB),
                     )
                 }
@@ -155,7 +173,7 @@ class WordWidget : GlanceAppWidget() {
             LaunchedEffect(offset, refresh) {
                 if (offset != initialOffset || refresh != 0) word = WidgetData.wordOfDay(context, offset)
             }
-            WordContent(word)
+            Localized(context) { WordContent(word) }
         }
     }
 }
@@ -170,8 +188,9 @@ class NextWordAction : ActionCallback {
 @Composable
 private fun WordContent(w: WordOfDay?) {
     val context = LocalContext.current
+    val res = LocalStrings.current
     if (w == null) {
-        WidgetSurface { Text(context.getString(R.string.widget_word_loading), style = TextStyle(color = GlanceTheme.colors.onSurface)) }
+        WidgetSurface { Text(res.getString(R.string.widget_word_loading), style = TextStyle(color = GlanceTheme.colors.onSurface)) }
         return
     }
     val item = w.item
@@ -179,12 +198,12 @@ private fun WordContent(w: WordOfDay?) {
     WidgetSurface(GlanceModifier.clickable(open(context, DeepLink.ITEM, item.id))) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = GlanceModifier.fillMaxWidth()) {
             Text(
-                context.getString(R.string.widget_word_title, item.level),
+                res.getString(R.string.widget_word_title, item.level),
                 style = TextStyle(color = GlanceTheme.colors.secondary, fontSize = 12.sp, fontWeight = FontWeight.Medium),
                 modifier = GlanceModifier.defaultWeight(),
             )
             Text(
-                context.getString(R.string.widget_next_word),
+                res.getString(R.string.widget_next_word),
                 style = TextStyle(color = GlanceTheme.colors.primary, fontSize = 12.sp, fontWeight = FontWeight.Bold),
                 modifier = GlanceModifier.clickable(actionRunCallback<NextWordAction>()).padding(4.dp),
             )
@@ -217,19 +236,20 @@ class WordWidgetReceiver : GlanceAppWidgetReceiver() {
 
 class ShortcutsWidget : GlanceAppWidget() {
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        provideContent { ShortcutsContent() }
+        provideContent { Localized(context) { ShortcutsContent() } }
     }
 }
 
 @Composable
 private fun ShortcutsContent() {
     val context = LocalContext.current
+    val res = LocalStrings.current
     WidgetSurface {
         Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Shortcut("📘", context.getString(R.string.tab_learn), open(context, DeepLink.LEARN), GlanceModifier.defaultWeight())
-            Shortcut("🔁", context.getString(R.string.tab_review), open(context, DeepLink.REVIEW), GlanceModifier.defaultWeight())
-            Shortcut("🔤", context.getString(R.string.tab_vocab), open(context, DeepLink.VOCAB), GlanceModifier.defaultWeight())
-            Shortcut("🔎", context.getString(R.string.tab_dictionary), open(context, DeepLink.DICTIONARY), GlanceModifier.defaultWeight())
+            Shortcut("📘", res.getString(R.string.tab_learn), open(context, DeepLink.LEARN), GlanceModifier.defaultWeight())
+            Shortcut("🔁", res.getString(R.string.tab_review), open(context, DeepLink.REVIEW), GlanceModifier.defaultWeight())
+            Shortcut("🔤", res.getString(R.string.tab_vocab), open(context, DeepLink.VOCAB), GlanceModifier.defaultWeight())
+            Shortcut("🔎", res.getString(R.string.tab_dictionary), open(context, DeepLink.DICTIONARY), GlanceModifier.defaultWeight())
         }
     }
 }
@@ -249,10 +269,10 @@ class ShortcutsWidgetReceiver : GlanceAppWidgetReceiver() {
 /** Bumped to make running widget sessions reload their data. */
 private val REFRESH = intPreferencesKey("refresh")
 
-/** Refresh data-driven widgets after study activity. */
+/** Refresh widgets after study activity or a language change. */
 suspend fun updateStudyWidgets(context: Context) {
     val manager = GlanceAppWidgetManager(context)
-    for (widget in listOf(ReviewWidget(), WordWidget())) {
+    for (widget in listOf(ReviewWidget(), WordWidget(), ShortcutsWidget())) {
         for (id in manager.getGlanceIds(widget.javaClass)) {
             updateAppWidgetState(context, id) { it[REFRESH] = ((it[REFRESH] ?: 0) + 1) % 1_000_000 }
             widget.update(context, id)

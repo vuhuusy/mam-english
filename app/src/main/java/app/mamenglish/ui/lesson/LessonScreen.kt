@@ -1,5 +1,6 @@
 package app.mamenglish.ui.lesson
 
+import app.mamenglish.ui.components.uiLang
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -39,6 +40,7 @@ import app.mamenglish.platform.SoundManager
 import app.mamenglish.ui.components.LocalSound
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -66,9 +68,16 @@ fun LessonScreen(onClose: () -> Unit, vm: LessonViewModel = viewModel(factory = 
                 },
                 title = {
                     Column {
-                        Text(state.lesson?.title?.pick(lang).orEmpty(), style = MaterialTheme.typography.titleMedium)
+                        Text(state.lesson?.title?.pick(uiLang()).orEmpty(), style = MaterialTheme.typography.titleMedium)
+                        state.vocabLevel?.let { lv ->
+                            Text(
+                                if (lv.isEmpty()) stringResource(R.string.lesson_vocab_all) else stringResource(R.string.lesson_vocab_level, lv),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                         state.unitTitle?.let {
-                            Text(it.pick(lang), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(it.pick(uiLang()), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                 },
@@ -191,7 +200,7 @@ private fun Summary(state: LessonUiState, onClose: () -> Unit) {
         Text(stringResource(R.string.lesson_done_score, state.scorePercent), style = MaterialTheme.typography.titleLarge)
         Spacer(Modifier.height(8.dp))
         Text(
-            stringResource(R.string.lesson_done_body, state.words.size),
+            pluralStringResource(R.plurals.lesson_done_body, state.words.size, state.words.size),
             style = MaterialTheme.typography.bodyLarge,
             textAlign = TextAlign.Center,
         )

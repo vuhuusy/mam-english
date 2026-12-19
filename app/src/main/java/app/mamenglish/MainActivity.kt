@@ -1,5 +1,6 @@
 package app.mamenglish
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -14,6 +15,7 @@ import app.mamenglish.ui.components.LocalSettings
 import app.mamenglish.ui.components.LocalSound
 import app.mamenglish.ui.components.LocalSpeaker
 import app.mamenglish.ui.navigation.MamNavHost
+import app.mamenglish.platform.AppLocale
 import app.mamenglish.ui.theme.MamTheme
 import app.mamenglish.widget.DeepLink
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,11 +24,16 @@ class MainActivity : ComponentActivity() {
     /** Destination requested by a widget tap; consumed once by the nav host. */
     private val deepLink = MutableStateFlow<Pair<String, String?>?>(null)
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocale.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val container = (application as MamApp).container
+        AppLocale.sync(this)
         if (savedInstanceState == null) handle(intent)
         setContent {
             val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = UserSettings())

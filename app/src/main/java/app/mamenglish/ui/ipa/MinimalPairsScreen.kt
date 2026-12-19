@@ -40,6 +40,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.mamenglish.R
+import app.mamenglish.data.content.ExplainLang
+import app.mamenglish.ui.components.uiLang
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -139,7 +141,7 @@ fun ContrastScreen(
                         ) {
                             Column(Modifier.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                                 Text("/$sym/", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
-                                state.chart?.phoneme(sym)?.lesson?.name?.let { Text(it, style = MaterialTheme.typography.labelMedium) }
+                                state.chart?.phoneme(sym)?.lesson?.name?.takeIf { uiLang() == ExplainLang.VI }?.let { Text(it, style = MaterialTheme.typography.labelMedium) }
                                 if (d != null) {
                                     DiagramCanvas(set.base + d.side, set.viewBox, stringResource(R.string.diagram_side_desc, sym), highlight = d.focus.toSet())
                                     DiagramCanvas(d.front, set.frontViewBox, stringResource(R.string.diagram_front_desc, sym))

@@ -66,6 +66,9 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.toRoute
 import app.mamenglish.R
+import app.mamenglish.ui.components.uiLang
+import androidx.compose.ui.platform.LocalContext
+import app.mamenglish.ui.components.formatDue
 import app.mamenglish.container
 import app.mamenglish.data.db.CardEntity
 import app.mamenglish.data.dictionary.pack.DictEntry
@@ -244,6 +247,7 @@ fun WordDetailScreen(
         }
         val item = d.item
         val accent = MaterialTheme.colorScheme.primary
+        val uiLangEn = uiLang() == app.mamenglish.data.content.ExplainLang.EN
         LazyColumn(
             Modifier.fillMaxSize().padding(padding),
             contentPadding = PaddingValues(16.dp),
@@ -278,6 +282,11 @@ fun WordDetailScreen(
                             senses.take(8).forEach { (p, g) -> MeaningRow(p, g) }
                         }
                     }
+                }
+            }
+            if (uiLangEn && (d.family != null || d.synonyms != null || d.confusables.isNotEmpty())) {
+                item(key = "vinote") {
+                    Text(stringResource(R.string.content_vi_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             if (d.collocations.isNotEmpty()) {
@@ -399,7 +408,7 @@ private fun Header(d: WordDetail, state: WordDetailState, onOpenDictionary: (Str
             Text(stringResource(status), style = MaterialTheme.typography.labelLarge, modifier = Modifier.weight(1f))
             card?.takeIf { it.reps > 0 }?.let {
                 Text(
-                    stringResource(R.string.word_next_due, android.text.format.DateUtils.getRelativeTimeSpanString(it.dueAt, Instant.now().toEpochMilli(), 60_000L).toString()),
+                    stringResource(R.string.word_next_due, formatDue(LocalContext.current.resources, it.dueAt, Instant.now().toEpochMilli())),
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -440,8 +449,8 @@ private fun PronunciationRow(label: String, ipa: String?, speak: (slow: Boolean)
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(label, style = MaterialTheme.typography.labelLarge, modifier = Modifier.width(32.dp))
         Text(ipa ?: "—", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
-        IconButton(onClick = { speak(false) }) { Icon(Icons.AutoMirrored.Rounded.VolumeUp, stringResource(R.string.action_listen) + " $label") }
-        IconButton(onClick = { speak(true) }) { Icon(Icons.Rounded.SlowMotionVideo, stringResource(R.string.action_listen_slow) + " $label") }
+        IconButton(onClick = { speak(false) }) { Icon(Icons.AutoMirrored.Rounded.VolumeUp, stringResource(R.string.cd_listen_accent, label)) }
+        IconButton(onClick = { speak(true) }) { Icon(Icons.Rounded.SlowMotionVideo, stringResource(R.string.cd_listen_slow_accent, label)) }
     }
 }
 

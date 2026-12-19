@@ -1,5 +1,6 @@
 package app.mamenglish.ui.vocab
 
+import app.mamenglish.ui.components.uiLang
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -44,6 +45,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
@@ -306,7 +308,7 @@ fun VocabCollectionScreen(
                             ) {
                                 Icon(Icons.Rounded.FitnessCenter, null)
                                 Spacer(Modifier.width(6.dp))
-                                Text(stringResource(R.string.coll_practice, minOf(10, state.items.size)))
+                                Text(minOf(10, state.items.size).let { n -> pluralStringResource(R.plurals.coll_practice, n, n) })
                             }
                         }
                     } else {
@@ -358,7 +360,7 @@ data class VocabStats(
     val streak: Int = 0,
     val dimensions: List<LogStat> = emptyList(),
     val byLevel: List<Pair<String, Int>> = emptyList(),
-    val byTopic: List<Pair<String, Int>> = emptyList(),
+    val byTopic: List<Pair<app.mamenglish.data.content.Bilingual, Int>> = emptyList(),
 )
 
 class VocabStatsViewModel(
@@ -373,7 +375,7 @@ class VocabStatsViewModel(
         combine(prefs.saved, prefs.encountered) { s, e -> s to e },
         study.observeLogStats(now.minus(Duration.ofDays(30))),
         study.observeActivitySince(now.minus(Duration.ofDays(400))),
-        flow { emit(vocab.index().associateBy { it.id } to vocab.categories(app.mamenglish.data.vocab.VocabGroup.TOPIC).associate { it.id to it.name.vi }) },
+        flow { emit(vocab.index().associateBy { it.id } to vocab.categories(app.mamenglish.data.vocab.VocabGroup.TOPIC).associate { it.id to it.name }) },
     ) { cards, (saved, seen), logs, activity, (index, topics) ->
         val t = Instant.now().toEpochMilli()
         val started = cards.filter { it.reps > 0 }
@@ -390,7 +392,7 @@ class VocabStatsViewModel(
             streak = Streak.current(activity.map(Instant::ofEpochMilli), LocalDate.now(), ZoneId.systemDefault()),
             dimensions = logs.sortedByDescending { it.total },
             byLevel = started.groupingBy { index[it.wordId]?.level ?: "A1" }.eachCount().toSortedMap().toList(),
-            byTopic = started.mapNotNull { index[it.wordId]?.topic }.groupingBy { topics[it] ?: it }.eachCount()
+            byTopic = started.mapNotNull { index[it.wordId]?.topic }.groupingBy { topics[it] ?: app.mamenglish.data.content.Bilingual(it, it) }.eachCount()
                 .entries.sortedByDescending { it.value }.take(6).map { it.key to it.value },
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
@@ -465,7 +467,8 @@ fun VocabStatsScreen(onBack: () -> Unit, vm: VocabStatsViewModel = viewModel(fac
                 item {
                     Text(stringResource(R.string.stats_by_topic), style = MaterialTheme.typography.titleMedium)
                     val max = st.byTopic.maxOf { it.second }
-                    st.byTopic.forEach { (t, n) -> StatBar(t, n, max) }
+                    val lang = uiLang()
+                    st.byTopic.forEach { (t, n) -> StatBar(t.pick(lang), n, max) }
                 }
             }
         }

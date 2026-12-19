@@ -45,6 +45,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.input.ImeAction
@@ -319,7 +320,7 @@ private fun TaskBody(state: PracticeState, t: VocabTask, vm: VocabPracticeViewMo
         VocabActivity.FillBlank -> {
             Text(t.sentence.orEmpty(), style = MaterialTheme.typography.headlineSmall)
             t.translation?.takeIf { it.isNotBlank() }?.let { Text(it, fontStyle = FontStyle.Italic, style = MaterialTheme.typography.bodyMedium) }
-            Text(stringResource(R.string.fill_hint, t.answer.first().toString(), t.answer.length), style = MaterialTheme.typography.labelLarge)
+            Text(pluralStringResource(R.plurals.fill_hint, t.answer.length, t.answer.first().toString(), t.answer.length), style = MaterialTheme.typography.labelLarge)
             var text by rememberSaveable(state.index) { mutableStateOf("") }
             OutlinedTextField(
                 value = text,
