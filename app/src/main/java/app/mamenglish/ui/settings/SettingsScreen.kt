@@ -110,7 +110,7 @@ private tailrec fun Context.findActivity(): Activity? = when (this) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(onBack: () -> Unit, vm: SettingsViewModel = viewModel(factory = SettingsViewModel.Factory)) {
+fun SettingsScreen(onBack: () -> Unit, onOpenAssessment: () -> Unit = {}, vm: SettingsViewModel = viewModel(factory = SettingsViewModel.Factory)) {
     val s = LocalSettings.current
     Scaffold(
         topBar = {
@@ -126,7 +126,7 @@ fun SettingsScreen(onBack: () -> Unit, vm: SettingsViewModel = viewModel(factory
             Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
-            AccountSettings()
+            AccountSettings(onOpenAssessment = onOpenAssessment)
             // Interface language (Android resources) is separate from the explanation language below,
             // which only chooses Vietnamese or English for meanings and tips in learning content.
             val activity = LocalContext.current.findActivity()

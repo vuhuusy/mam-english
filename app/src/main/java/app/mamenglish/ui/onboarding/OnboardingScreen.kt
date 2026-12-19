@@ -207,7 +207,7 @@ private fun MinutesStep(selected: Int, onMinutes: (Int) -> Unit, onBack: () -> U
 private fun TestIntro(loading: Boolean, actions: OnboardingActions) {
     StepHeader(3, stringResource(R.string.onb_test_title), stringResource(R.string.onb_test_body), actions.onBack)
     Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
-        listOf(R.string.onb_test_point_1, R.string.onb_test_point_2, R.string.onb_test_point_3).forEach {
+        listOf(R.string.onb_test_point_1, R.string.onb_test_point_2, R.string.onb_test_point_3, R.string.onb_test_point_4).forEach {
             Row(verticalAlignment = Alignment.Top) {
                 Box(Modifier.padding(top = 7.dp).size(8.dp).clip(CircleShape).background(MamTheme.growth.leaf))
                 Spacer(Modifier.width(Space.md))
@@ -246,7 +246,8 @@ private fun TestItem(item: PlacementItem, answered: Int, total: Int, picked: Int
             when (item.skill) {
                 Skill.VOCAB -> R.string.onb_q_vocab
                 Skill.GRAMMAR -> R.string.onb_q_grammar
-                Skill.LISTENING -> R.string.onb_q_listening
+                Skill.LISTENING -> if (item.speak?.contains(' ') == true) R.string.onb_q_listening_sentence else R.string.onb_q_listening
+                Skill.READING -> R.string.onb_q_reading
             },
         ),
         style = MaterialTheme.typography.titleMedium,
@@ -263,6 +264,13 @@ private fun TestItem(item: PlacementItem, answered: Int, total: Int, picked: Int
         }
         Skill.VOCAB -> Text(item.prompt, style = WordStyle, color = MaterialTheme.colorScheme.primary)
         Skill.GRAMMAR -> Text(item.prompt, style = MaterialTheme.typography.headlineSmall)
+        Skill.READING -> {
+            Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) {
+                Text(item.text.orEmpty(), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(Space.lg))
+            }
+            Spacer(Modifier.height(Space.md))
+            Text(item.prompt, style = MaterialTheme.typography.titleMedium)
+        }
     }
     Spacer(Modifier.height(Space.xl))
     // Select, then confirm: no right/wrong is shown during the test, so a mis-tap must be fixable.
@@ -287,37 +295,25 @@ private fun TestItem(item: PlacementItem, answered: Int, total: Int, picked: Int
 @Composable
 private fun ResultStep(state: OnboardingState, onFinish: () -> Unit) {
     val result = state.result ?: return
-    Spacer(Modifier.height(Space.xl))
+    val minutes = state.minutes
+    val perSession = app.mamenglish.data.account.LearnerProfile(dailyMinutes = minutes).newPerSession
+    val assessment = androidx.compose.runtime.remember(result, minutes) {
+        app.mamenglish.domain.placement.Assessor.assess(result.level, result.skillLevels, result.vocabSize, result.grammarGaps, minutes, perSession)
+    }
+    Spacer(Modifier.height(Space.lg))
     Text(
         stringResource(if (state.beginner) R.string.onb_result_beginner_title else R.string.onb_result_title),
         style = MaterialTheme.typography.titleMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
-    Spacer(Modifier.height(Space.sm))
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            Modifier.size(72.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(levelBadge(result.level), style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.onPrimaryContainer)
-        }
-        Spacer(Modifier.width(Space.lg))
-        Text(stringResource(levelName(result.level)), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f).semantics { heading() })
-    }
-    Spacer(Modifier.height(Space.lg))
-    Text(stringResource(levelBody(result.level)), style = MaterialTheme.typography.bodyLarge)
-    if (result.skillLevels.isNotEmpty()) {
-        Spacer(Modifier.height(Space.xl))
-        Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
-            listOf(Skill.VOCAB to R.string.skill_vocab, Skill.GRAMMAR to R.string.skill_grammar, Skill.LISTENING to R.string.skill_listening).forEach { (skill, label) ->
-                val lv = result.skillLevels[skill] ?: return@forEach
-                Row(Modifier.fillMaxWidth().heightIn(min = 40.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(label), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                    Text(levelBadge(lv), style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
-                }
-            }
-        }
-    }
+    Spacer(Modifier.height(Space.md))
+    AssessmentReport(
+        a = assessment,
+        goal = state.goal,
+        dailyMinutes = minutes,
+        newPerSession = perSession,
+        score = if (state.beginner) null else TestScore(result.correct, result.answered),
+    )
     Spacer(Modifier.height(Space.xxl))
     Button(onClick = onFinish, enabled = !state.saving, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
         Text(stringResource(R.string.onb_result_start))
@@ -343,9 +339,3 @@ fun levelName(level: Level): Int = when (level) {
     Level.C1 -> R.string.plevel_c1
 }
 
-private fun levelBody(level: Level): Int = when (level) {
-    Level.A0 -> R.string.plevel_a0_body
-    Level.A1 -> R.string.plevel_a1_body
-    Level.A2 -> R.string.plevel_a2_body
-    else -> R.string.plevel_b1plus_body
-}

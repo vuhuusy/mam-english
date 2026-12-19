@@ -139,6 +139,12 @@ class OnboardingViewModel(
                     placementVocab = per.vocab,
                     placementListening = per.listening,
                     placementGrammar = per.grammar,
+                    placementReading = result.skillScores[Skill.READING],
+                    skillLevels = result.skillLevels.mapKeys { e -> e.key.name },
+                    vocabSize = if (s.beginner) null else result.vocabSize,
+                    grammarGaps = result.grammarGaps,
+                    placementCorrect = if (s.beginner) null else result.correct,
+                    placementAnswered = if (s.beginner) null else result.answered,
                     lastLevelChange = null,
                 )
             }

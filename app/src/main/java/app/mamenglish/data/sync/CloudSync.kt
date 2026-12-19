@@ -248,7 +248,9 @@ class CloudSync(
 
         fun LearnerProfile.toMap() = mapOf(
             "goal" to goal?.name, "minutes" to dailyMinutes, "level" to level?.name, "placedAt" to placementAt,
-            "pv" to placementVocab, "pl" to placementListening, "pg" to placementGrammar,
+            "pv" to placementVocab, "pl" to placementListening, "pg" to placementGrammar, "pr" to placementReading,
+            "skills" to skillLevels.takeIf { it.isNotEmpty() }?.let(ProfileRepository::encodeSkills), "vs" to vocabSize,
+            "gaps" to grammarGaps, "pc" to placementCorrect, "pa" to placementAnswered,
             "change" to lastLevelChange?.let(ProfileRepository::encodeChange), "adapted" to adaptedOnDay, "updatedAt" to updatedAt,
         )
         fun profileOf(m: Map<String, Any?>): LearnerProfile = LearnerProfile(
@@ -259,6 +261,12 @@ class CloudSync(
             placementVocab = m["pv"].int(),
             placementListening = m["pl"].int(),
             placementGrammar = m["pg"].int(),
+            placementReading = m["pr"].int(),
+            skillLevels = (m["skills"] as? String)?.let(ProfileRepository::decodeSkills).orEmpty(),
+            vocabSize = m["vs"].int(),
+            grammarGaps = (m["gaps"] as? List<*>)?.filterIsInstance<String>().orEmpty(),
+            placementCorrect = m["pc"].int(),
+            placementAnswered = m["pa"].int(),
             lastLevelChange = (m["change"] as? String)?.let(ProfileRepository::decodeChange),
             adaptedOnDay = m["adapted"].long(),
             updatedAt = m["updatedAt"].long() ?: 0,

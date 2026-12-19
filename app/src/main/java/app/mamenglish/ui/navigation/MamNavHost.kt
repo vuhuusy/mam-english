@@ -66,6 +66,7 @@ import kotlin.reflect.KClass
 @Serializable object IpaRoute
 @Serializable object DictionaryRoute
 @Serializable object SettingsRoute
+@Serializable object AssessmentRoute
 @Serializable object MinimalPairsRoute
 @Serializable data class PhonemeRoute(val symbol: String)
 @Serializable object VowelChartRoute
@@ -234,7 +235,8 @@ fun MamNavHost(deepLink: Pair<String, String?>? = null, onDeepLinkHandled: () ->
                     onOpenWord = { nav.navigate(DictEntryRoute(word = it)) },
                 )
             }
-            composable<SettingsRoute> { SettingsScreen(onBack = nav::navigateUp) }
+            composable<SettingsRoute> { SettingsScreen(onBack = nav::navigateUp, onOpenAssessment = { nav.navigate(AssessmentRoute) }) }
+            composable<AssessmentRoute> { app.mamenglish.ui.onboarding.AssessmentScreen(onBack = nav::navigateUp) }
             composable<MinimalPairsRoute> {
                 MinimalPairsScreen(
                     onBack = nav::navigateUp,

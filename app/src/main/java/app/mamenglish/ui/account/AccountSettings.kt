@@ -86,7 +86,7 @@ class AccountViewModel(
 /** Account and learning-plan sections at the top of Settings. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun AccountSettings(vm: AccountViewModel = viewModel(factory = AccountViewModel.Factory)) {
+fun AccountSettings(onOpenAssessment: () -> Unit = {}, vm: AccountViewModel = viewModel(factory = AccountViewModel.Factory)) {
     val session by vm.sessionState.collectAsStateWithLifecycle()
     val profile by vm.profile.collectAsStateWithLifecycle()
     val scope = androidx.compose.runtime.rememberCoroutineScope()
@@ -142,6 +142,7 @@ fun AccountSettings(vm: AccountViewModel = viewModel(factory = AccountViewModel.
                     FilterChip(selected = profile.dailyMinutes == m, onClick = { vm.setMinutes(m) }, label = { Text(stringResource(R.string.onb_minutes_option, m)) })
                 }
             }
+            if (profile.level != null) TextButton(onClick = onOpenAssessment) { Text(stringResource(R.string.assess_open)) }
             TextButton(onClick = { confirmRetake = true }) { Text(stringResource(R.string.plan_retake)) }
         }
     }

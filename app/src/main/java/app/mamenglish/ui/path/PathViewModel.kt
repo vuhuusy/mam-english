@@ -59,6 +59,8 @@ data class PathUiState(
     val dailyTarget: Int = 0,
     /** An automatic level change to explain once, until dismissed. */
     val levelChange: LevelChange? = null,
+    /** Listening was the learner's weak skill at placement: keep a listening shortcut on Home. */
+    val listeningFocus: Boolean = false,
 ) {
     val currentLesson: LessonUi? get() = HomeModel.currentLesson(units)
     val plan: TodayPlan get() = HomeModel.plan(dueCount, currentLesson, weakWordIds.size, HomeModel.redoCandidate(units))
@@ -108,7 +110,7 @@ class PathViewModel(
         profiles.profile.distinctUntilChanged(),
         study.observeCardIds().map { it.toHashSet() },
     ) { (course, index, categories), profile, known ->
-        PlanInputs(PathPlanner.plan(course, profile.level, profile.goal, index, categories, known), profile)
+        PlanInputs(PathPlanner.plan(course, profile.level, profile.goal, index, categories, known, profile.skillLevels["VOCAB"]), profile)
     }
 
     val state: StateFlow<PathUiState> = reload.flatMapLatest {
@@ -131,6 +133,10 @@ class PathViewModel(
                 todayCount = p.activity.count { it >= startOfDay },
                 dailyTarget = inputs.profile.dailyTarget,
                 levelChange = inputs.profile.lastLevelChange,
+                listeningFocus = inputs.profile.let { pr ->
+                    val l = pr.skillLevels["LISTENING"]; val lv = pr.level
+                    l != null && lv != null && l.ordinal < lv.ordinal
+                },
             )
         }.catch { e ->
             Log.e(TAG, "home failed to load", e)

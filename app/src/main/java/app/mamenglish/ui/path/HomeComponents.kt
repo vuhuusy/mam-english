@@ -326,14 +326,16 @@ fun QuickTiles(
     onOpenSounds: () -> Unit,
     onOpenWeakWords: () -> Unit,
     modifier: Modifier = Modifier,
+    listeningFocus: Boolean = false,
 ) {
-    if (sounds.isEmpty() && weakCount == 0) return
+    if (sounds.isEmpty() && weakCount == 0 && !listeningFocus) return
     val tiles = buildList<@Composable (Modifier) -> Unit> {
-        if (sounds.isNotEmpty()) add { m ->
+        if (sounds.isNotEmpty() || listeningFocus) add { m ->
             QuickTile(
                 Icons.Rounded.GraphicEq,
-                stringResource(R.string.home_tile_sounds_title),
-                stringResource(R.string.home_tile_sounds_body, sounds.joinToString(" ") { "/$it/" }),
+                stringResource(if (sounds.isEmpty()) R.string.home_tile_listening_title else R.string.home_tile_sounds_title),
+                if (sounds.isEmpty()) stringResource(R.string.home_tile_listening_body)
+                else stringResource(R.string.home_tile_sounds_body, sounds.joinToString(" ") { "/$it/" }),
                 onOpenSounds,
                 m,
             )

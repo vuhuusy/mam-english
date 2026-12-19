@@ -1,0 +1,1405 @@
+{
+ "version": 2,
+ "items": [
+  {
+   "id": "g1",
+   "skill": "GRAMMAR",
+   "level": "A1",
+   "topic": "be",
+   "prompt": "She ___ a teacher.",
+   "options": [
+    "is",
+    "are",
+    "am",
+    "be"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g2",
+   "skill": "GRAMMAR",
+   "level": "A1",
+   "topic": "present_simple",
+   "prompt": "I ___ coffee every morning.",
+   "options": [
+    "drink",
+    "drinks",
+    "drinking",
+    "am drink"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g3",
+   "skill": "GRAMMAR",
+   "level": "A1",
+   "topic": "there_is",
+   "prompt": "There ___ two cats in the garden.",
+   "options": [
+    "are",
+    "is",
+    "be",
+    "am"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g4",
+   "skill": "GRAMMAR",
+   "level": "A1",
+   "topic": "questions",
+   "prompt": "___ you like pizza?",
+   "options": [
+    "Do",
+    "Does",
+    "Are",
+    "Is"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g5",
+   "skill": "GRAMMAR",
+   "level": "A1",
+   "topic": "present_simple",
+   "prompt": "My brother ___ in Hanoi.",
+   "options": [
+    "lives",
+    "live",
+    "living",
+    "is live"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g6",
+   "skill": "GRAMMAR",
+   "level": "A1",
+   "topic": "possessives",
+   "prompt": "This is ___ book.",
+   "options": [
+    "my",
+    "me",
+    "I",
+    "mine"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g7",
+   "skill": "GRAMMAR",
+   "level": "A1",
+   "topic": "present_continuous",
+   "prompt": "We ___ watching TV now.",
+   "options": [
+    "are",
+    "is",
+    "am",
+    "be"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g8",
+   "skill": "GRAMMAR",
+   "level": "A1",
+   "topic": "present_simple",
+   "prompt": "He doesn't ___ meat.",
+   "options": [
+    "eat",
+    "eats",
+    "eating",
+    "ate"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g9",
+   "skill": "GRAMMAR",
+   "level": "A1",
+   "topic": "articles",
+   "prompt": "I have ___ apple.",
+   "options": [
+    "an",
+    "a",
+    "the",
+    "some"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g10",
+   "skill": "GRAMMAR",
+   "level": "A1",
+   "topic": "prepositions",
+   "prompt": "The keys are ___ the table.",
+   "options": [
+    "on",
+    "at",
+    "of",
+    "to"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g11",
+   "skill": "GRAMMAR",
+   "level": "A1",
+   "topic": "modals",
+   "prompt": "Can you ___ me?",
+   "options": [
+    "help",
+    "helps",
+    "helping",
+    "to help"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g12",
+   "skill": "GRAMMAR",
+   "level": "A1",
+   "topic": "be",
+   "prompt": "How old ___ your sister?",
+   "options": [
+    "is",
+    "are",
+    "does",
+    "has"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g13",
+   "skill": "GRAMMAR",
+   "level": "A2",
+   "topic": "past_simple",
+   "prompt": "Yesterday I ___ to the market.",
+   "options": [
+    "went",
+    "go",
+    "goes",
+    "have gone"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g14",
+   "skill": "GRAMMAR",
+   "level": "A2",
+   "topic": "comparatives",
+   "prompt": "She is ___ than her sister.",
+   "options": [
+    "taller",
+    "more tall",
+    "tallest",
+    "the tallest"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g15",
+   "skill": "GRAMMAR",
+   "level": "A2",
+   "topic": "present_perfect",
+   "prompt": "I have lived here ___ 2019.",
+   "options": [
+    "since",
+    "for",
+    "from",
+    "during"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g16",
+   "skill": "GRAMMAR",
+   "level": "A2",
+   "topic": "past_continuous",
+   "prompt": "We ___ dinner when the phone rang.",
+   "options": [
+    "were having",
+    "had have",
+    "have",
+    "are having"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g17",
+   "skill": "GRAMMAR",
+   "level": "A2",
+   "topic": "modals",
+   "prompt": "You ___ wear a helmet. It's the law.",
+   "options": [
+    "must",
+    "can",
+    "might",
+    "would"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g18",
+   "skill": "GRAMMAR",
+   "level": "A2",
+   "topic": "future",
+   "prompt": "I'm going ___ visit my grandparents next week.",
+   "options": [
+    "to",
+    "for",
+    "at",
+    "will"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g19",
+   "skill": "GRAMMAR",
+   "level": "A2",
+   "topic": "quantifiers",
+   "prompt": "How ___ water do you drink a day?",
+   "options": [
+    "much",
+    "many",
+    "long",
+    "often"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g20",
+   "skill": "GRAMMAR",
+   "level": "A2",
+   "topic": "present_perfect",
+   "prompt": "Have you ever ___ sushi?",
+   "options": [
+    "eaten",
+    "ate",
+    "eat",
+    "eating"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g21",
+   "skill": "GRAMMAR",
+   "level": "A2",
+   "topic": "quantifiers",
+   "prompt": "There isn't ___ milk in the fridge.",
+   "options": [
+    "any",
+    "some",
+    "many",
+    "a"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g22",
+   "skill": "GRAMMAR",
+   "level": "A2",
+   "topic": "present_perfect",
+   "prompt": "I ___ my keys. I can't find them anywhere.",
+   "options": [
+    "have lost",
+    "lost have",
+    "losing",
+    "have lose"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g23",
+   "skill": "GRAMMAR",
+   "level": "A2",
+   "topic": "comparatives",
+   "prompt": "This is the ___ film I have ever seen.",
+   "options": [
+    "best",
+    "better",
+    "most good",
+    "goodest"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g24",
+   "skill": "GRAMMAR",
+   "level": "A2",
+   "topic": "prepositions",
+   "prompt": "We arrived ___ the airport at six.",
+   "options": [
+    "at",
+    "in",
+    "to",
+    "on"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g25",
+   "skill": "GRAMMAR",
+   "level": "B1",
+   "topic": "first_conditional",
+   "prompt": "If it rains tomorrow, we ___ at home.",
+   "options": [
+    "will stay",
+    "would stay",
+    "stayed",
+    "stay will"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g26",
+   "skill": "GRAMMAR",
+   "level": "B1",
+   "topic": "passive",
+   "prompt": "The bridge ___ in 1990.",
+   "options": [
+    "was built",
+    "built",
+    "has built",
+    "is building"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g27",
+   "skill": "GRAMMAR",
+   "level": "B1",
+   "topic": "reported_speech",
+   "prompt": "She asked me where I ___.",
+   "options": [
+    "lived",
+    "do live",
+    "live",
+    "did live"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g28",
+   "skill": "GRAMMAR",
+   "level": "B1",
+   "topic": "gerund_infinitive",
+   "prompt": "I'm not used to ___ up so early.",
+   "options": [
+    "getting",
+    "get",
+    "got",
+    "have got"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g29",
+   "skill": "GRAMMAR",
+   "level": "B1",
+   "topic": "relative_clauses",
+   "prompt": "This is the man ___ car was stolen.",
+   "options": [
+    "whose",
+    "who",
+    "which",
+    "who's"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g30",
+   "skill": "GRAMMAR",
+   "level": "B1",
+   "topic": "past_perfect",
+   "prompt": "By the time we arrived, the film ___.",
+   "options": [
+    "had already started",
+    "already starts",
+    "has already started",
+    "was already start"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g31",
+   "skill": "GRAMMAR",
+   "level": "B1",
+   "topic": "modals",
+   "prompt": "You'd better ___ a jacket; it's cold.",
+   "options": [
+    "take",
+    "to take",
+    "taking",
+    "took"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g32",
+   "skill": "GRAMMAR",
+   "level": "B1",
+   "topic": "wishes",
+   "prompt": "I wish I ___ more time to travel.",
+   "options": [
+    "had",
+    "have",
+    "will have",
+    "would had"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g33",
+   "skill": "GRAMMAR",
+   "level": "B1",
+   "topic": "second_conditional",
+   "prompt": "If I ___ you, I would apologise.",
+   "options": [
+    "were",
+    "am",
+    "will be",
+    "have been"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g34",
+   "skill": "GRAMMAR",
+   "level": "B1",
+   "topic": "present_perfect",
+   "prompt": "She has been working here ___ three years.",
+   "options": [
+    "for",
+    "since",
+    "during",
+    "from"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g35",
+   "skill": "GRAMMAR",
+   "level": "B1",
+   "topic": "gerund_infinitive",
+   "prompt": "I'm looking forward to ___ you.",
+   "options": [
+    "seeing",
+    "see",
+    "saw",
+    "have seen"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g36",
+   "skill": "GRAMMAR",
+   "level": "B1",
+   "topic": "modals",
+   "prompt": "He ___ have left already; his coat is gone.",
+   "options": [
+    "must",
+    "can't",
+    "should",
+    "would"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g37",
+   "skill": "GRAMMAR",
+   "level": "B2",
+   "topic": "third_conditional",
+   "prompt": "If I had known about the traffic, I ___ earlier.",
+   "options": [
+    "would have left",
+    "would leave",
+    "had left",
+    "will have left"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g38",
+   "skill": "GRAMMAR",
+   "level": "B2",
+   "topic": "inversion",
+   "prompt": "Hardly ___ the door when the phone rang.",
+   "options": [
+    "had I closed",
+    "I had closed",
+    "did I closed",
+    "I closed"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g39",
+   "skill": "GRAMMAR",
+   "level": "B2",
+   "topic": "gerund_infinitive",
+   "prompt": "She denied ___ the money.",
+   "options": [
+    "taking",
+    "to take",
+    "take",
+    "to have take"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g40",
+   "skill": "GRAMMAR",
+   "level": "B2",
+   "topic": "passive",
+   "prompt": "The report needs ___ before Friday.",
+   "options": [
+    "to be finished",
+    "finishing to",
+    "be finished",
+    "to finish being"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g41",
+   "skill": "GRAMMAR",
+   "level": "B2",
+   "topic": "wishes",
+   "prompt": "It's high time we ___ a decision.",
+   "options": [
+    "made",
+    "make",
+    "will make",
+    "have made"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g42",
+   "skill": "GRAMMAR",
+   "level": "B2",
+   "topic": "inversion",
+   "prompt": "Not only ___ late, but he also forgot the tickets.",
+   "options": [
+    "was he",
+    "he was",
+    "he is",
+    "did he be"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g43",
+   "skill": "GRAMMAR",
+   "level": "B2",
+   "topic": "wishes",
+   "prompt": "I'd rather you ___ smoke in here.",
+   "options": [
+    "didn't",
+    "don't",
+    "won't",
+    "not"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g44",
+   "skill": "GRAMMAR",
+   "level": "B2",
+   "topic": "comparatives",
+   "prompt": "The more you practise, ___ you become.",
+   "options": [
+    "the better",
+    "the best",
+    "better",
+    "more better"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g45",
+   "skill": "GRAMMAR",
+   "level": "B2",
+   "topic": "future",
+   "prompt": "By next June, she ___ her degree.",
+   "options": [
+    "will have finished",
+    "will finish",
+    "finishes",
+    "has finished"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g46",
+   "skill": "GRAMMAR",
+   "level": "B2",
+   "topic": "prepositions",
+   "prompt": "He apologised ___ being late.",
+   "options": [
+    "for",
+    "of",
+    "about",
+    "to"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g47",
+   "skill": "GRAMMAR",
+   "level": "B2",
+   "topic": "participle_clauses",
+   "prompt": "The man ___ to the manager is my uncle.",
+   "options": [
+    "talking",
+    "talked",
+    "who talking",
+    "is talking"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g48",
+   "skill": "GRAMMAR",
+   "level": "B2",
+   "topic": "reported_speech",
+   "prompt": "He asked me whether I ___ the report yet.",
+   "options": [
+    "had finished",
+    "finish",
+    "will finish",
+    "finishing"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g49",
+   "skill": "GRAMMAR",
+   "level": "C1",
+   "topic": "mixed_conditionals",
+   "prompt": "___ the weather been better, we would have gone hiking.",
+   "options": [
+    "Had",
+    "If",
+    "Should",
+    "Were"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g50",
+   "skill": "GRAMMAR",
+   "level": "C1",
+   "topic": "inversion",
+   "prompt": "Little ___ that his life was about to change.",
+   "options": [
+    "did he know",
+    "he knew",
+    "he did know",
+    "knew he"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g51",
+   "skill": "GRAMMAR",
+   "level": "C1",
+   "topic": "relative_clauses",
+   "prompt": "The proposal was rejected, ___ came as no surprise.",
+   "options": [
+    "which",
+    "that",
+    "what",
+    "it"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g52",
+   "skill": "GRAMMAR",
+   "level": "C1",
+   "topic": "passive",
+   "prompt": "She is said ___ a fortune on the project.",
+   "options": [
+    "to have spent",
+    "to spend",
+    "having spent",
+    "that she spent"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g53",
+   "skill": "GRAMMAR",
+   "level": "C1",
+   "topic": "mixed_conditionals",
+   "prompt": "Were the government ___ taxes, there would be protests.",
+   "options": [
+    "to raise",
+    "raising",
+    "raised",
+    "raise"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g54",
+   "skill": "GRAMMAR",
+   "level": "C1",
+   "topic": "inversion",
+   "prompt": "Under no circumstances ___ to leave the building.",
+   "options": [
+    "are you allowed",
+    "you are allowed",
+    "allowed you are",
+    "you allowed"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g55",
+   "skill": "GRAMMAR",
+   "level": "C1",
+   "topic": "cleft_sentences",
+   "prompt": "It was not until the 1990s ___ the internet became widely used.",
+   "options": [
+    "that",
+    "when",
+    "which",
+    "then"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g56",
+   "skill": "GRAMMAR",
+   "level": "C1",
+   "topic": "inversion",
+   "prompt": "Such ___ the demand that tickets sold out in minutes.",
+   "options": [
+    "was",
+    "were",
+    "had",
+    "did"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g57",
+   "skill": "GRAMMAR",
+   "level": "C1",
+   "topic": "linking",
+   "prompt": "___ having studied for weeks, she still failed the exam.",
+   "options": [
+    "Despite",
+    "Although",
+    "However",
+    "Even"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g58",
+   "skill": "GRAMMAR",
+   "level": "C1",
+   "topic": "mixed_conditionals",
+   "prompt": "If he had taken the job, he ___ rich now.",
+   "options": [
+    "would be",
+    "would have been",
+    "will be",
+    "had been"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g59",
+   "skill": "GRAMMAR",
+   "level": "C1",
+   "topic": "subjunctive",
+   "prompt": "The committee insisted that he ___ immediately.",
+   "options": [
+    "resign",
+    "resigns",
+    "will resign",
+    "resigning"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "g60",
+   "skill": "GRAMMAR",
+   "level": "C1",
+   "topic": "cleft_sentences",
+   "prompt": "What I need ___ a long holiday.",
+   "options": [
+    "is",
+    "are",
+    "be",
+    "being"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r1",
+   "skill": "READING",
+   "level": "A1",
+   "text": "Hi, I'm Lan. I live in Da Nang with my parents. I have a cat. Its name is Mo.",
+   "prompt": "Who does Lan live with?",
+   "options": [
+    "Her parents",
+    "Her cat only",
+    "Her friends",
+    "Nobody"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r2",
+   "skill": "READING",
+   "level": "A1",
+   "text": "The shop opens at 8 a.m. and closes at 6 p.m. It is closed on Sundays.",
+   "prompt": "When is the shop closed all day?",
+   "options": [
+    "On Sundays",
+    "On Saturdays",
+    "At 8 a.m.",
+    "On Mondays"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r3",
+   "skill": "READING",
+   "level": "A1",
+   "text": "Tom gets up at seven. He has bread and milk for breakfast. Then he goes to school by bus.",
+   "prompt": "How does Tom go to school?",
+   "options": [
+    "By bus",
+    "By bike",
+    "On foot",
+    "By car"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r4",
+   "skill": "READING",
+   "level": "A1",
+   "text": "PLEASE DO NOT TOUCH THE PAINTINGS.",
+   "prompt": "Where would you probably see this sign?",
+   "options": [
+    "In a museum",
+    "In a kitchen",
+    "On a bus",
+    "In a swimming pool"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r5",
+   "skill": "READING",
+   "level": "A2",
+   "text": "Dear Mai, I'm sorry I can't come to your party on Saturday. My grandmother is ill, so I'm visiting her in Hue. Let's meet next week! – Hoa",
+   "prompt": "Why can't Hoa go to the party?",
+   "options": [
+    "She is visiting her sick grandmother",
+    "She is ill",
+    "She has to work",
+    "She doesn't like parties"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r6",
+   "skill": "READING",
+   "level": "A2",
+   "text": "The 9:15 train to Hanoi is delayed by 40 minutes because of bad weather.",
+   "prompt": "What time will the train probably leave?",
+   "options": [
+    "At 9:55",
+    "At 9:15",
+    "At 8:35",
+    "At 10:15"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r7",
+   "skill": "READING",
+   "level": "A2",
+   "text": "Minh used to play football every day, but since he started university, he only plays at weekends.",
+   "prompt": "How often does Minh play football now?",
+   "options": [
+    "Only at weekends",
+    "Every day",
+    "Never",
+    "Twice a day"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r8",
+   "skill": "READING",
+   "level": "A2",
+   "text": "Our hotel has free Wi-Fi in all rooms. Breakfast is included, but parking costs $10 per night.",
+   "prompt": "What do guests have to pay extra for?",
+   "options": [
+    "Parking",
+    "Breakfast",
+    "Wi-Fi",
+    "Nothing"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r9",
+   "skill": "READING",
+   "level": "B1",
+   "text": "Although the new library is further from the city centre, it has become more popular than the old one, mainly because it stays open until midnight.",
+   "prompt": "Why is the new library popular?",
+   "options": [
+    "It closes late",
+    "It is in the city centre",
+    "It is older",
+    "It has more books"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r10",
+   "skill": "READING",
+   "level": "B1",
+   "text": "Customers who return items within 30 days get a full refund, as long as they bring the receipt. After 30 days, only store credit is offered.",
+   "prompt": "What do you get if you return an item after 40 days?",
+   "options": [
+    "Store credit",
+    "A full refund",
+    "Nothing at all",
+    "Half of the money"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r11",
+   "skill": "READING",
+   "level": "B1",
+   "text": "I had expected the film to be boring, but it turned out to be one of the best I've seen this year.",
+   "prompt": "What did the writer think of the film in the end?",
+   "options": [
+    "It was very good",
+    "It was boring",
+    "It was too long",
+    "It was what they expected"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r12",
+   "skill": "READING",
+   "level": "B1",
+   "text": "Volunteers are needed to help clean the beach on Sunday morning. No experience is necessary, but please bring gloves and a bottle of water.",
+   "prompt": "What should volunteers bring?",
+   "options": [
+    "Gloves and water",
+    "Proof of experience",
+    "Food for everyone",
+    "Nothing"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r13",
+   "skill": "READING",
+   "level": "B2",
+   "text": "While remote work offers flexibility, many employees report feeling isolated, and some companies have found that collaboration suffers when teams rarely meet in person.",
+   "prompt": "Which disadvantage of remote work is mentioned?",
+   "options": [
+    "Workers can feel lonely",
+    "It is less flexible",
+    "It costs companies more",
+    "People work fewer hours"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r14",
+   "skill": "READING",
+   "level": "B2",
+   "text": "The council has postponed its decision on the new bridge until an independent study of its environmental impact has been completed.",
+   "prompt": "Why has the decision been delayed?",
+   "options": [
+    "They are waiting for an environmental study",
+    "The bridge is too expensive",
+    "People protested against it",
+    "The council rejected the bridge"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r15",
+   "skill": "READING",
+   "level": "B2",
+   "text": "Contrary to popular belief, bats are not blind; most species can see quite well, although they rely mainly on echolocation to hunt at night.",
+   "prompt": "Which statement is true according to the text?",
+   "options": [
+    "Most bats can see",
+    "Bats are completely blind",
+    "Bats only hunt during the day",
+    "Bats never use echolocation"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r16",
+   "skill": "READING",
+   "level": "B2",
+   "text": "Had the warning signs been taken seriously, the company might have avoided the scandal that eventually cost its CEO his job.",
+   "prompt": "What does the sentence suggest?",
+   "options": [
+    "The warnings were ignored",
+    "The company avoided a scandal",
+    "The CEO kept his job",
+    "There were no warnings"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r17",
+   "skill": "READING",
+   "level": "C1",
+   "text": "The author's argument, though compelling in places, rests on the questionable assumption that economic growth will inevitably lead to greater happiness.",
+   "prompt": "How does the writer see the author's argument?",
+   "options": [
+    "Partly convincing but based on a doubtful idea",
+    "Completely convincing",
+    "Entirely wrong and badly written",
+    "Too short to judge"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r18",
+   "skill": "READING",
+   "level": "C1",
+   "text": "Far from discouraging her, the rejection letters only strengthened her resolve to get the novel published.",
+   "prompt": "How did the rejections affect her?",
+   "options": [
+    "They made her more determined",
+    "They made her give up",
+    "They made her rewrite the novel",
+    "They had no effect at all"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r19",
+   "skill": "READING",
+   "level": "C1",
+   "text": "The new policy has been met with scepticism, not least because similar measures introduced a decade ago failed to deliver any measurable improvement.",
+   "prompt": "Why are people sceptical about the policy?",
+   "options": [
+    "Similar measures failed before",
+    "It is too expensive",
+    "It was introduced ten years ago",
+    "It has already improved things"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "r20",
+   "skill": "READING",
+   "level": "C1",
+   "text": "Seldom has a scientific discovery generated such heated debate outside the academic community.",
+   "prompt": "What does the sentence mean?",
+   "options": [
+    "The discovery caused unusual public debate",
+    "The discovery was rarely discussed",
+    "Scientists ignored the discovery",
+    "The debate stayed within universities"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s1",
+   "skill": "LISTENING",
+   "level": "A1",
+   "speak": "She has two brothers.",
+   "prompt": "",
+   "options": [
+    "She has two brothers.",
+    "She has two mothers.",
+    "She had two brothers.",
+    "She has new brothers."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s2",
+   "skill": "LISTENING",
+   "level": "A1",
+   "speak": "I'm hungry.",
+   "prompt": "",
+   "options": [
+    "I'm hungry.",
+    "I'm angry.",
+    "I'm Harry.",
+    "I'm happy."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s3",
+   "skill": "LISTENING",
+   "level": "A1",
+   "speak": "Where is the bus stop?",
+   "prompt": "",
+   "options": [
+    "Where is the bus stop?",
+    "Where is the bus shop?",
+    "Where was the bus stop?",
+    "Where are the bus stops?"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s4",
+   "skill": "LISTENING",
+   "level": "A1",
+   "speak": "It's thirteen dollars.",
+   "prompt": "",
+   "options": [
+    "It's thirteen dollars.",
+    "It's thirty dollars.",
+    "It's three dollars.",
+    "It's fourteen dollars."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s5",
+   "skill": "LISTENING",
+   "level": "A2",
+   "speak": "We walked to the park yesterday.",
+   "prompt": "",
+   "options": [
+    "We walked to the park yesterday.",
+    "We walk to the park every day.",
+    "We worked in the park yesterday.",
+    "We'll walk to the park today."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s6",
+   "skill": "LISTENING",
+   "level": "A2",
+   "speak": "Could you send me the file later?",
+   "prompt": "",
+   "options": [
+    "Could you send me the file later?",
+    "Could you send me the photo later?",
+    "Could you lend me the file later?",
+    "Could you send me the file letter?"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s7",
+   "skill": "LISTENING",
+   "level": "A2",
+   "speak": "He's been living here since March.",
+   "prompt": "",
+   "options": [
+    "He's been living here since March.",
+    "He's been leaving here since March.",
+    "He was living here in March.",
+    "He's living here from March."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s8",
+   "skill": "LISTENING",
+   "level": "A2",
+   "speak": "The tickets are fifteen pounds each.",
+   "prompt": "",
+   "options": [
+    "The tickets are fifteen pounds each.",
+    "The tickets are fifty pounds each.",
+    "The tickets were fifteen pounds each.",
+    "The tickets are fifteen pounds in all."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s9",
+   "skill": "LISTENING",
+   "level": "B1",
+   "speak": "If I'd known, I would have called you.",
+   "prompt": "",
+   "options": [
+    "If I'd known, I would have called you.",
+    "If I know, I'll call you.",
+    "If I knew, I would call you.",
+    "If you'd known, you would have called me."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s10",
+   "skill": "LISTENING",
+   "level": "B1",
+   "speak": "She can't have forgotten about the meeting.",
+   "prompt": "",
+   "options": [
+    "She can't have forgotten about the meeting.",
+    "She can't forget about the meeting.",
+    "She could have forgotten about the meeting.",
+    "She hasn't forgotten about the meeting."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s11",
+   "skill": "LISTENING",
+   "level": "B1",
+   "speak": "They're thinking of moving abroad next year.",
+   "prompt": "",
+   "options": [
+    "They're thinking of moving abroad next year.",
+    "They were thinking of moving abroad last year.",
+    "They're thinking of working abroad next year.",
+    "They're thinking of moving to a bigger house next year."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s12",
+   "skill": "LISTENING",
+   "level": "B1",
+   "speak": "I'd rather stay in tonight.",
+   "prompt": "",
+   "options": [
+    "I'd rather stay in tonight.",
+    "I'd rather go out tonight.",
+    "I'd better stay in tonight.",
+    "I'd rather stay in today."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s13",
+   "skill": "LISTENING",
+   "level": "B2",
+   "speak": "The project would've been finished on time if we'd had more staff.",
+   "prompt": "",
+   "options": [
+    "The project would've been finished on time if we'd had more staff.",
+    "The project will be finished on time if we have more staff.",
+    "The project was finished on time because we had more staff.",
+    "The project would be finished on time if we had more staff."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s14",
+   "skill": "LISTENING",
+   "level": "B2",
+   "speak": "Not until the results came out did they realise the mistake.",
+   "prompt": "",
+   "options": [
+    "Not until the results came out did they realise the mistake.",
+    "Not until the results came out did they repeat the mistake.",
+    "Not after the results came out did they realise the mistake.",
+    "Not until the results came out did they release the statement."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s15",
+   "skill": "LISTENING",
+   "level": "B2",
+   "speak": "Hardly anyone turned up to the meeting.",
+   "prompt": "",
+   "options": [
+    "Hardly anyone turned up to the meeting.",
+    "Hardly anyone turned down the meeting.",
+    "Almost everyone turned up to the meeting.",
+    "Hardly anyone turned up to the greeting."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s16",
+   "skill": "LISTENING",
+   "level": "B2",
+   "speak": "She's supposed to have handed it in by now.",
+   "prompt": "",
+   "options": [
+    "She's supposed to have handed it in by now.",
+    "She's supposed to hand it in by now.",
+    "She supposed she'd handed it in by now.",
+    "She's supposed to have handed it out by now."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s17",
+   "skill": "LISTENING",
+   "level": "C1",
+   "speak": "Were it not for her quick thinking, the situation could have been far worse.",
+   "prompt": "",
+   "options": [
+    "Were it not for her quick thinking, the situation could have been far worse.",
+    "Were it not for his quick thinking, the situation could have been far worse.",
+    "Were it not for her quick thinking, the situation could have been far better.",
+    "Were it not for her quick drinking, the situation could have been far worse."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s18",
+   "skill": "LISTENING",
+   "level": "C1",
+   "speak": "The findings, albeit preliminary, point to a significant shift in consumer behaviour.",
+   "prompt": "",
+   "options": [
+    "The findings, albeit preliminary, point to a significant shift in consumer behaviour.",
+    "The findings, although primary, point to a significant shift in consumer behaviour.",
+    "The findings, albeit preliminary, point to a slight shift in consumer behaviour.",
+    "The funding, albeit preliminary, points to a significant shift in consumer behaviour."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s19",
+   "skill": "LISTENING",
+   "level": "C1",
+   "speak": "I can't help feeling that we've overlooked something.",
+   "prompt": "",
+   "options": [
+    "I can't help feeling that we've overlooked something.",
+    "I can't help feeling that we've overcooked something.",
+    "I can't help thinking that we overlooked someone.",
+    "I couldn't help feeling that we'd overlooked something."
+   ],
+   "answer": 0
+  },
+  {
+   "id": "s20",
+   "skill": "LISTENING",
+   "level": "C1",
+   "speak": "Under no circumstances should the door be left unlocked.",
+   "prompt": "",
+   "options": [
+    "Under no circumstances should the door be left unlocked.",
+    "Under no circumstances should the door be left locked.",
+    "In some circumstances the door should be left unlocked.",
+    "Under these circumstances the door should be left unlocked."
+   ],
+   "answer": 0
+  }
+ ]
+}

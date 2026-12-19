@@ -40,8 +40,13 @@ object PathPlanner {
         index: List<VocabIndexRow>,
         categories: List<VocabCategory>,
         known: Set<String>,
+        /** Vocabulary level from the test, if it differs from the overall level. */
+        vocabLevel: Level? = null,
     ): List<PlannedUnit> {
         val lvl = level ?: Level.A0
+        // Vocabulary stages start at the vocabulary level: a strong grammarian with a small
+        // vocabulary should not skip the words they don't know yet.
+        val vocabStart = minOf(lvl.ordinal, (vocabLevel ?: lvl).ordinal)
         val testedOutUnits = when (lvl) {
             Level.A0 -> 0
             Level.A1 -> minOf(2, course.size)
@@ -51,7 +56,7 @@ object PathPlanner {
             PlannedUnit(u, u.lessons.map { PlannedLesson(it, testedOut = i < testedOutUnits) }, Level.A1)
         }
         val names = categories.associateBy { it.group to it.id }
-        val stages = Level.entries.filter { it.ordinal >= maxOf(lvl.ordinal, Level.A1.ordinal) }.mapNotNull { stage ->
+        val stages = Level.entries.filter { it.ordinal >= maxOf(vocabStart, Level.A1.ordinal) }.mapNotNull { stage ->
             val blocks = blocksFor(stage, goal, index)
             if (blocks.isEmpty()) return@mapNotNull null
             val lessons = blocks.map { (group, key, ids) ->

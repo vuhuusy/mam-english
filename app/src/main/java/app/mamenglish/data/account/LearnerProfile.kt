@@ -43,6 +43,15 @@ data class LearnerProfile(
     val placementVocab: Int? = null,
     val placementListening: Int? = null,
     val placementGrammar: Int? = null,
+    val placementReading: Int? = null,
+    /** Level per skill from the placement test, keyed by skill name (VOCAB, GRAMMAR, LISTENING, READING). */
+    val skillLevels: Map<String, Level> = emptyMap(),
+    /** Estimated words known at placement. */
+    val vocabSize: Int? = null,
+    /** Grammar topics missed at or below the learner's level. */
+    val grammarGaps: List<String> = emptyList(),
+    val placementCorrect: Int? = null,
+    val placementAnswered: Int? = null,
     val lastLevelChange: LevelChange? = null,
     /** Last day (epoch day) the adaptive rules ran, so they run at most once a day. */
     val adaptedOnDay: Long? = null,
@@ -80,6 +89,12 @@ class ProfileRepository(
             placementVocab = p[P_VOCAB],
             placementListening = p[P_LISTEN],
             placementGrammar = p[P_GRAMMAR],
+            placementReading = p[P_READING],
+            skillLevels = p[SKILLS]?.let(::decodeSkills).orEmpty(),
+            vocabSize = p[VOCAB_SIZE],
+            grammarGaps = p[GAPS]?.split(',')?.filter { it.isNotBlank() }.orEmpty(),
+            placementCorrect = p[P_CORRECT],
+            placementAnswered = p[P_ANSWERED],
             lastLevelChange = p[CHANGE]?.let(::decodeChange),
             adaptedOnDay = p[ADAPTED],
             updatedAt = p[UPDATED] ?: 0,
@@ -118,6 +133,12 @@ class ProfileRepository(
         e.putOrRemove(P_VOCAB, p.placementVocab)
         e.putOrRemove(P_LISTEN, p.placementListening)
         e.putOrRemove(P_GRAMMAR, p.placementGrammar)
+        e.putOrRemove(P_READING, p.placementReading)
+        e.putOrRemove(SKILLS, p.skillLevels.takeIf { it.isNotEmpty() }?.let(::encodeSkills))
+        e.putOrRemove(VOCAB_SIZE, p.vocabSize)
+        e.putOrRemove(GAPS, p.grammarGaps.takeIf { it.isNotEmpty() }?.joinToString(","))
+        e.putOrRemove(P_CORRECT, p.placementCorrect)
+        e.putOrRemove(P_ANSWERED, p.placementAnswered)
         e.putOrRemove(CHANGE, p.lastLevelChange?.let(::encodeChange))
         e.putOrRemove(ADAPTED, p.adaptedOnDay)
         e[UPDATED] = p.updatedAt
@@ -138,12 +159,24 @@ class ProfileRepository(
         private val P_VOCAB = intPreferencesKey("placement_vocab")
         private val P_LISTEN = intPreferencesKey("placement_listening")
         private val P_GRAMMAR = intPreferencesKey("placement_grammar")
+        private val P_READING = intPreferencesKey("placement_reading")
+        private val SKILLS = stringPreferencesKey("skill_levels")
+        private val VOCAB_SIZE = intPreferencesKey("vocab_size")
+        private val GAPS = stringPreferencesKey("grammar_gaps")
+        private val P_CORRECT = intPreferencesKey("placement_correct")
+        private val P_ANSWERED = intPreferencesKey("placement_answered")
         private val CHANGE = stringPreferencesKey("last_level_change")
         private val ADAPTED = longPreferencesKey("adapted_on_day")
         private val UPDATED = longPreferencesKey("updated_at")
         private val LAST_UID = stringPreferencesKey("last_uid")
         private val RESTORED_UID = stringPreferencesKey("restored_uid")
         private val LAST_PULL = longPreferencesKey("last_pull_at")
+
+        fun encodeSkills(m: Map<String, Level>) = m.entries.joinToString(",") { "${it.key}=${it.value.name}" }
+        fun decodeSkills(s: String): Map<String, Level> = s.split(',').mapNotNull { part ->
+            val (k, v) = part.split('=').takeIf { it.size == 2 } ?: return@mapNotNull null
+            Level.of(v)?.let { k to it }
+        }.toMap()
 
         fun encodeChange(c: LevelChange) = "${c.from.name}>${c.to.name}@${c.at}"
         fun decodeChange(s: String): LevelChange? = runCatching {

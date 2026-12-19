@@ -6,11 +6,12 @@ import kotlin.math.max
 import kotlin.math.roundToInt
 import kotlin.random.Random
 
-enum class Skill { VOCAB, GRAMMAR, LISTENING }
+enum class Skill { VOCAB, GRAMMAR, LISTENING, READING }
 
 /**
  * One multiple-choice question. [level] is the item's difficulty (A1..C1). [speak] is played by
- * TTS for listening items; [prompt] is shown for the others.
+ * TTS for listening items; [text] is the passage of a reading item; [topic] names the grammar
+ * point a grammar item tests, so wrong answers can be reported as gaps.
  */
 data class PlacementItem(
     val id: String,
@@ -20,6 +21,8 @@ data class PlacementItem(
     val speak: String? = null,
     val options: List<String>,
     val answer: Int,
+    val text: String? = null,
+    val topic: String? = null,
 )
 
 data class PlacementResult(
@@ -29,6 +32,11 @@ data class PlacementResult(
     /** Per-skill share of correct answers, 0..100. */
     val skillScores: Map<Skill, Int>,
     val answered: Int,
+    val correct: Int = 0,
+    /** Estimated number of words known (of the ~8,000 graded words), rounded to 100. */
+    val vocabSize: Int = 0,
+    /** Grammar topics answered wrongly at or below the learner's level: gaps to fix first. */
+    val grammarGaps: List<String> = emptyList(),
 )
 
 /**
@@ -78,18 +86,41 @@ class PlacementEngine(
         missesAtBottom = if (!correct && index(item.level) == 0) missesAtBottom + 1 else if (correct) 0 else missesAtBottom
     }
 
-    fun result(): PlacementResult = PlacementResult(
-        level = if (missesAtBottom >= BEGINNER_STOP) Level.A0 else levelOf(ability),
-        skillLevels = skillAbility.mapValues { levelOf(it.value) },
-        skillScores = Skill.entries.associateWith { s ->
-            val r = results.filter { it.first.skill == s }
-            if (r.isEmpty()) 0 else (100.0 * r.count { it.second } / r.size).roundToInt()
-        },
-        answered = results.size,
-    )
+    fun result(): PlacementResult {
+        val level = if (missesAtBottom >= BEGINNER_STOP) Level.A0 else levelOf(ability)
+        val asked = results.map { it.first.skill }.toSet()
+        return PlacementResult(
+            level = level,
+            // A skill the test never reached (early stop) takes the overall level.
+            skillLevels = Skill.entries.associateWith { if (it in asked) levelOf(skillAbility.getValue(it)) else level },
+            skillScores = Skill.entries.associateWith { s ->
+                val r = results.filter { it.first.skill == s }
+                if (r.isEmpty()) 0 else (100.0 * r.count { it.second } / r.size).roundToInt()
+            },
+            answered = results.size,
+            correct = results.count { it.second },
+            vocabSize = if (level == Level.A0) 0 else vocabSize(skillAbility.getValue(Skill.VOCAB)),
+            grammarGaps = results
+                .filter { (item, ok) -> !ok && item.skill == Skill.GRAMMAR && item.topic != null && item.level.ordinal <= maxOf(level.ordinal, Level.A1.ordinal) }
+                .mapNotNull { it.first.topic }
+                .distinct(),
+        )
+    }
 
     companion object {
-        const val DEFAULT_LENGTH = 24
+        const val DEFAULT_LENGTH = 32
+
+        /** Words per CEFR level in the app's graded list (single words only). */
+        private val WORDS_PER_LEVEL = listOf(1052, 1211, 2073, 2372, 875)
+
+        /**
+         * Known share of each level's words from the vocabulary ability: about 80 % of the level the
+         * learner sits at, falling off above it. A rough guide, shown as an estimate.
+         */
+        fun vocabSize(theta: Double): Int {
+            val words = WORDS_PER_LEVEL.mapIndexed { i, n -> n / (1.0 + exp(-SLOPE * (theta - i + 0.4))) }.sum()
+            return ((words / 100).roundToInt() * 100).coerceAtLeast(0)
+        }
         private const val MAX_INDEX = 4
         private const val FIRST_STEP = 1.1
         private const val MIN_STEP = 0.3

@@ -128,7 +128,7 @@ fun HomeContent(state: PathUiState, actions: HomeActions, modifier: Modifier = M
                     }
                     // The all-done card already offers tricky words; don't repeat it as a tile.
                     val weakForTile = if (plan is TodayPlan.AllDone) 0 else state.weakWordIds.size
-                    if (state.soundsToPractise.isNotEmpty() || weakForTile > 0) {
+                    if (state.soundsToPractise.isNotEmpty() || weakForTile > 0 || state.listeningFocus) {
                         item(key = "tiles") {
                             QuickTiles(
                                 sounds = state.soundsToPractise,
@@ -136,6 +136,7 @@ fun HomeContent(state: PathUiState, actions: HomeActions, modifier: Modifier = M
                                 onOpenSounds = { actions.onOpenSounds(state.soundsToPractise.joinToString(",")) },
                                 onOpenWeakWords = actions.onOpenWeakWords,
                                 modifier = Modifier.padding(top = Space.md),
+                                listeningFocus = state.listeningFocus,
                             )
                         }
                     }

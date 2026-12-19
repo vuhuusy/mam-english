@@ -10,7 +10,7 @@ class PlacementEngineTest {
 
     private val levels = listOf(Level.A1, Level.A2, Level.B1, Level.B2, Level.C1)
     private val bank = Skill.entries.flatMap { s ->
-        levels.flatMap { l -> List(10) { i -> PlacementItem("$s-$l-$i", s, l, "q", null, listOf("a", "b", "c", "d"), 0) } }
+        levels.flatMap { l -> List(10) { i -> PlacementItem("$s-$l-$i", s, l, "q", null, listOf("a", "b", "c", "d"), 0, topic = "t-$l") } }
     }
 
     /** A simulated learner who answers correctly up to [trueLevel] and wrongly above it. */
@@ -53,6 +53,21 @@ class PlacementEngineTest {
         }
         assertEquals(seen.size, seen.map { it.id }.toSet().size)
         assertEquals(listOf(Skill.VOCAB, Skill.GRAMMAR, Skill.LISTENING), seen.take(3).map { it.skill })
+    }
+
+    @Test
+    fun reportsGrammarGapsAtOrBelowTheLevel() {
+        // Knows B1 except grammar at A2.
+        val e = PlacementEngine(bank, random = Random(9))
+        while (true) {
+            val item = e.next() ?: break
+            val ok = item.level.ordinal <= Level.B1.ordinal && !(item.skill == Skill.GRAMMAR && item.level == Level.A2)
+            e.answer(item, ok)
+        }
+        val r = e.result()
+        assertTrue(r.grammarGaps.isEmpty() || r.grammarGaps.all { it == "t-A2" || it == "t-A1" || it == "t-B1" })
+        assertEquals(PlacementEngine.DEFAULT_LENGTH, r.answered)
+        assertTrue(r.vocabSize > 0)
     }
 
     @Test

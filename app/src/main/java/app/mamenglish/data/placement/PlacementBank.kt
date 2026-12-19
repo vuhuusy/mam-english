@@ -14,10 +14,20 @@ import kotlinx.serialization.json.Json
 import kotlin.random.Random
 
 @Serializable
-private data class GrammarFile(val version: Int, val items: List<GrammarItem>)
+private data class BankFile(val version: Int, val items: List<BankItem>)
 
 @Serializable
-private data class GrammarItem(val id: String, val level: String, val prompt: String, val options: List<String>, val answer: Int)
+private data class BankItem(
+    val id: String,
+    val skill: String,
+    val level: String,
+    val prompt: String,
+    val options: List<String>,
+    val answer: Int,
+    val topic: String? = null,
+    val text: String? = null,
+    val speak: String? = null,
+)
 
 /**
  * Builds a fresh item bank for one placement test: authored grammar items plus vocabulary and
@@ -31,11 +41,12 @@ class PlacementBank(
     private val json = Json { ignoreUnknownKeys = true }
 
     suspend fun build(explain: ExplainLang, random: Random = Random.Default): List<PlacementItem> {
-        val grammar = withContext(io) {
-            assets.open(GRAMMAR).use { json.decodeFromString(GrammarFile.serializer(), it.readBytes().decodeToString()) }
-        }.items.mapNotNull { g ->
-            val level = Level.of(g.level) ?: return@mapNotNull null
-            shuffle(PlacementItem(g.id, Skill.GRAMMAR, level, g.prompt, null, g.options, g.answer), random)
+        val authored = withContext(io) {
+            assets.open(BANK).use { json.decodeFromString(BankFile.serializer(), it.readBytes().decodeToString()) }
+        }.items.mapNotNull { b ->
+            val level = Level.of(b.level) ?: return@mapNotNull null
+            val skill = Skill.entries.firstOrNull { it.name == b.skill } ?: return@mapNotNull null
+            shuffle(PlacementItem(b.id, skill, level, b.prompt, b.speak, b.options, b.answer, text = b.text, topic = b.topic), random)
         }
         val index = vocab.index()
         val words = PLACEMENT_LEVELS.flatMap { level ->
@@ -44,9 +55,10 @@ class PlacementBank(
             // Short dictionary glosses are single-sense and reliable; long ones often lead with a rare sense.
             val items = vocab.items(picked.map { it.id })
                 .filter { it.meaningVi.isNotBlank() && it.meaningVi.length <= MAX_GLOSS && it.meaningEn.isNotBlank() && ' ' !in it.text }
-            vocabItems(level, items, explain, random) + listeningItems(level, items, random)
+            // Hearing single words suits the lower levels; higher levels are tested with whole sentences.
+            vocabItems(level, items, explain, random) + if (level.ordinal <= Level.A2.ordinal) listeningItems(level, items, random) else emptyList()
         }
-        return grammar + words
+        return authored + words
     }
 
     private fun vocabItems(level: Level, items: List<VocabItem>, explain: ExplainLang, random: Random): List<PlacementItem> {
@@ -79,8 +91,8 @@ class PlacementBank(
     }
 
     companion object {
-        private const val GRAMMAR = "placement/grammar.json"
-        private const val PER_LEVEL = 6
+        private const val BANK = "placement/bank.json"
+        private const val PER_LEVEL = 8
         private const val DISTRACTOR_POOL = 120
         private const val MAX_GLOSS = 40
         private val PLACEMENT_LEVELS = listOf(Level.A1, Level.A2, Level.B1, Level.B2, Level.C1)
