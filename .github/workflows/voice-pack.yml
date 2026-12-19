@@ -37,7 +37,7 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q espeak-ng ffmpeg
-          pip install -q "kokoro>=0.9.4" soundfile faster-whisper
+          pip install -q "kokoro>=0.9.4" soundfile faster-whisper num2words
           # Pulled in transitively, unused by Kokoro, and breaks with current torch at import time.
           pip uninstall -y -q spacy-curated-transformers curated-transformers || true
           python -m spacy download en_core_web_sm -q || true

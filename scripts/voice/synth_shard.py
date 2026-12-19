@@ -58,9 +58,19 @@ def clean(x: np.ndarray) -> np.ndarray:
     return x
 
 
+def spell_numbers(s: str) -> str:
+    """Whisper writes "13 dollars" / "$13" / "33"; the texts spell numbers out. Compare in words."""
+    from num2words import num2words
+
+    s = re.sub(r"\$(\d[\d,]*)", lambda m: m.group(1) + " dollars", s)
+    s = re.sub(r"(\d[\d,]*)%", lambda m: m.group(1) + " percent", s)
+    return re.sub(r"\d[\d,]*", lambda m: " " + num2words(int(m.group(0).replace(",", ""))) + " ", s)
+
+
 def norm(s: str) -> str:
-    s = s.lower().replace("’", "'")
-    s = re.sub(r"[^a-z0-9' ]+", " ", s)
+    s = spell_numbers(s.lower().replace("’", "'"))
+    s = s.replace("-", " ")
+    s = re.sub(r"[^a-z' ]+", " ", s)
     return " ".join(s.split())
 
 
@@ -76,7 +86,7 @@ def similarity(text: str, heard: str) -> float:
 def encode(x: np.ndarray, kbps: int) -> bytes:
     p = subprocess.run(
         ["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-",
-         "-c:a", "libopus", "-b:a", f"{kbps}k", "-application", "voip", "-f", "webm", "-"],
+         "-c:a", "libopus", "-b:a", f"{kbps}k", "-vbr", "constrained", "-application", "voip", "-f", "webm", "-"],
         input=x.tobytes(), capture_output=True, check=True,
     )
     return p.stdout
@@ -136,7 +146,12 @@ def main():
                 break
             if t_i == 0:
                 report["retried"] += 1
-        if best is None or best[0] < KEEP_ABOVE:
+        # Whisper is unreliable on one or two isolated words ("If", "a", "awe"), so for those a
+        # plausible take is kept even when the transcript disagrees; longer texts must match.
+        short = len(text.split()) <= 2
+        if best is not None and short and 0.2 * SR <= len(best[1]) <= 2.5 * SR:
+            pass
+        elif best is None or best[0] < KEEP_ABOVE:
             report["dropped"].append(text)
             continue
         score, x = best

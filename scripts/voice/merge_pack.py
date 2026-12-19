@@ -26,7 +26,7 @@ def main():
     pack.unlink(missing_ok=True)
     db = sqlite3.connect(pack)
     db.executescript("""
-        PRAGMA page_size = 4096;
+        PRAGMA page_size = 1024;  -- clips are ~3 KB: small pages waste far less space on overflow
         CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT NOT NULL);
         CREATE TABLE clip (key TEXT PRIMARY KEY, key_lc TEXT NOT NULL, audio BLOB NOT NULL, ms INTEGER NOT NULL);
     """)
