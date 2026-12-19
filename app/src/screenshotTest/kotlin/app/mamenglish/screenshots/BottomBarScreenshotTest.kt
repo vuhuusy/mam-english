@@ -21,7 +21,7 @@ class BottomBarScreenshotTest(private val case: Case) {
     }
 
     companion object {
-        private val base = DeviceConfig.PIXEL_5.copy(nightMode = NightMode.NIGHT, screenHeight = 300)
+        private val base = DeviceConfig.PIXEL_5.copy(nightMode = NightMode.NIGHT)
 
         @JvmStatic
         @Parameterized.Parameters(name = "{0}")
@@ -30,7 +30,7 @@ class BottomBarScreenshotTest(private val case: Case) {
             Case("tabs_en_130", base.copy(fontScale = 1.3f)),
             Case("tabs_en_200", base.copy(fontScale = 2.0f)),
             Case("tabs_vi_130", base.copy(locale = "vi", fontScale = 1.3f)),
-            Case("tabs_en_320dp_130", DeviceConfig.NEXUS_4.copy(nightMode = NightMode.NIGHT, screenWidth = 640, screenHeight = 600, fontScale = 1.3f)),
+            Case("tabs_en_320dp_130", DeviceConfig.NEXUS_4.copy(nightMode = NightMode.NIGHT, screenWidth = 640, fontScale = 1.3f)),
         )
     }
 
