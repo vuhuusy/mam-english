@@ -88,7 +88,7 @@ def main():
     ap.add_argument("--lang", required=True, help="Kokoro lang code: a = American, b = British")
     ap.add_argument("--shard", type=int, required=True)
     ap.add_argument("--shards", type=int, required=True)
-    ap.add_argument("--kbps", type=int, default=20)
+    ap.add_argument("--kbps", type=int, default=16)
     ap.add_argument("--limit", type=int, default=0, help="only the first N texts of the shard (testing)")
     ap.add_argument("--out", type=Path, default=Path("build/voice"))
     args = ap.parse_args()
