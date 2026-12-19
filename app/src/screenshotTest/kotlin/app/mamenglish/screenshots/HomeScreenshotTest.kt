@@ -29,6 +29,7 @@ class HomeScreenshotTest(private val case: Case) {
         val state: PathUiState,
         val device: DeviceConfig = DeviceConfig.PIXEL_5,
         val dark: Boolean = false,
+        val voicePrompt: Boolean = false,
     ) {
         override fun toString() = name
     }
@@ -45,6 +46,7 @@ class HomeScreenshotTest(private val case: Case) {
             Case("personalised_vi", HomeSamples.personalised, viPhone),
             Case("personalised_en_dark", HomeSamples.personalised, DeviceConfig.PIXEL_5.copy(nightMode = NightMode.NIGHT), dark = true),
             Case("lesson_vi", HomeSamples.lessonDay, viPhone),
+            Case("voice_prompt_vi", HomeSamples.lessonDay, viPhone, voicePrompt = true),
             Case("first_run_vi", HomeSamples.firstRun, viPhone),
             Case("all_done_vi", HomeSamples.allDone, viPhone),
             Case("loading_vi", HomeSamples.loading, viPhone),
@@ -68,7 +70,7 @@ class HomeScreenshotTest(private val case: Case) {
         paparazzi.snapshot {
             MamTheme(themeMode = if (case.dark) ThemeMode.DARK else ThemeMode.LIGHT) {
                 Surface(color = MaterialTheme.colorScheme.background) {
-                    HomeContent(case.state, actions = HomeActions())
+                    HomeContent(case.state, actions = HomeActions(), voicePrompt = case.voicePrompt)
                 }
             }
         }
