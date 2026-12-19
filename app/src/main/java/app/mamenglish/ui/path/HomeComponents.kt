@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -42,6 +43,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -81,6 +83,7 @@ fun HomeHeader(
     musicOn: Boolean,
     onToggleMusic: () -> Unit,
     onOpenSettings: () -> Unit,
+    showStreak: Boolean = true,
 ) {
     Column(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -105,7 +108,8 @@ fun HomeHeader(
                 Icon(Icons.Rounded.Settings, contentDescription = stringResource(R.string.settings_title))
             }
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        // Until progress has loaded "no streak yet" would be a guess, so the line waits.
+        if (showStreak) Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
                 Icons.Rounded.LocalFireDepartment,
                 contentDescription = null,
@@ -119,7 +123,7 @@ fun HomeHeader(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        if (week.isNotEmpty()) {
+        if (showStreak && week.isNotEmpty()) {
             Spacer(Modifier.height(Space.md))
             StreakWeek(week)
         }
@@ -218,9 +222,7 @@ fun TodayCard(
                     Text(stringResource(R.string.path_all_done), style = MaterialTheme.typography.bodyMedium)
                     if (plan.weakCount > 0) {
                         Spacer(Modifier.height(Space.lg))
-                        FilledTonalButton(onClick = onPractiseWeak, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                            Text(stringResource(R.string.home_practise_weak))
-                        }
+                        PrimaryButton(stringResource(R.string.home_practise_weak), onPractiseWeak)
                     }
                 }
             }
@@ -282,24 +284,39 @@ fun QuickTiles(
     modifier: Modifier = Modifier,
 ) {
     if (sounds.isEmpty() && weakCount == 0) return
-    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.md)) {
-        if (sounds.isNotEmpty()) {
+    val tiles = buildList<@Composable (Modifier) -> Unit> {
+        if (sounds.isNotEmpty()) add { m ->
             QuickTile(
                 Icons.Rounded.GraphicEq,
                 stringResource(R.string.home_tile_sounds_title),
                 stringResource(R.string.home_tile_sounds_body, sounds.joinToString(" ") { "/$it/" }),
                 onOpenSounds,
-                Modifier.weight(1f),
+                m,
             )
         }
-        if (weakCount > 0) {
+        if (weakCount > 0) add { m ->
             QuickTile(
                 Icons.Rounded.Psychology,
                 stringResource(R.string.home_tile_weak_title),
                 pluralStringResource(R.plurals.path_lesson_words, weakCount, weakCount),
                 onOpenWeakWords,
-                Modifier.weight(1f),
+                m,
             )
+        }
+    }
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        // Side by side only while each tile keeps room for its title at the current font scale;
+        // on narrow phones or large text they stack instead of truncating.
+        val fontScale = LocalDensity.current.fontScale
+        val perTile = (maxWidth - Space.md) / 2
+        if (tiles.size == 1 || perTile >= 150.dp * fontScale) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(Space.md)) {
+                tiles.forEach { it(Modifier.weight(1f)) }
+            }
+        } else {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Space.sm)) {
+                tiles.forEach { it(Modifier.fillMaxWidth()) }
+            }
         }
     }
 }

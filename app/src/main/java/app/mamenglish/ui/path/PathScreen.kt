@@ -100,12 +100,13 @@ fun HomeContent(state: PathUiState, musicOn: Boolean, actions: HomeActions, modi
 
     Box(modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
-            modifier = Modifier.fillMaxSize().widthIn(max = Space.maxContent),
+            modifier = Modifier.widthIn(max = Space.maxContent).fillMaxSize(),
             contentPadding = PaddingValues(start = Space.screen, end = Space.screen, top = Space.sm, bottom = Space.xxl),
             verticalArrangement = Arrangement.spacedBy(0.dp),
         ) {
             item(key = "header") {
-                HomeHeader(state.greeting, state.streak, state.week, musicOn, actions.onToggleMusic, actions.onOpenSettings)
+                HomeHeader(state.greeting, state.streak, state.week, musicOn, actions.onToggleMusic, actions.onOpenSettings,
+                    showStreak = !state.loading && !state.error)
             }
             when {
                 state.loading -> item(key = "skeleton") { HomeSkeleton(Modifier.padding(top = Space.xl)) }
