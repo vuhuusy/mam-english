@@ -12,6 +12,7 @@
     <string name="action_clear">Clear</string>
     <string name="action_close">Close</string>
     <string name="action_continue">Continue</string>
+    <string name="action_confirm">Confirm</string>
     <string name="action_done">Done</string>
     <string name="action_next">Next</string>
     <string name="action_review_now">Review now</string>
@@ -497,16 +498,8 @@
     <string name="lesson_vocab_all">Vocabulary</string>
     <string name="app_version">Mầm English %1$s</string>
     <string name="settings_sound">Music &amp; sounds</string>
-    <string name="settings_sound_body">Background music ducks while words are spoken, pauses for speaking practice and calls, and gives way when you play music in another app.</string>
-    <string name="settings_music">Background music</string>
-    <string name="settings_music_volume">Music volume: %1$d%%</string>
     <string name="settings_sfx">Sound effects</string>
     <string name="settings_sfx_body">Chimes for right/wrong answers and finished sessions.</string>
-    <string name="music_lofi">🎧 Chill lo-fi</string>
-    <string name="music_piano">🎹 Calm piano</string>
-    <string name="music_ambient">🌧️ Rain &amp; ambience</string>
-    <string name="music_turn_on">Turn music on</string>
-    <string name="music_turn_off">Turn music off</string>
     <plurals name="path_review_title">
         <item quantity="one">%1$d word to review</item>
         <item quantity="other">%1$d words to review</item>

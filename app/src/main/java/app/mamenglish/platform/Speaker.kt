@@ -25,7 +25,7 @@ class Speaker(context: Context) {
 
     private val _speaking = MutableStateFlow(false)
 
-    /** True while an utterance is playing; background music ducks under it. */
+    /** True while an utterance is playing. */
     val speaking: StateFlow<Boolean> = _speaking.asStateFlow()
 
     private var currentAccent: Accent? = null

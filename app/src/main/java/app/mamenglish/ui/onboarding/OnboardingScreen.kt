@@ -1,5 +1,8 @@
 package app.mamenglish.ui.onboarding
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -262,13 +265,21 @@ private fun TestItem(item: PlacementItem, answered: Int, total: Int, picked: Int
         Skill.GRAMMAR -> Text(item.prompt, style = MaterialTheme.typography.headlineSmall)
     }
     Spacer(Modifier.height(Space.xl))
+    // Select, then confirm: no right/wrong is shown during the test, so a mis-tap must be fixable.
+    var selected by rememberSaveable(item.id) { mutableStateOf<Int?>(null) }
+    val locked = picked != null
     Column(verticalArrangement = Arrangement.spacedBy(Space.sm)) {
         item.options.forEachIndexed { i, opt ->
-            ChoiceCard(opt, null, picked == i, { actions.onAnswer(i) })
+            ChoiceCard(opt, null, (selected ?: picked) == i, { if (!locked) selected = i })
         }
     }
-    Spacer(Modifier.height(Space.md))
-    TextButton(onClick = { actions.onAnswer(-1) }, enabled = picked == null, modifier = Modifier.fillMaxWidth()) {
+    Spacer(Modifier.height(Space.lg))
+    Button(
+        onClick = { selected?.let(actions.onAnswer) },
+        enabled = selected != null && !locked,
+        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+    ) { Text(stringResource(R.string.action_confirm)) }
+    TextButton(onClick = { actions.onAnswer(-1) }, enabled = !locked, modifier = Modifier.fillMaxWidth()) {
         Text(stringResource(R.string.onb_test_dont_know))
     }
 }

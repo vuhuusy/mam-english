@@ -1,5 +1,7 @@
 package app.mamenglish.ui.vocab
 
+import app.mamenglish.ui.components.SubmitAnswerButton
+import app.mamenglish.ui.components.AnswerOption
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -350,17 +352,20 @@ private fun TaskBody(state: PracticeState, t: VocabTask, vm: VocabPracticeViewMo
 
 @Composable
 private fun Options(state: PracticeState, t: VocabTask, vm: VocabPracticeViewModel) {
+    var selected by rememberSaveable(state.index) { mutableStateOf<String?>(null) }
+    val answered = state.result != null
     t.options.forEach { o ->
-        val answered = state.result != null
-        val border = when {
-            answered && o == t.answer -> BorderStroke(2.dp, Feedback.correct)
-            answered && o == state.chosen -> BorderStroke(2.dp, Feedback.wrong)
-            else -> BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-        }
-        OutlinedCard(onClick = { vm.choose(o) }, enabled = !answered, border = border, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-            Text(o, Modifier.padding(horizontal = 16.dp, vertical = 14.dp), style = MaterialTheme.typography.titleMedium)
+        AnswerOption(
+            selected = selected == o,
+            answered = answered,
+            isCorrect = o == t.answer,
+            isChosen = o == state.chosen,
+            onSelect = { selected = o },
+        ) {
+            Text(o, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
         }
     }
+    if (!answered) SubmitAnswerButton(enabled = selected != null, onClick = { selected?.let(vm::choose) })
 }
 
 @Composable

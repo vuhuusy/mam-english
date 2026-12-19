@@ -68,7 +68,7 @@ class HomeScreenshotTest(private val case: Case) {
         paparazzi.snapshot {
             MamTheme(themeMode = if (case.dark) ThemeMode.DARK else ThemeMode.LIGHT) {
                 Surface(color = MaterialTheme.colorScheme.background) {
-                    HomeContent(case.state, musicOn = true, actions = HomeActions())
+                    HomeContent(case.state, actions = HomeActions())
                 }
             }
         }

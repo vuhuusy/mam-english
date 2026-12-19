@@ -67,7 +67,6 @@ import app.mamenglish.MamApp
 import app.mamenglish.container
 import app.mamenglish.data.content.ExplainLang
 import app.mamenglish.data.settings.Accent
-import app.mamenglish.data.settings.MusicTrack
 import app.mamenglish.data.settings.SettingsRepository
 import app.mamenglish.data.settings.ThemeMode
 import app.mamenglish.ui.components.LocalSettings
@@ -94,9 +93,6 @@ class SettingsViewModel(
     fun setRetention(v: Float) = save { it.setDesiredRetention(v) }
     fun setTheme(v: ThemeMode) = save { it.setThemeMode(v) }
     fun setDynamic(v: Boolean) = save { it.setDynamicColor(v) }
-    fun setMusic(v: Boolean) = save { it.setMusicEnabled(v) }
-    fun setMusicTrack(v: MusicTrack) = save { it.setMusicTrack(v) }
-    fun setMusicVolume(v: Float) = save { it.setMusicVolume(v) }
     fun setSoundEffects(v: Boolean) = save { it.setSoundEffects(v) }
 
     companion object {
@@ -212,39 +208,13 @@ fun SettingsScreen(onBack: () -> Unit, vm: SettingsViewModel = viewModel(factory
 @Composable
 private fun SoundSection(vm: SettingsViewModel) {
     val s = LocalSettings.current
-    Section(stringResource(R.string.settings_sound), stringResource(R.string.settings_sound_body)) {
-        ListItem(
-            headlineContent = { Text(stringResource(R.string.settings_music)) },
-            trailingContent = { Switch(checked = s.musicEnabled, onCheckedChange = vm::setMusic) },
-        )
-        if (s.musicEnabled) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                MusicTrack.entries.forEach { track ->
-                    FilterChip(
-                        selected = s.musicTrack == track,
-                        onClick = { vm.setMusicTrack(track) },
-                        label = { Text(stringResource(musicTrackLabel(track))) },
-                    )
-                }
-            }
-            Text(
-                stringResource(R.string.settings_music_volume, (s.musicVolume * 100).roundToInt()),
-                style = MaterialTheme.typography.labelLarge,
-            )
-            SettingSlider(s.musicVolume, 0.05f..1f, steps = 18, onCommit = vm::setMusicVolume)
-        }
+    Section(stringResource(R.string.settings_sound), null) {
         ListItem(
             headlineContent = { Text(stringResource(R.string.settings_sfx)) },
             supportingContent = { Text(stringResource(R.string.settings_sfx_body)) },
             trailingContent = { Switch(checked = s.soundEffects, onCheckedChange = vm::setSoundEffects) },
         )
     }
-}
-
-fun musicTrackLabel(track: MusicTrack) = when (track) {
-    MusicTrack.LOFI -> R.string.music_lofi
-    MusicTrack.PIANO -> R.string.music_piano
-    MusicTrack.AMBIENT -> R.string.music_ambient
 }
 
 @Composable

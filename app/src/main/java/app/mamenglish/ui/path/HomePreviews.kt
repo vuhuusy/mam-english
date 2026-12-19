@@ -104,7 +104,7 @@ internal object HomeSamples {
 private fun HomePreviewFrame(state: PathUiState, dark: Boolean = false) {
     MamTheme(themeMode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT) {
         Surface(color = MaterialTheme.colorScheme.background) {
-            HomeContent(state, musicOn = true, actions = HomeActions())
+            HomeContent(state, actions = HomeActions())
         }
     }
 }

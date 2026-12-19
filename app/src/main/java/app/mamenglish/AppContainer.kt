@@ -74,7 +74,7 @@ class AppContainer(context: Context) {
     val ai: AiAssistant = NoAiAssistant
     val lexicon = LexiconRepository(content, vocab)
     val speaker = Speaker(app)
-    val sound = SoundManager(app, settings, speaker, appScope)
+    val sound = SoundManager(app, settings, appScope)
 
     private val http: OkHttpClient by lazy {
         OkHttpClient.Builder()

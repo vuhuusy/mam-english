@@ -28,7 +28,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.mamenglish.R
-import app.mamenglish.ui.components.LocalSettings
 import app.mamenglish.ui.theme.Space
 import kotlinx.coroutines.launch
 
@@ -40,7 +39,6 @@ data class HomeActions(
     val onOpenSounds: (focus: String) -> Unit = {},
     val onOpenWeakWords: () -> Unit = {},
     val onOpenSettings: () -> Unit = {},
-    val onToggleMusic: () -> Unit = {},
     val onRetry: () -> Unit = {},
     val onDismissLevelChange: () -> Unit = {},
 )
@@ -58,12 +56,10 @@ fun PathScreen(
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val lockedMsg = stringResource(R.string.path_locked_message)
-    val music = LocalSettings.current.musicEnabled
 
     Scaffold(snackbarHost = { SnackbarHost(snackbar) }) { padding ->
         HomeContent(
             state = state,
-            musicOn = music,
             actions = HomeActions(
                 onOpenLesson = onOpenLesson,
                 onLockedLesson = { scope.launch { snackbar.showSnackbar(lockedMsg) } },
@@ -71,7 +67,6 @@ fun PathScreen(
                 onOpenSounds = onOpenSounds,
                 onOpenWeakWords = onOpenWeakWords,
                 onOpenSettings = onOpenSettings,
-                onToggleMusic = { vm.setMusic(!music) },
                 onRetry = vm::retry,
                 onDismissLevelChange = vm::dismissLevelChange,
             ),
@@ -87,7 +82,7 @@ fun PathScreen(
 private const val BASICS = "__basics"
 
 @Composable
-fun HomeContent(state: PathUiState, musicOn: Boolean, actions: HomeActions, modifier: Modifier = Modifier) {
+fun HomeContent(state: PathUiState, actions: HomeActions, modifier: Modifier = Modifier) {
     // Which units are open. Null until the user touches one, so the default follows progress.
     var expandedSaved by rememberSaveable { mutableStateOf<ArrayList<String>?>(null) }
     var seenActive by rememberSaveable { mutableStateOf<String?>(null) }
@@ -109,7 +104,7 @@ fun HomeContent(state: PathUiState, musicOn: Boolean, actions: HomeActions, modi
             verticalArrangement = Arrangement.spacedBy(0.dp),
         ) {
             item(key = "header") {
-                HomeHeader(state.greeting, state.streak, state.week, musicOn, actions.onToggleMusic, actions.onOpenSettings,
+                HomeHeader(state.greeting, state.streak, state.week, actions.onOpenSettings,
                     showStreak = !state.loading && !state.error, todayCount = state.todayCount, dailyTarget = state.dailyTarget)
             }
             when {

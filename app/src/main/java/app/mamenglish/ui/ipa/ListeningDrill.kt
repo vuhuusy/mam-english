@@ -1,5 +1,10 @@
 package app.mamenglish.ui.ipa
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import app.mamenglish.ui.components.SubmitAnswerButton
+import app.mamenglish.ui.components.AnswerOption
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -252,31 +257,26 @@ private fun QuestionView(state: DrillState, q: DrillQuestion, onChoose: (String)
                 }
             }
         }
+        var selected by rememberSaveable(state.index, state.retrying) { mutableStateOf<String?>(null) }
+        val answered = state.chosen != null
         q.options.forEach { o ->
-            val answered = state.chosen != null
-            val isAnswer = o.id == q.answerId
-            val border = when {
-                answered && isAnswer -> BorderStroke(2.dp, Feedback.correct)
-                answered && o.id == state.chosen -> BorderStroke(2.dp, Feedback.wrong)
-                else -> BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-            }
-            OutlinedCard(
-                onClick = { onChoose(o.id) },
-                enabled = !answered,
-                border = border,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+            AnswerOption(
+                selected = selected == o.id,
+                answered = answered,
+                isCorrect = o.id == q.answerId,
+                isChosen = o.id == state.chosen,
+                onSelect = { selected = o.id },
             ) {
-                Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    if (o.audio != null) {
-                        IconButton(onClick = { speak(o.audio, false) }) { Icon(Icons.AutoMirrored.Rounded.VolumeUp, stringResource(R.string.action_listen)) }
-                        Spacer(Modifier.width(8.dp))
-                    }
-                    // Audio options stay unlabeled until answered (the word would give the answer away).
-                    val label = if (q.type == DrillType.IpaToAudio && !answered) stringResource(R.string.drill_audio_option, o.label) else o.id.takeIf { q.type == DrillType.IpaToAudio } ?: o.label
-                    Text(label, style = MaterialTheme.typography.titleMedium)
+                if (o.audio != null) {
+                    IconButton(onClick = { speak(o.audio, false) }) { Icon(Icons.AutoMirrored.Rounded.VolumeUp, stringResource(R.string.action_listen)) }
+                    Spacer(Modifier.width(8.dp))
                 }
+                // Audio options stay unlabeled until answered (the word would give the answer away).
+                val label = if (q.type == DrillType.IpaToAudio && !answered) stringResource(R.string.drill_audio_option, o.label) else o.id.takeIf { q.type == DrillType.IpaToAudio } ?: o.label
+                Text(label, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
             }
         }
+        if (!answered) SubmitAnswerButton(enabled = selected != null, onClick = { selected?.let(onChoose) })
         if (state.chosen != null) {
             AnswerExplanation(state, q)
             Button(onClick = onNext, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.action_continue)) }

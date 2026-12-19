@@ -15,6 +15,13 @@ import app.mamenglish.data.settings.UserSettings
 import app.mamenglish.ui.account.RestoreScreen
 import app.mamenglish.ui.account.SignInScreen
 import app.mamenglish.ui.onboarding.OnboardingScreen
+import app.mamenglish.ui.intro.IntroScreen
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import app.mamenglish.ui.components.LocalSettings
 import app.mamenglish.ui.components.LocalSound
 import app.mamenglish.ui.components.LocalSpeaker
@@ -48,6 +55,9 @@ class MainActivity : ComponentActivity() {
                     LocalSpeaker provides container.speaker,
                     LocalSound provides container.sound,
                 ) {
+                    // Plays once per launch (kept across rotation), over whatever the app shows first.
+                    var introDone by rememberSaveable { mutableStateOf(false) }
+                    Box(Modifier.fillMaxSize()) {
                     val session by container.session.session.collectAsStateWithLifecycle()
                     val profile by container.profile.profile.collectAsStateWithLifecycle(initialValue = null)
                     when (val s = session) {
@@ -73,6 +83,8 @@ class MainActivity : ComponentActivity() {
                             }
                         }
                     }
+                    if (!introDone) IntroScreen(onFinished = { introDone = true })
+                    }
                 }
             }
         }
@@ -88,14 +100,8 @@ class MainActivity : ComponentActivity() {
         deepLink.value = dest to intent.getStringExtra(DeepLink.EXTRA_ITEM)
     }
 
-    override fun onStart() {
-        super.onStart()
-        (application as MamApp).container.sound.setForeground(true)
-    }
-
     override fun onStop() {
         super.onStop()
         (application as MamApp).container.speaker.stop()
-        (application as MamApp).container.sound.setForeground(false)
     }
 }

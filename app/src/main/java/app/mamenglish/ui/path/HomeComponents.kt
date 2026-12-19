@@ -23,8 +23,6 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.LocalFireDepartment
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.MusicOff
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Psychology
 import androidx.compose.material.icons.rounded.Replay
@@ -81,8 +79,6 @@ fun HomeHeader(
     greeting: Greeting,
     streak: Int,
     week: List<DayActivity>,
-    musicOn: Boolean,
-    onToggleMusic: () -> Unit,
     onOpenSettings: () -> Unit,
     showStreak: Boolean = true,
     todayCount: Int = 0,
@@ -101,12 +97,6 @@ fun HomeHeader(
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.weight(1f).semantics { heading() },
             )
-            IconButton(onClick = onToggleMusic) {
-                Icon(
-                    if (musicOn) Icons.Rounded.MusicNote else Icons.Rounded.MusicOff,
-                    contentDescription = stringResource(if (musicOn) R.string.music_turn_off else R.string.music_turn_on),
-                )
-            }
             IconButton(onClick = onOpenSettings) {
                 Icon(Icons.Rounded.Settings, contentDescription = stringResource(R.string.settings_title))
             }

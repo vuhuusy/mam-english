@@ -171,10 +171,6 @@ class PathViewModel(
         reload.value++
     }
 
-    fun setMusic(on: Boolean) {
-        viewModelScope.launch { settings.setMusicEnabled(on) }
-    }
-
     companion object {
         private const val TAG = "Home"
         private const val WEAK_LIMIT = 30

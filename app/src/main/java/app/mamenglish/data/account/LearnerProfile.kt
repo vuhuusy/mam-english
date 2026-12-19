@@ -64,7 +64,7 @@ data class LearnerProfile(
 
 /**
  * The signed-in learner's profile, kept in its own DataStore so sign-out can wipe it without
- * touching device preferences (theme, music). Mirrored to Firestore by [app.mamenglish.data.sync.CloudSync].
+ * touching device preferences (theme, sounds). Mirrored to Firestore by [app.mamenglish.data.sync.CloudSync].
  */
 class ProfileRepository(
     private val store: DataStore<Preferences>,

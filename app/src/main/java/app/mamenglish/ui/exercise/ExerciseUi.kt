@@ -50,7 +50,9 @@ import app.mamenglish.domain.practice.Exercise
 import app.mamenglish.domain.practice.ExerciseType
 import app.mamenglish.domain.practice.Grader
 import app.mamenglish.ui.components.ExampleBlock
+import app.mamenglish.ui.components.AnswerOption
 import app.mamenglish.ui.components.LocalSettings
+import app.mamenglish.ui.components.SubmitAnswerButton
 import app.mamenglish.ui.components.rememberSpeak
 import app.mamenglish.ui.theme.Feedback
 import app.mamenglish.ui.theme.IpaStyle
@@ -169,15 +171,27 @@ fun ExerciseView(
         if (type == ExerciseType.Typing) {
             TypingInput(state, onType)
         } else {
+            var selected by rememberSaveable(state.exercise) { mutableStateOf<String?>(null) }
+            val answered = state.answer != null
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 state.options.forEach { option ->
-                    OptionCard(
-                        text = if (type == ExerciseType.MeaningChoice) option.meaning.pick(lang) else option.text,
-                        isCorrectOption = option.id == state.target.id,
+                    AnswerOption(
+                        selected = selected == option.id,
+                        answered = answered,
+                        isCorrect = option.id == state.target.id,
                         isChosen = state.answer?.chosenId == option.id,
-                        answered = state.answer != null,
-                        onClick = { onChoose(option.id) },
-                    )
+                        onSelect = { selected = option.id },
+                    ) {
+                        Text(
+                            if (type == ExerciseType.MeaningChoice) option.meaning.pick(lang) else option.text,
+                            style = MaterialTheme.typography.titleMedium,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                }
+                if (!answered) {
+                    Spacer(Modifier.height(2.dp))
+                    SubmitAnswerButton(enabled = selected != null, onClick = { selected?.let(onChoose) })
                 }
             }
         }
@@ -192,28 +206,6 @@ fun ExerciseView(
 private fun ReplayButton(slow: Boolean = false, onClick: () -> Unit) {
     androidx.compose.material3.TextButton(onClick = onClick) {
         Text(stringResource(if (slow) R.string.ex_listen_slow else R.string.ex_listen_again))
-    }
-}
-
-@Composable
-private fun OptionCard(text: String, isCorrectOption: Boolean, isChosen: Boolean, answered: Boolean, onClick: () -> Unit) {
-    val target = when {
-        answered && isCorrectOption -> Feedback.correct
-        answered && isChosen -> Feedback.wrong
-        else -> MaterialTheme.colorScheme.outlineVariant
-    }
-    val border by animateColorAsState(target, label = "optionBorder")
-    OutlinedCard(
-        onClick = onClick,
-        enabled = !answered,
-        modifier = Modifier.fillMaxWidth(),
-        border = BorderStroke(if (answered && (isCorrectOption || isChosen)) 2.dp else 1.dp, border),
-    ) {
-        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(text, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-            if (answered && isCorrectOption) Icon(Icons.Rounded.CheckCircle, null, tint = Feedback.correct)
-            if (answered && isChosen && !isCorrectOption) Icon(Icons.Rounded.Cancel, null, tint = Feedback.wrong)
-        }
     }
 }
 

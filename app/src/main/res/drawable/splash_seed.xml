@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash icon: soil and a seed. The in-app intro grows the sprout of the launcher icon from it. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- seed -->
+    <path android:fillColor="#FFFFFF" android:pathData="M54,71 C56.2,71 57.5,72.8 57.5,74.5 C57.5,75.6 56,76 54,76 C52,76 50.5,75.6 50.5,74.5 C50.5,72.8 51.8,71 54,71 Z" />
+    <!-- soil -->
+    <path android:fillColor="#FFB870" android:pathData="M38,76 L70,76 C70,80 66,82 62,82 L46,82 C42,82 38,80 38,76 Z" />
+</vector>

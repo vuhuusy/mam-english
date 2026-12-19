@@ -12,6 +12,7 @@
     <string name="action_clear">Xoá</string>
     <string name="action_close">Đóng</string>
     <string name="action_continue">Tiếp tục</string>
+    <string name="action_confirm">Xác nhận</string>
     <string name="action_done">Xong</string>
     <string name="action_next">Tiếp</string>
     <string name="action_review_now">Ôn tập ngay</string>
@@ -497,16 +498,8 @@
     <string name="lesson_vocab_all">Từ vựng</string>
     <string name="app_version">Mầm English %1$s</string>
     <string name="settings_sound">Âm nhạc &amp; âm thanh</string>
-    <string name="settings_sound_body">Nhạc nền tự nhỏ lại khi app đọc từ, tạm dừng khi bạn luyện nói hoặc có cuộc gọi, và nhường chỗ khi bạn mở nhạc ở ứng dụng khác.</string>
-    <string name="settings_music">Nhạc nền</string>
-    <string name="settings_music_volume">Âm lượng nhạc: %1$d%%</string>
     <string name="settings_sfx">Hiệu ứng âm thanh</string>
     <string name="settings_sfx_body">Tiếng báo đúng/sai và khi hoàn thành bài.</string>
-    <string name="music_lofi">🎧 Lo-fi nhẹ nhàng</string>
-    <string name="music_piano">🎹 Piano thư giãn</string>
-    <string name="music_ambient">🌧️ Mưa &amp; không gian</string>
-    <string name="music_turn_on">Bật nhạc nền</string>
-    <string name="music_turn_off">Tắt nhạc nền</string>
     <plurals name="path_review_title">
         <item quantity="other">%1$d từ cần ôn</item>
     </plurals>
