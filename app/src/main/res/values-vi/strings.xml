@@ -102,6 +102,7 @@
     <string name="home_redo_title">Học lại: %1$s</string>
     <string name="home_redo_body">Lần trước bạn đúng %1$d%%. Làm lại một lần cho chắc rồi hãy học tiếp nhé.</string>
     <string name="home_redo_action">Học lại</string>
+    <string name="home_basics_title">Khoá cơ bản</string>
     <string name="home_tested_out">Đã biết, theo bài kiểm tra</string>
     <string name="home_daily_goal">%1$d/%2$d hôm nay</string>
     <string name="home_level_up">Bạn học rất tốt hai tuần qua, lộ trình đã lên %1$s.</string>
@@ -517,6 +518,9 @@
     </plurals>
     <plurals name="home_streak">
         <item quantity="other">%1$d ngày liên tiếp</item>
+    </plurals>
+    <plurals name="home_basics_body">
+        <item quantity="other">%1$d chủ đề · đã biết theo bài kiểm tra</item>
     </plurals>
     <plurals name="home_block_progress">
         <item quantity="other">%1$d/%2$d từ</item>

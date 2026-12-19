@@ -102,6 +102,7 @@
     <string name="home_redo_title">Redo: %1$s</string>
     <string name="home_redo_body">Last time you scored %1$d%%. Do it once more before moving on.</string>
     <string name="home_redo_action">Redo lesson</string>
+    <string name="home_basics_title">Beginner course</string>
     <string name="home_tested_out">Known from your level test</string>
     <string name="home_daily_goal">%1$d/%2$d today</string>
     <string name="home_level_up">Great results for two weeks: your path moved up to %1$s.</string>
@@ -521,6 +522,10 @@
     <plurals name="home_streak">
         <item quantity="one">%1$d-day streak</item>
         <item quantity="other">%1$d-day streak</item>
+    </plurals>
+    <plurals name="home_basics_body">
+        <item quantity="one">%1$d topic · known from your level test</item>
+        <item quantity="other">%1$d topics · known from your level test</item>
     </plurals>
     <plurals name="home_block_progress">
         <item quantity="one">%1$d/%2$d word</item>

@@ -466,6 +466,44 @@ fun UnitHeader(unit: UnitUi, expanded: Boolean, onToggle: () -> Unit, modifier: 
     }
 }
 
+/** The beginner course folded into one row when the placement test showed it is already known. */
+@Composable
+fun KnownBasicsRow(units: Int, expanded: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
+    val chevron by animateFloatAsState(if (expanded) 180f else 0f, label = "chevron")
+    val stateText = stringResource(if (expanded) R.string.home_unit_collapse else R.string.home_unit_expand)
+    Row(
+        modifier
+            .fillMaxWidth()
+            .clip(MaterialTheme.shapes.large)
+            .clickable(role = Role.Button, onClickLabel = stateText, onClick = onToggle)
+            .semantics { stateDescription = stateText }
+            .heightIn(min = 64.dp)
+            .padding(vertical = Space.sm),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.width(NodeColumn), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(44.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceContainerHigh), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(20.dp).clip(LeafShape).background(MamTheme.growth.leaf))
+            }
+        }
+        Spacer(Modifier.width(Space.sm))
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(R.string.home_basics_title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                pluralStringResource(R.plurals.home_basics_body, units, units),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Icon(
+            Icons.Rounded.ExpandMore,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = Space.sm).rotate(chevron),
+        )
+    }
+}
+
 /**
  * One lesson on the stem. The stem is drawn behind the row so consecutive rows join into one
  * continuous line; the grown (leaf-coloured) part runs up to the current bud.

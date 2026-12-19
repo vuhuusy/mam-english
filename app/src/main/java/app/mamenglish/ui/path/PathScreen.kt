@@ -84,6 +84,8 @@ fun PathScreen(
  * Home, top to bottom: who/where you are (greeting, streak, week), the one thing to do today,
  * up to two contextual shortcuts, then the path. Content is capped at a readable width on tablets.
  */
+private const val BASICS = "__basics"
+
 @Composable
 fun HomeContent(state: PathUiState, musicOn: Boolean, actions: HomeActions, modifier: Modifier = Modifier) {
     // Which units are open. Null until the user touches one, so the default follows progress.
@@ -146,7 +148,26 @@ fun HomeContent(state: PathUiState, musicOn: Boolean, actions: HomeActions, modi
                         Box(Modifier.padding(top = Space.xl, bottom = Space.xs)) { PathTitle(state.learnedCount) }
                     }
                     var number = 0
-                    state.units.forEach { unit ->
+                    // Units the placement test marked as known fold into one row, so a B1 learner's
+                    // own stage is right under the title instead of below six "4/4" rows.
+                    val known = state.units.takeWhile { u -> u.lessons.isNotEmpty() && u.lessons.all { it.testedOut } }
+                    val grouped = known.size >= 2
+                    val basicsOpen = BASICS in expanded
+                    if (grouped) {
+                        item(key = "basics") {
+                            KnownBasicsRow(
+                                units = known.size,
+                                expanded = basicsOpen,
+                                onToggle = { expandedSaved = ArrayList(if (basicsOpen) expanded - BASICS else expanded + BASICS) },
+                                modifier = Modifier.animateItem(),
+                            )
+                        }
+                    }
+                    state.units.forEachIndexed { ui, unit ->
+                        if (grouped && ui < known.size && !basicsOpen) {
+                            number += unit.lessons.size
+                            return@forEachIndexed
+                        }
                         val open = unit.unit.id in expanded
                         item(key = "unit-${unit.unit.id}") {
                             UnitHeader(
