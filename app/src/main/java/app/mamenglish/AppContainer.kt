@@ -2,6 +2,7 @@ package app.mamenglish
 
 import android.content.Context
 import androidx.datastore.preferences.preferencesDataStore
+import app.mamenglish.data.dictionary.SearchHistory
 import androidx.room.Room
 import app.mamenglish.data.ai.AiAssistant
 import app.mamenglish.data.ai.NoAiAssistant
@@ -27,6 +28,7 @@ import java.time.Clock
 import java.util.concurrent.TimeUnit
 
 private val Context.settingsStore by preferencesDataStore(name = "settings")
+private val Context.dictHistoryStore by preferencesDataStore(name = "dict_history")
 
 /**
  * Manual DI. The graph is small (one DB, one DataStore, a few repositories), so a hand-written
@@ -70,4 +72,5 @@ class AppContainer(context: Context) {
 
     val dictionaryPack = DictionaryPackManager(app.filesDir, app.contentResolver, { http }, io, appScope)
     val offlineDictionary = OfflineDictionary(dictionaryPack, io)
+    val dictionaryHistory = SearchHistory(app.dictHistoryStore)
 }

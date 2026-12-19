@@ -81,7 +81,7 @@
     <string name="pairs_tap_to_compare">Tap each word to hear and compare.</string>
     <string name="pairs_done">You got %1$d of %2$d</string>
     <string name="dict_title">Dictionary</string>
-    <string name="dict_hint">Type an English or Vietnamese word</string>
+    <string name="dict_hint">Type an English word</string>
     <string name="dict_intro">Search the course words, or install the offline dictionary pack for full English–English and English–Vietnamese entries.</string>
     <string name="dict_no_local">\"%1$s\" is not in the course. Install the offline dictionary pack for full entries.</string>
     <string name="shadow_action">Say it</string>
@@ -110,9 +110,12 @@
     <string name="settings_dynamic_color">Wallpaper colours (Android 12+)</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_delete">Delete</string>
-    <string name="dict_hint_pack">Look up an English word or a Vietnamese meaning</string>
+    <string name="dict_hint_pack">Look up an English word</string>
     <string name="dict_pack_no_result">\"%1$s\" was not found in the offline dictionary.</string>
-    <string name="dict_intro_pack">Type an English word for English and Vietnamese meanings, or Vietnamese (with diacritics) to find the English word.</string>
+    <string name="dict_intro_pack">Type an English word or phrase to see English and Vietnamese meanings, pronunciation and examples.</string>
+    <string name="dict_english_only">The dictionary looks up English words only. Try an English word, for example: memory.</string>
+    <string name="dict_recent">Recent</string>
+    <string name="dict_recent_clear">Clear history</string>
     <string name="pack_title">Offline English–English / English–Vietnamese dictionary</string>
     <string name="pack_body">Hundreds of thousands of entries with UK/US IPA, synonyms, IELTS academic word tags and bilingual examples. The pack is a few hundred MB and installs once.</string>
     <string name="pack_download">Download</string>

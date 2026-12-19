@@ -228,7 +228,12 @@ fun MamNavHost(deepLink: Pair<String, String?>? = null, onDeepLinkHandled: () ->
             }
             composable<DrillRoute> { ListeningDrillScreen(onClose = nav::navigateUp, onOpenPhoneme = { nav.navigate(PhonemeRoute(it)) }) }
             composable<WordExplorerRoute> { WordExplorerScreen(onBack = nav::navigateUp, onOpenPhoneme = { nav.navigate(PhonemeRoute(it)) }) }
-            composable<DictionaryRoute> { DictionaryScreen(onOpenEntry = { nav.navigate(DictEntryRoute(id = it)) }) }
+            composable<DictionaryRoute> {
+                DictionaryScreen(
+                    onOpenEntry = { nav.navigate(DictEntryRoute(id = it)) },
+                    onOpenWord = { nav.navigate(DictEntryRoute(word = it)) },
+                )
+            }
             composable<SettingsRoute> { SettingsScreen(onBack = nav::navigateUp) }
             composable<MinimalPairsRoute> {
                 MinimalPairsScreen(

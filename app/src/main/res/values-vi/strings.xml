@@ -81,7 +81,7 @@
     <string name="pairs_tap_to_compare">Chạm vào từng từ để nghe và so sánh.</string>
     <string name="pairs_done">Bạn phân biệt đúng %1$d / %2$d</string>
     <string name="dict_title">Từ điển</string>
-    <string name="dict_hint">Nhập từ tiếng Anh hoặc tiếng Việt</string>
+    <string name="dict_hint">Nhập từ tiếng Anh</string>
     <string name="dict_intro">Tìm trong các từ của khoá học, hoặc cài gói từ điển offline để tra đầy đủ Anh–Anh và Anh–Việt.</string>
     <string name="dict_no_local">Không có \"%1$s\" trong khoá học. Cài gói từ điển offline để tra đầy đủ.</string>
     <string name="shadow_action">Nói theo</string>
@@ -110,9 +110,12 @@
     <string name="settings_dynamic_color">Màu theo hình nền (Android 12+)</string>
     <string name="action_cancel">Huỷ</string>
     <string name="action_delete">Xoá</string>
-    <string name="dict_hint_pack">Tra từ tiếng Anh hoặc nghĩa tiếng Việt</string>
+    <string name="dict_hint_pack">Tra từ tiếng Anh</string>
     <string name="dict_pack_no_result">Không tìm thấy \"%1$s\" trong từ điển offline.</string>
-    <string name="dict_intro_pack">Gõ từ tiếng Anh để tra Anh–Anh và Anh–Việt, hoặc gõ tiếng Việt có dấu để tìm từ tiếng Anh tương ứng.</string>
+    <string name="dict_intro_pack">Gõ một từ hoặc cụm từ tiếng Anh để xem nghĩa Anh–Việt, Anh–Anh, phiên âm và câu ví dụ.</string>
+    <string name="dict_english_only">Từ điển chỉ tra từ tiếng Anh. Hãy gõ từ tiếng Anh, ví dụ: memory.</string>
+    <string name="dict_recent">Tra gần đây</string>
+    <string name="dict_recent_clear">Xoá lịch sử</string>
     <string name="pack_title">Từ điển offline Anh–Anh, Anh–Việt</string>
     <string name="pack_body">Hàng trăm nghìn mục từ, phiên âm Anh/Mỹ, từ đồng nghĩa, nhãn từ vựng học thuật IELTS và câu ví dụ song ngữ. Gói nặng vài trăm MB, chỉ cần cài một lần.</string>
     <string name="pack_download">Tải về</string>

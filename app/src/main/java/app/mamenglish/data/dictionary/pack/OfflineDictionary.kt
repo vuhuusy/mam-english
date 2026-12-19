@@ -39,16 +39,13 @@ class OfflineDictionary(
     }
 
     /**
-     * English input: headword prefix match, exact match first, then by corpus frequency.
-     * Vietnamese input (has diacritics, or no English hit): full-text search over Vietnamese meanings.
+     * English headword prefix search: exact match first, then by corpus frequency, then shorter.
+     * Vietnamese input is not searched (the dictionary is English → Vietnamese/English only).
      */
     suspend fun search(query: String, limit: Int = 50): List<DictHit> {
         val q = query.trim().lowercase().replace(Regex("\\s+"), " ")
-        if (q.isEmpty()) return emptyList()
-        return withDb { db ->
-            val english = if (looksVietnamese(q)) emptyList() else prefixSearch(db, q, limit)
-            english.ifEmpty { vietnameseSearch(db, q, limit) }
-        }.orEmpty()
+        if (q.isEmpty() || looksVietnamese(q)) return emptyList()
+        return withDb { db -> prefixSearch(db, q, limit) }.orEmpty()
     }
 
     private fun prefixSearch(db: SQLiteDatabase, q: String, limit: Int): List<DictHit> =
@@ -58,16 +55,6 @@ class OfflineDictionary(
                ORDER BY (lc = ?) DESC, freq DESC, length(lc)
                LIMIT $limit""",
             arrayOf(q, q + '\uFFFF', q),
-        ).use { c -> buildList { while (c.moveToNext()) add(c.toHit()) } }
-
-    private fun vietnameseSearch(db: SQLiteDatabase, q: String, limit: Int): List<DictHit> =
-        db.rawQuery(
-            """SELECT h.id, h.word, h.ipa_us, h.ipa_uk, h.level, h.preview_vi, h.preview_en
-               FROM vi_fts JOIN headword h ON h.id = vi_fts.docid
-               WHERE vi_fts MATCH ?
-               ORDER BY h.freq DESC
-               LIMIT $limit""",
-            arrayOf(ftsPhrase(q)),
         ).use { c -> buildList { while (c.moveToNext()) add(c.toHit()) } }
 
     suspend fun entry(id: Long): DictEntry? = withDb { db ->
@@ -120,9 +107,10 @@ class OfflineDictionary(
     }
 
     companion object {
+        /** Letters that only occur in Vietnamese, used to tell the learner the dictionary is English-only. */
         private val VIETNAMESE = Regex("[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]")
 
-        fun looksVietnamese(s: String) = VIETNAMESE.containsMatchIn(s)
+        fun looksVietnamese(s: String) = VIETNAMESE.containsMatchIn(java.text.Normalizer.normalize(s.lowercase(), java.text.Normalizer.Form.NFC))
 
         /** Quotes the query as one FTS phrase so user input can't inject FTS operators. */
         fun ftsPhrase(s: String) = "\"" + s.replace("\"", " ").trim() + "\""
