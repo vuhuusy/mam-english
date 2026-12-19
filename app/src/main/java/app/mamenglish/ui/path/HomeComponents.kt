@@ -578,7 +578,7 @@ fun LessonStemRow(
 fun lessonSupporting(lesson: LessonUi): String {
     val words = lesson.lesson.wordIds.size
     return when {
-        lesson.target != null -> pluralStringResource(R.plurals.home_block_progress, lesson.target, lesson.known ?: 0, lesson.target)
+        lesson.target != null -> pluralStringResource(R.plurals.home_block_progress, lesson.target, (lesson.known ?: 0).coerceAtMost(lesson.target), lesson.target)
         lesson.testedOut -> stringResource(R.string.home_tested_out)
         lesson.bestScore != null -> pluralStringResource(R.plurals.path_lesson_score, words, words, lesson.bestScore)
         else -> pluralStringResource(R.plurals.path_lesson_words, words, words)

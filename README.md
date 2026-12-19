@@ -122,3 +122,10 @@ Script này kiểm tra: id không trùng, mỗi từ dùng đúng một lần, c
 Mầm English được phát hành theo **GPL-3.0-or-later** (xem [LICENSE](LICENSE)). Lý do: app phân phối dữ liệu từ từ điển Hồ Ngọc Đức (GPL-2.0-or-later) cùng dữ liệu CC BY-SA 4.0 (Wiktionary, Octanove). CC BY-SA 4.0 chỉ tương thích một chiều với GPLv3, nên GPLv3 là giấy phép chung ghép được cả hai. Nguồn dữ liệu và ghi công đầy đủ nằm trong [NOTICE.md](NOTICE.md).
 
 Khi phân phối lại APK hoặc gói từ điển, bạn phải kèm giấy phép và cung cấp mã nguồn tương ứng (repo này).
+
+## Tài khoản, đồng bộ và lộ trình cá nhân
+
+- **Đăng nhập Google (bắt buộc)** qua Credential Manager + Firebase Auth. Cấu hình nằm trong `app/google-services.json`, CI ghi file này từ secret `GOOGLE_SERVICES_JSON`; `scripts/check_google_services.py` kiểm tra đủ hai app (`app.mamenglish`, `app.mamenglish.debug`), OAuth web client và vân tay SHA.
+- **Đồng bộ** (`data/sync/CloudSync.kt`): Room vẫn là nguồn chính, mọi thay đổi được đẩy lên Firestore `users/{uid}` (thẻ FSRS, bài học, âm, lịch sử ôn theo ngày, hồ sơ). Lần đầu đăng nhập trên một máy sẽ gộp hai chiều; các lần sau chỉ kéo phần thay đổi. Quy tắc gộp nằm trong `SyncMerge` (có unit test). Quy tắc Firestore: `firebase/firestore.rules`.
+- **Nhiều người dùng**: mỗi máy giữ dữ liệu của một tài khoản; đổi tài khoản hoặc đăng xuất sẽ xoá dữ liệu trên máy (đã lưu trên cloud).
+- **Lộ trình cá nhân**: bài kiểm tra đầu vào thích ứng 24 câu (`domain/placement`), mục tiêu + thời gian mỗi ngày, `PathPlanner` dựng lộ trình theo trình độ và mục tiêu, `AdaptiveRules` tự lên/xuống trình độ theo kết quả 2 tuần gần nhất.
