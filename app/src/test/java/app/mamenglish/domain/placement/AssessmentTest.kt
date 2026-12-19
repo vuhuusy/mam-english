@@ -36,6 +36,7 @@ class AssessmentTest {
         assertEquals(PhaseKind.BASICS, a.roadmap.first().kind)
         assertEquals(Level.A1, a.roadmap.first { it.kind == PhaseKind.BUILD_LEVEL }.level)
         assertTrue(a.roadmap.all { it.weeks >= 1 })
+        assertEquals(Level.A2, a.roadmap.last().level)
     }
 
     @Test

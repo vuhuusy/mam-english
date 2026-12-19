@@ -67,8 +67,10 @@ object Assessor {
         val best = skills.maxByOrNull { it.value.ordinal }
         val focus = weakest?.takeIf { level != Level.A0 && it.value.ordinal < level.ordinal }?.key
         val strongest = best?.takeIf { weakest != null && it.value.ordinal > weakest.value.ordinal }?.key
-        val next = Level.entries.getOrNull(level.ordinal + 1)
-        val hours = HOURS_TO_NEXT[level]
+        // A true beginner's first goal is A1 itself (the basics and A1 words), so their "next level"
+        // is A2, counting the hours for both steps.
+        val next = Level.entries.getOrNull(level.ordinal + if (level == Level.A0) 2 else 1)
+        val hours = if (level == Level.A0) (HOURS_TO_NEXT.getValue(Level.A0) + HOURS_TO_NEXT.getValue(Level.A1)) else HOURS_TO_NEXT[level]
         val months = hours?.let { monthsFor(it, dailyMinutes) }
         val months20 = hours?.let { monthsFor(it, 20) }
 
