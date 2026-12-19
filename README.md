@@ -88,6 +88,12 @@ App tự giải nén, kiểm tra `schema_version`, rồi thay file cũ bằng th
 
 Test nhanh pipeline bằng dữ liệu mẫu: `python3 scripts/dictionary/test_build_dict.py`.
 
+## Ngôn ngữ giao diện (i18n)
+
+- Chuỗi giao diện: `res/values/` (tiếng Anh, mặc định) và `res/values-vi/` (tiếng Việt), sinh từ một bảng duy nhất trong `scripts/gen_strings.py` (có plurals, kiểm tra khoá trùng, bản dịch rỗng, placeholder lệch). CI chạy `--check`.
+- Cài đặt › Ngôn ngữ ứng dụng: Android 13+ dùng API ngôn ngữ theo ứng dụng của hệ thống; Android 8–12 lưu lựa chọn và tạo lại màn hình. Widget dùng cùng ngôn ngữ.
+- Ngôn ngữ giao diện tách khỏi nội dung học: từ tiếng Anh, IPA, âm thanh, câu ví dụ không đổi; "Ngôn ngữ giải thích nghĩa" là cài đặt riêng.
+
 ## Âm thanh
 
 Nhạc nền và hiệu ứng trong `app/src/main/res/raw/` được tổng hợp hoàn toàn bằng code (không dùng sample), nên là tác phẩm gốc theo cùng giấy phép GPL của dự án. Muốn chỉnh giai điệu, tempo hay âm lượng thì sửa `scripts/audio/make_audio.py` rồi chạy lại:
