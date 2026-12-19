@@ -8,6 +8,11 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+// Screenshot tests (Paparazzi) run only on request: ./gradlew :app:recordPaparazziDebug -Pscreenshots
+// Keeping the plugin and its sources out of normal builds means a layoutlib hiccup can never block CI.
+val screenshots = project.hasProperty("screenshots")
+if (screenshots) apply(plugin = "app.cash.paparazzi")
+
 // Secrets come from environment variables (CI) or local.properties (dev machine). Never commit them.
 val localProps = Properties().apply {
     val f = rootProject.file("local.properties")
@@ -86,6 +91,7 @@ android {
     testOptions {
         unitTests.isReturnDefaultValues = true
     }
+    if (screenshots) sourceSets["test"].java.srcDir("src/screenshotTest/kotlin")
 }
 
 ksp {

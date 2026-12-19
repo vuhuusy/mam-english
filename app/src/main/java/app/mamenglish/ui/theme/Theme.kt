@@ -11,10 +11,17 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import app.mamenglish.R
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import app.mamenglish.data.settings.ThemeMode
@@ -54,14 +61,75 @@ object Feedback {
     val wrong = Color(0xFFD64545)
 }
 
+/**
+ * Be Vietnam Pro: designed for Vietnamese, so stacked diacritics (ầ, ỗ, ữ) sit cleanly in headings.
+ * Subset to Latin + Vietnamese, three weights; body text stays on the system face for density.
+ */
+val BeVietnamPro = FontFamily(
+    Font(R.font.be_vietnam_pro_medium, FontWeight.Medium),
+    Font(R.font.be_vietnam_pro_semibold, FontWeight.SemiBold),
+    Font(R.font.be_vietnam_pro_bold, FontWeight.Bold),
+)
+
 private val AppTypography = Typography().run {
     copy(
-        displaySmall = displaySmall.copy(fontWeight = FontWeight.Bold),
-        headlineMedium = headlineMedium.copy(fontWeight = FontWeight.Bold),
-        headlineSmall = headlineSmall.copy(fontWeight = FontWeight.SemiBold),
-        titleLarge = titleLarge.copy(fontWeight = FontWeight.SemiBold),
-        titleMedium = titleMedium.copy(fontWeight = FontWeight.SemiBold),
+        displaySmall = displaySmall.copy(fontFamily = BeVietnamPro, fontWeight = FontWeight.Bold),
+        headlineLarge = headlineLarge.copy(fontFamily = BeVietnamPro, fontWeight = FontWeight.Bold),
+        headlineMedium = headlineMedium.copy(fontFamily = BeVietnamPro, fontWeight = FontWeight.Bold),
+        headlineSmall = headlineSmall.copy(fontFamily = BeVietnamPro, fontWeight = FontWeight.SemiBold),
+        titleLarge = titleLarge.copy(fontFamily = BeVietnamPro, fontWeight = FontWeight.SemiBold),
+        titleMedium = titleMedium.copy(fontFamily = BeVietnamPro, fontWeight = FontWeight.SemiBold),
+        titleSmall = titleSmall.copy(fontFamily = BeVietnamPro, fontWeight = FontWeight.SemiBold),
     )
+}
+
+/**
+ * Colours for the growth metaphor on Home: completed lessons are leaves on a stem, the current
+ * lesson is a bud. Derived from the scheme so dynamic colour keeps working; only the stem is a
+ * dedicated token because no Material role is a quiet green-grey in both themes.
+ */
+@Immutable
+data class GrowthColors(
+    val leaf: Color,
+    val onLeaf: Color,
+    val bud: Color,
+    val budContainer: Color,
+    val onBudContainer: Color,
+    val stem: Color,
+    val dormant: Color,
+)
+
+private val StemLight = Color(0xFFC7DCCF)
+private val StemDark = Color(0xFF2C3A33)
+
+private fun growthColors(scheme: androidx.compose.material3.ColorScheme, dark: Boolean, dynamic: Boolean) = GrowthColors(
+    leaf = scheme.primary,
+    onLeaf = scheme.onPrimary,
+    bud = scheme.secondary,
+    budContainer = scheme.secondaryContainer,
+    onBudContainer = scheme.onSecondaryContainer,
+    stem = if (dynamic) scheme.outlineVariant else if (dark) StemDark else StemLight,
+    dormant = scheme.onSurfaceVariant.copy(alpha = 0.72f),
+)
+
+private val LocalGrowthColors = staticCompositionLocalOf { growthColors(LightColors, dark = false, dynamic = false) }
+
+/** Spacing scale (8dp grid with 4dp half-steps) and layout limits shared by screens. */
+object Space {
+    val xs = 4.dp
+    val sm = 8.dp
+    val md = 12.dp
+    val lg = 16.dp
+    val xl = 24.dp
+    val xxl = 32.dp
+    val screen = 20.dp
+    val maxContent = 600.dp
+    val touch = 48.dp
+}
+
+object MamTheme {
+    val growth: GrowthColors
+        @Composable @ReadOnlyComposable get() = LocalGrowthColors.current
 }
 
 /** Large, high-contrast headword style used on word cards. */
@@ -72,6 +140,7 @@ private val AppShapes = Shapes(
     small = RoundedCornerShape(10.dp),
     medium = RoundedCornerShape(16.dp),
     large = RoundedCornerShape(24.dp),
+    extraLarge = RoundedCornerShape(28.dp),
 )
 
 @Composable
@@ -85,13 +154,16 @@ fun MamTheme(
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
     }
+    val dynamic = dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
     val colors = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+        dynamic -> {
             val ctx = LocalContext.current
             if (dark) dynamicDarkColorScheme(ctx) else dynamicLightColorScheme(ctx)
         }
         dark -> DarkColors
         else -> LightColors
     }
-    MaterialTheme(colorScheme = colors, typography = AppTypography, shapes = AppShapes, content = content)
+    CompositionLocalProvider(LocalGrowthColors provides growthColors(colors, dark, dynamic)) {
+        MaterialTheme(colorScheme = colors, typography = AppTypography, shapes = AppShapes, content = content)
+    }
 }

@@ -27,6 +27,25 @@
     <string name="path_review_body">Ôn đúng lúc sắp quên giúp nhớ lâu hơn nhiều so với học bài mới.</string>
     <string name="path_next_lesson">Bài tiếp theo</string>
     <string name="path_all_done">Bạn đã hoàn thành tất cả bài học. Tiếp tục ôn tập mỗi ngày nhé!</string>
+    <string name="home_greeting_morning">Chào buổi sáng</string>
+    <string name="home_greeting_afternoon">Chào buổi chiều</string>
+    <string name="home_greeting_evening">Chào buổi tối</string>
+    <string name="home_streak_none">Học một bài hôm nay để bắt đầu chuỗi ngày</string>
+    <string name="home_today">Hôm nay</string>
+    <string name="home_or_next_lesson">Hoặc học bài tiếp: %1$s</string>
+    <string name="home_all_done_title">Bạn đã đi hết lộ trình</string>
+    <string name="home_practise_weak">Ôn từ hay quên</string>
+    <string name="home_tile_sounds_title">Luyện âm</string>
+    <string name="home_tile_sounds_body">%1$s cần ôn</string>
+    <string name="home_tile_weak_title">Từ hay quên</string>
+    <string name="home_path_title">Lộ trình</string>
+    <string name="home_status_done">Đã xong</string>
+    <string name="home_status_current">Bài hiện tại</string>
+    <string name="home_status_locked">Chưa mở</string>
+    <string name="home_unit_expand">Mở rộng</string>
+    <string name="home_unit_collapse">Thu gọn</string>
+    <string name="home_open_lesson">Mở bài học</string>
+    <string name="home_error">Không tải được lộ trình học.</string>
     <string name="lesson_pattern_title">Mẫu câu của bài</string>
     <string name="lesson_start_words">Học từ mới</string>
     <string name="lesson_word_counter">Từ %1$d / %2$d</string>
@@ -414,6 +433,18 @@
     <plurals name="path_lesson_score">
         <item quantity="other">%1$d từ · đúng %2$d%%</item>
     </plurals>
+    <plurals name="home_streak">
+        <item quantity="other">%1$d ngày liên tiếp</item>
+    </plurals>
+    <plurals name="home_week_cd">
+        <item quantity="other">Đã học %1$d trong 7 ngày qua</item>
+    </plurals>
+    <plurals name="home_learned">
+        <item quantity="other">Đã nhớ %1$d từ</item>
+    </plurals>
+    <plurals name="home_unit_lessons">
+        <item quantity="other">%1$d bài</item>
+    </plurals>
     <plurals name="lesson_done_body">
         <item quantity="other">%1$d từ đã được thêm vào lịch ôn tập. Ứng dụng sẽ nhắc bạn ôn đúng lúc sắp quên.</item>
     </plurals>
@@ -453,6 +484,15 @@
     <plurals name="due_in_days">
         <item quantity="other">sau %1$d ngày</item>
     </plurals>
+    <string-array name="weekday_narrow">
+        <item>T2</item>
+        <item>T3</item>
+        <item>T4</item>
+        <item>T5</item>
+        <item>T6</item>
+        <item>T7</item>
+        <item>CN</item>
+    </string-array>
     <string-array name="methods">
         <item>Lặp lại ngắt quãng (FSRS): mỗi từ được hẹn ôn đúng lúc bạn sắp quên, nên ôn ít mà nhớ lâu.</item>
         <item>Chủ động nhớ lại: bạn luôn phải tự nhớ ra đáp án thay vì chỉ đọc lại. Bài tập khó dần từ chọn nghĩa, nghe chọn từ đến tự gõ từ.</item>

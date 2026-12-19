@@ -153,6 +153,8 @@ fun MamNavHost(deepLink: Pair<String, String?>? = null, onDeepLinkHandled: () ->
                     onOpenLesson = { nav.navigate(LessonRoute(it)) },
                     onOpenReview = { nav.navigate(ReviewRoute) { launchSingleTop = true } },
                     onOpenSettings = { nav.navigate(SettingsRoute) },
+                    onOpenSounds = { focus -> nav.navigate(DrillRoute(focus = focus)) },
+                    onOpenWeakWords = { nav.navigate(VocabCollectionRoute("Weak")) },
                 )
             }
             composable<ReviewRoute> { ReviewScreen() }

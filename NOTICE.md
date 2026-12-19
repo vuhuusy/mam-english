@@ -42,3 +42,10 @@ The course lessons in `scripts/content/` and the IPA tips were written for this 
 Kotlin, kotlinx.coroutines, kotlinx.serialization, AndroidX (Jetpack Compose, Room, Navigation,
 DataStore, Browser, SplashScreen) and OkHttp are licensed under the Apache License 2.0, which is
 compatible with GPLv3.
+
+## Fonts
+
+Headings use [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) (Medium, SemiBold, Bold),
+© 2021 The Be Vietnam Pro Project Authors, licensed under the SIL Open Font License 1.1
+(see [third_party/fonts/BeVietnamPro-OFL.txt](third_party/fonts/BeVietnamPro-OFL.txt)). The copies in
+`app/src/main/res/font/` are subset to Latin and Vietnamese characters.

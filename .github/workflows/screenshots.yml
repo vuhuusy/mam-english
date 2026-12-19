@@ -1,0 +1,52 @@
+name: Screenshots
+
+# Renders UI screenshots with Paparazzi (JVM, no emulator) and publishes the PNGs to the
+# orphan `screenshots` branch, so they can be viewed on GitHub or fetched with git.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "app/src/main/java/app/mamenglish/ui/**"
+      - "app/src/main/res/**"
+      - "app/src/screenshotTest/**"
+
+concurrency:
+  group: screenshots
+  cancel-in-progress: true
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Record screenshots
+        run: ./gradlew --no-daemon :app:recordPaparazziDebug -Pscreenshots
+
+      - name: Publish to the screenshots branch
+        run: |
+          set -euo pipefail
+          src="app/src/test/snapshots/images"
+          ls -la "$src"
+          out=$(mktemp -d)
+          cp "$src"/*.png "$out"/
+          sha=$(git rev-parse --short HEAD)
+          cd "$out"
+          git init -q -b screenshots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          { echo "# Screenshots for ${sha}"; echo; for f in *.png; do echo "### ${f}"; echo "![${f}](${f})"; echo; done; } > README.md
+          git add -A
+          git commit -q -m "Screenshots for ${sha}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" screenshots

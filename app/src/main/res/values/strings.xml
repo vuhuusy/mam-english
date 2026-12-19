@@ -27,6 +27,25 @@
     <string name="path_review_body">Reviewing right before you forget builds memory faster than new lessons.</string>
     <string name="path_next_lesson">Next lesson</string>
     <string name="path_all_done">You finished every lesson. Keep reviewing daily!</string>
+    <string name="home_greeting_morning">Good morning</string>
+    <string name="home_greeting_afternoon">Good afternoon</string>
+    <string name="home_greeting_evening">Good evening</string>
+    <string name="home_streak_none">Study today to start a streak</string>
+    <string name="home_today">Today</string>
+    <string name="home_or_next_lesson">Or continue: %1$s</string>
+    <string name="home_all_done_title">You finished the path</string>
+    <string name="home_practise_weak">Practise tricky words</string>
+    <string name="home_tile_sounds_title">Sounds</string>
+    <string name="home_tile_sounds_body">%1$s to practise</string>
+    <string name="home_tile_weak_title">Tricky words</string>
+    <string name="home_path_title">Your path</string>
+    <string name="home_status_done">Done</string>
+    <string name="home_status_current">Current lesson</string>
+    <string name="home_status_locked">Locked</string>
+    <string name="home_unit_expand">Expand</string>
+    <string name="home_unit_collapse">Collapse</string>
+    <string name="home_open_lesson">Open lesson</string>
+    <string name="home_error">Couldn\'t load your lessons.</string>
     <string name="lesson_pattern_title">Sentence pattern</string>
     <string name="lesson_start_words">Learn the words</string>
     <string name="lesson_word_counter">Word %1$d of %2$d</string>
@@ -417,6 +436,22 @@
         <item quantity="one">%1$d word · %2$d%% correct</item>
         <item quantity="other">%1$d words · %2$d%% correct</item>
     </plurals>
+    <plurals name="home_streak">
+        <item quantity="one">%1$d-day streak</item>
+        <item quantity="other">%1$d-day streak</item>
+    </plurals>
+    <plurals name="home_week_cd">
+        <item quantity="one">Studied on %1$d of the last 7 days</item>
+        <item quantity="other">Studied on %1$d of the last 7 days</item>
+    </plurals>
+    <plurals name="home_learned">
+        <item quantity="one">%1$d word learned</item>
+        <item quantity="other">%1$d words learned</item>
+    </plurals>
+    <plurals name="home_unit_lessons">
+        <item quantity="one">%1$d lesson</item>
+        <item quantity="other">%1$d lessons</item>
+    </plurals>
     <plurals name="lesson_done_body">
         <item quantity="one">%1$d word was added to your review schedule. You will see them again right before you would forget.</item>
         <item quantity="other">%1$d words were added to your review schedule. You will see them again right before you would forget.</item>
@@ -469,6 +504,15 @@
         <item quantity="one">in %1$d day</item>
         <item quantity="other">in %1$d days</item>
     </plurals>
+    <string-array name="weekday_narrow">
+        <item>M</item>
+        <item>T</item>
+        <item>W</item>
+        <item>T</item>
+        <item>F</item>
+        <item>S</item>
+        <item>S</item>
+    </string-array>
     <string-array name="methods">
         <item>Spaced repetition (FSRS): each word is scheduled right before you would forget it, so fewer reviews give longer retention.</item>
         <item>Retrieval practice: you always recall the answer instead of rereading it. Exercises progress from recognising meaning, to listening, to typing.</item>
