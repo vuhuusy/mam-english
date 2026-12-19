@@ -17,6 +17,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.runtime.remember
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -244,18 +250,35 @@ fun MamNavHost(deepLink: Pair<String, String?>? = null, onDeepLinkHandled: () ->
     }
 }
 
-/** The five top-level tabs. Stateless so it can be screenshot-tested at large font sizes. */
+/**
+ * The five top-level tabs. Labels stay on one line. When the widest label would not fit in a
+ * tab's share of the width (narrow phone, large font), only the selected tab shows its label —
+ * Material's fallback — instead of every label being cut to "Rev…". Label growth is capped at
+ * 1.5× so the one visible label stays whole.
+ */
 @Composable
 internal fun MamBottomBar(isSelected: (TopLevel) -> Boolean, onSelect: (TopLevel) -> Unit) {
-    NavigationBar {
-        topLevels.forEach { t ->
-            NavigationBarItem(
-                selected = isSelected(t),
-                onClick = { onSelect(t) },
-                icon = { Icon(t.icon, contentDescription = null) },
-                // Five tabs share ~78dp each: one line only, so large font sizes never break a word.
-                label = { Text(stringResource(t.label), maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis) },
-            )
+    val labels = topLevels.map { stringResource(it.label) }
+    val density = LocalDensity.current
+    val base = MaterialTheme.typography.labelMedium
+    val style = if (density.fontScale > MAX_LABEL_SCALE) base.copy(fontSize = base.fontSize * (MAX_LABEL_SCALE / density.fontScale)) else base
+    val measurer = rememberTextMeasurer()
+    val widest = remember(labels, style, density) { labels.maxOf { measurer.measure(it, style, maxLines = 1).size.width } }
+    BoxWithConstraints {
+        val perTab = with(density) { (maxWidth / topLevels.size).toPx() - 8.dp.toPx() }
+        val showAll = widest <= perTab
+        NavigationBar {
+            topLevels.forEachIndexed { i, t ->
+                NavigationBarItem(
+                    selected = isSelected(t),
+                    onClick = { onSelect(t) },
+                    icon = { Icon(t.icon, contentDescription = if (showAll) null else labels[i]) },
+                    label = { Text(labels[i], style = style, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis) },
+                    alwaysShowLabel = showAll,
+                )
+            }
         }
     }
 }
+
+private const val MAX_LABEL_SCALE = 1.5f
